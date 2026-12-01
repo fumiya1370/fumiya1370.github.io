@@ -30,6 +30,16 @@
   body{background:var(--bg); color:var(--text);
        font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;
        font-size:13px;}
+  /* 入力欄以外の UI テキストはタップ/ドラッグで選択・キャレットが出ないようにする（アプリ的な操作感）。
+     本物の入力欄（input/textarea）だけがフォーカスとテキスト選択を受ける。 */
+  body{user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent;}
+  input, textarea{user-select:text; -webkit-user-select:text;}
+  /* ネットワーク切替（テストネット／メインネットのセグメント切替・常時両方見える形） */
+  .net-toggle{display:inline-flex; background:var(--card2); border:1px solid var(--line);
+              border-radius:8px; padding:2px; gap:2px;}
+  .net-toggle button{border:none; background:transparent; color:var(--muted);
+                     border-radius:6px; padding:5px 10px; font-weight:600;}
+  .net-toggle button.active{background:var(--accent); color:var(--on-accent);}
   .mono{font-family:ui-monospace,Menlo,monospace;}
   .muted{color:var(--muted);} .ok{color:var(--bid);} .ng{color:var(--err);} .warn{color:var(--warn);}
   button{background:var(--card2); color:var(--text); border:1px solid var(--line);
@@ -55,12 +65,19 @@
   .brand-logo-dark{display:none;}
   :root[data-theme="dark"] .brand-logo-light{display:none;}
   :root[data-theme="dark"] .brand-logo-dark{display:inline-block;}
-  .topbar select{width:auto; min-width:170px; font-size:13px;}
+  .topbar select{width:auto; font-size:13px;}
+  .topbar .spacer{flex:1;}
+  .topbar .navtabs{padding:0; flex-wrap:nowrap; gap:2px;}
+  .topbar .nav-tab{padding:6px 10px;}
+  /* ===== マーケット帯（銘柄セレクタ＋統計の細い1行） ===== */
+  .marketbar{display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+             padding:6px 12px; border-bottom:1px solid var(--line); background:var(--card);}
+  .marketbar select{width:auto; min-width:190px; font-size:13px;}
   .stats{display:flex; gap:16px; flex-wrap:wrap; margin-left:auto;}
   .stat{display:flex; flex-direction:column;}
   .stat .k{font-size:10px; color:var(--muted);}
   .stat .v{font-size:13px; font-variant-numeric:tabular-nums;}
-  .layout{display:grid; grid-template-columns:minmax(0,1fr) 330px; gap:8px; padding:8px;}
+  .layout{display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:8px; padding:8px;}
   .rightcol{display:flex; flex-direction:column; gap:8px; min-width:0;}
   .panel{background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px;}
   .panel h2{font-size:12px; color:var(--muted); font-weight:600; margin-bottom:8px;
@@ -91,10 +108,28 @@
   .order-grid{display:flex; flex-direction:column; gap:8px;}
   .order-grid .row{display:flex; gap:8px;}
   .order-grid .row > *{flex:1;}
-  .side-toggle{display:flex; gap:6px;}
-  .side-toggle button{flex:1;}
-  .side-toggle button.active-buy{outline:2px solid var(--bid);}
-  .side-toggle button.active-sell{outline:2px solid var(--ask);}
+  /* 買い／売りタブ（公式形: セグメント切替。選択中が緑／赤に塗られる） */
+  .side-toggle{display:flex; gap:0; background:var(--card2); border:1px solid var(--line);
+               border-radius:8px; padding:3px;}
+  .side-toggle button{flex:1; border:none; background:transparent; border-radius:6px;
+                      padding:8px 10px; font-weight:700; color:var(--muted);}
+  .side-toggle button.buy, .side-toggle button.sell{background:transparent; color:var(--muted);}
+  .side-toggle button.active-buy{background:var(--bid); color:var(--on-bid);}
+  .side-toggle button.active-sell{background:var(--ask); color:var(--on-ask);}
+  #btnPlaceOrder{padding:12px 10px; font-size:14px; width:100%;}
+  /* TP/SL はチェックで展開 */
+  #tpslWrap{display:none; flex-direction:column; gap:8px;}
+  #tpslWrap.open{display:flex;}
+  /* サイズ％スライダーの目盛 */
+  .pct-marks{display:flex; justify-content:space-between; font-size:10px; color:var(--muted);}
+  /* フォーム最下部の口座サマリ */
+  .form-acct{border-top:1px solid var(--line); padding-top:8px;
+             display:flex; flex-direction:column; gap:3px; font-size:12px; line-height:1.6;}
+  /* パネル内の接続ボタンはモバイル未接続時のみ（PC・接続後はヘッダー側を使う） */
+  .connect-in-panel{display:none;}
+  /* 口座タブの見出し行（タブ＋更新ボタン） */
+  .acct-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px;}
+  .acct-head .tabs{margin-bottom:0;}
   .statusline{font-size:11.5px; line-height:1.8;}
   .fee-note{background:var(--fee-bg); border:1px solid var(--fee-line); border-radius:6px; padding:6px 8px; font-size:11.5px; line-height:1.6;}
 
@@ -102,7 +137,11 @@
   .tabs{display:flex; gap:4px; margin-bottom:8px;}
   .acct-tab.active{border-color:var(--accent); color:var(--accent);}
 
-  /* ===== 自前データ帯 ===== */
+  /* ===== 自前データ帯（マーケット帯の下に同じ細さの1行帯） ===== */
+  [data-panel="data"]{display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+                      padding:5px 12px; border-bottom:1px solid var(--line); background:var(--card);}
+  .databar-label{font-weight:600; color:var(--muted); white-space:nowrap; font-size:12px;}
+  [data-panel="data"] #dataUpdated{margin-left:auto;}
   .datastrip{display:flex; gap:18px; flex-wrap:wrap; align-items:center; font-size:12px;}
   .datastrip .lsbar{display:flex; width:150px; height:10px; border-radius:5px; overflow:hidden;}
   .datastrip .lsbar .l{background:var(--ask);} .datastrip .lsbar .s{background:var(--bid);}
@@ -205,37 +244,40 @@
     .panel h2{flex-wrap:wrap; gap:6px; margin-bottom:6px;}
     th,td{padding:3px 4px;}
 
-    /* --- ヘッダー: 折り返し＋統計は3列×2行グリッド --- */
+    /* --- ヘッダー: 折り返し。ナビはヘッダー内で1行横スクロール --- */
     .topbar{gap:6px; padding:6px 8px;}
     .topbar .brand{font-size:13px;}
     .topbar button, .topbar select{min-height:40px;}
     .topbar select{min-width:0;}
-    #marketSelect{flex:1 1 150px;}
-    #networkSelect{min-width:104px !important;}
-    .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:6px 10px;
+    .net-toggle button{min-height:40px;}
+    .topbar .navtabs{order:5; flex:1 1 100%; flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch;}
+
+    /* --- マーケット帯: 銘柄セレクタ＋統計は3列グリッド --- */
+    .marketbar{gap:6px 10px; padding:6px 8px;}
+    #marketSelect{flex:1 1 150px; min-width:0; min-height:40px;}
+    .marketbar .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:6px 10px;
            width:100%; margin-left:0;}
     .stat .k{font-size:9.5px;}
     .stat .v{font-size:12px; word-break:break-all;}
 
-    /* --- ナビタブ: 1行横スクロール、準備中タブは隠す --- */
-    .navtabs{padding:6px 8px 0; flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch;}
+    /* --- ナビタブ: 準備中タブは隠す --- */
     .nav-tab{min-height:38px; display:inline-flex; align-items:center; white-space:nowrap; flex:none;}
     .nav-tab:disabled{display:none;}
 
-    /* --- 取引ビュー: 1カラム縦積み（チャート→発注→板→口座） --- */
+    /* --- 取引ビュー: 1カラム縦積み（チャート→口座タブ→板→発注） --- */
     .layout{display:flex; flex-direction:column; gap:6px; padding:6px;}
     .layout > div{display:contents !important;} /* 左右カラムのラッパーを無効化し、パネルを直接並べ替える */
     .layout .panel{min-width:0; max-width:100%;}
     [data-panel="chart"]{order:1;}
-    [data-panel="order"]{order:2;}
+    [data-panel="account"]{order:2;}
     [data-panel="book"]{order:3;}
-    [data-panel="account"]{order:4;}
+    [data-panel="order"]{order:4;}
     #tradeView{padding-bottom:74px;} /* 下部固定バーに隠れないように */
 
     /* --- 自前データ帯 --- */
     .datastrip{gap:6px 12px; font-size:11.5px;}
     .datastrip .lsbar{width:110px;}
-    [data-panel="data"]{margin:6px 6px 0 !important;}
+    [data-panel="data"]{padding:5px 8px; gap:6px 10px;}
 
     /* --- チャート --- */
     #chartContainer{height:300px;}
@@ -244,7 +286,7 @@
 
     /* --- 発注パネル: 未接続時は接続ボタン＋ガイドだけ --- */
     [data-panel="order"].nc #orderFormBody{display:none;}
-    [data-panel="order"].nc #btnConnect{min-height:54px; font-size:15px;}
+    [data-panel="order"].nc .connect-in-panel{display:block; width:100%; min-height:54px; font-size:15px;}
     [data-panel="order"] button,
     [data-panel="order"] input,
     [data-panel="order"] select{min-height:40px;}
@@ -309,9 +351,26 @@
 </head>
 <body>
 
-<!-- ================= パネル: ヘッダー（銘柄選択＋統計帯） ================= -->
+<!-- ================= パネル: ヘッダー（ロゴ＋ナビ／ネットワーク・テーマ・接続） ================= -->
 <header class="topbar panel-head" data-panel="header">
   <span class="brand"><svg class="brand-logo brand-logo-light" viewBox="0 0 240 240" aria-hidden="true"><rect x="8" y="8" width="224" height="224" rx="52" fill="#111111"/><path d="M38 82 C74 74 100 86 120 100 C140 86 166 74 202 82 C188 116 160 132 134 130 L134 178 L106 178 L106 130 C80 132 52 116 38 82 Z" fill="#ffffff"/></svg><svg class="brand-logo brand-logo-dark" viewBox="0 0 240 240" aria-hidden="true"><path d="M38 82 C74 74 100 86 120 100 C140 86 166 74 202 82 C188 116 160 132 134 130 L134 178 L106 178 L106 130 C80 132 52 116 38 82 Z" fill="#ffffff"/></svg>ひらきボード <span class="muted" style="font-weight:400;">はじめてのHLデータ</span></span>
+  <!-- 画面遷移ナビ（取引／ポートフォリオ＋準備中項目） -->
+  <nav class="navtabs" data-panel="nav">
+    <button class="nav-tab active" data-view="trade" type="button">取引</button>
+    <button class="nav-tab" data-view="portfolio" type="button">ポートフォリオ</button>
+    <button class="nav-tab" data-view="leaderboard" type="button">Leaderboard</button>
+    <button class="nav-tab" data-view="referral" type="button">Referral</button>
+    <button class="nav-tab" type="button" disabled title="準備中">Staking<span class="soon">準備中</span></button>
+    <button class="nav-tab" type="button" disabled title="準備中">Vaults<span class="soon">準備中</span></button>
+  </nav>
+  <span class="spacer"></span>
+  <span style="display:flex; align-items:center; gap:6px;">
+    <span class="muted" style="font-size:11px;">ネットワーク</span>
+    <span class="net-toggle" role="group" aria-label="ネットワーク切替">
+      <button id="netBtnTestnet" type="button">テストネット</button>
+      <button id="netBtnMainnet" type="button">メインネット</button>
+    </span>
+  </span>
     <button id="themeToggle" type="button" title="ライト／ダーク切替">🌙 ダーク</button>
     <script>
       (function(){
@@ -331,42 +390,34 @@
         });
       })();
     </script>
-  <label style="flex-direction:row; align-items:center; gap:4px;">ネットワーク
-    <select id="networkSelect" aria-label="ネットワーク切替" style="min-width:110px;">
-      <option value="testnet">testnet</option>
-      <option value="mainnet">mainnet（本番）</option>
-    </select>
-  </label>
-  <select id="marketSelect" aria-label="銘柄選択"></select>
-  <div class="stats">
-    <div class="stat"><span class="k">価格</span><span class="v" id="statPrice">—</span></div>
-    <div class="stat"><span class="k">24h 変動</span><span class="v" id="statChange">—</span></div>
-    <div class="stat"><span class="k">24h 出来高</span><span class="v" id="statVolume">—</span></div>
-    <div class="stat"><span class="k">建玉残高 (OI)</span><span class="v" id="statOI">—</span></div>
-    <div class="stat"><span class="k">ファンディング (1h)</span><span class="v" id="statFunding">—</span></div>
-    <div class="stat"><span class="k">ネットワーク</span><span class="v" id="networkLabel">testnet</span></div>
-  </div>
+  <button id="btnConnect" class="primary" type="button">ウォレット接続</button>
 </header>
 
 <div class="banner" id="netBanner" style="display:none;">
   <span id="netBannerLead"></span>
 </div>
 
-<!-- ================= パネル: 画面遷移ナビ（取引／ポートフォリオ＋準備中項目） ================= -->
-<nav class="navtabs" data-panel="nav">
-  <button class="nav-tab active" data-view="trade" type="button">取引</button>
-  <button class="nav-tab" data-view="portfolio" type="button">ポートフォリオ</button>
-  <button class="nav-tab" data-view="leaderboard" type="button">Leaderboard</button>
-  <button class="nav-tab" data-view="referral" type="button">Referral</button>
-  <button class="nav-tab" type="button" disabled title="準備中">Staking<span class="soon">準備中</span></button>
-  <button class="nav-tab" type="button" disabled title="準備中">Vaults<span class="soon">準備中</span></button>
-</nav>
-
 <div id="tradeView">
-<!-- ================= パネル: 自前データ帯（summary.json） ================= -->
-<section class="panel" data-panel="data" style="margin:8px 8px 0;">
-  <h2>自前データ（クジラ／清算・実測） <span id="dataUpdated" class="muted"></span></h2>
+<!-- ================= パネル: マーケット帯（銘柄セレクタ＋統計の細い1行） ================= -->
+<div class="marketbar" data-panel="marketbar">
+  <select id="marketSelect" aria-label="銘柄選択"></select>
+  <div class="stats">
+    <div class="stat"><span class="k">価格</span><span class="v" id="statPrice">—</span></div>
+    <div class="stat"><span class="k">24h 変動</span><span class="v" id="statChange">—</span></div>
+    <div class="stat"><span class="k">24h 高値</span><span class="v" id="statHigh">—</span></div>
+    <div class="stat"><span class="k">24h 安値</span><span class="v" id="statLow">—</span></div>
+    <div class="stat"><span class="k">24h 出来高</span><span class="v" id="statVolume">—</span></div>
+    <div class="stat"><span class="k">建玉残高 (OI)</span><span class="v" id="statOI">—</span></div>
+    <div class="stat"><span class="k">ファンディング (1h)</span><span class="v" id="statFunding">—</span></div>
+    <div class="stat"><span class="k">ネットワーク</span><span class="v" id="networkLabel">testnet</span></div>
+  </div>
+</div>
+
+<!-- ================= パネル: 自前データ帯（summary.json・マーケット帯の下に細い1行） ================= -->
+<section data-panel="data">
+  <span class="databar-label">自前データ（クジラ／清算・実測）</span>
   <div class="datastrip" id="dataStrip"><span class="muted">読み込み中…</span></div>
+  <span id="dataUpdated" class="muted" style="font-size:11px;"></span>
 </section>
 
 <div class="layout">
@@ -398,17 +449,17 @@
       <div id="chartContainer"></div>
     </section>
 
-    <!-- ================= パネル: 口座（建玉／未約定／約定） ================= -->
+    <!-- ================= パネル: 口座タブ（建玉／未約定／約定履歴／注文履歴／資金移動） ================= -->
     <section class="panel" data-panel="account">
-      <h2>口座 <span id="accountSummary" class="muted"></span>
+      <div class="acct-head">
+        <div class="tabs">
+          <button class="acct-tab active" data-tab="positions">建玉</button>
+          <button class="acct-tab" data-tab="orders">未約定注文</button>
+          <button class="acct-tab" data-tab="fills">約定履歴</button>
+          <button class="acct-tab" data-tab="orderHistory">注文履歴</button>
+          <button class="acct-tab" data-tab="ledger">資金移動</button>
+        </div>
         <button id="btnRefreshAccount" disabled>更新</button>
-      </h2>
-      <div class="tabs">
-        <button class="acct-tab active" data-tab="positions">建玉</button>
-        <button class="acct-tab" data-tab="orders">未約定注文</button>
-        <button class="acct-tab" data-tab="fills">約定履歴</button>
-        <button class="acct-tab" data-tab="orderHistory">注文履歴</button>
-        <button class="acct-tab" data-tab="ledger">資金移動</button>
       </div>
       <div id="tabPositions"><p class="muted">未接続／データなし</p></div>
       <div id="tabOrders" style="display:none;"><p class="muted">未接続／データなし</p></div>
@@ -419,6 +470,109 @@
   </div>
 
   <div class="rightcol">
+    <!-- ================= パネル: 発注（右レール先頭・公式形フォーム） ================= -->
+    <section class="panel nc" data-panel="order">
+      <button id="sheetCloseBtn" class="sheet-close" type="button" aria-label="発注シートを閉じる">✕</button>
+      <div class="order-grid">
+        <button id="btnConnectPanel" class="primary connect-in-panel" type="button">ウォレット接続</button>
+        <div class="mono muted" id="accountLabel" style="font-size:11px; word-break:break-all;">未接続</div>
+        <div class="guide-box" id="guideBox">
+          <div class="guide-title" id="guideTitle">はじめるには</div>
+          <div id="guideText">まずウォレットを接続してください。</div>
+          <div id="guideStatus" style="font-size:12px; line-height:1.6;"></div>
+        </div>
+        <div class="order-form" id="orderFormBody">
+        <div class="side-toggle">
+          <button id="btnSideBuy" class="buy">買い（ロング）</button>
+          <button id="btnSideSell" class="sell">売り（ショート）</button>
+        </div>
+        <div class="statusline">
+          <div>ビルダー承認: <span id="builderStatus">—</span><br>
+            <button id="btnApproveBuilder" disabled>メインウォレットで承認する</button></div>
+          <div style="margin-top:4px;">agent: <span id="agentStatus">—</span><br>
+            <button id="btnApproveAgent" disabled>agent を作成・承認する</button></div>
+          <div>取引可否: <span id="tradeReady">—</span></div>
+        </div>
+        <div class="fee-note">
+          約定した注文には通常手数料に加えて <b>ビルダー手数料 0.01%</b>（約定額に対して）がかかり、
+          運営者に支払われます。指値が約定しなければ発生しません。
+        </div>
+        <div>
+          <label>マージン／レバレッジ <span id="leverageLabel" class="mono" style="color:var(--text);">—</span></label>
+          <div class="row" style="margin-top:3px; display:flex; gap:8px;">
+            <select id="levMode" aria-label="マージンモード（クロス／分離）" style="flex:1;">
+              <option value="cross">クロス</option>
+              <option value="isolated">分離</option>
+            </select>
+            <span style="display:flex; gap:4px; align-items:center; flex:1;">
+              <input id="levValue" type="number" min="1" step="1" value="20" aria-label="レバレッジ倍率">
+              <span class="muted">x</span>
+            </span>
+            <button id="btnSetLeverage" type="button" disabled style="flex:1;">レバレッジを設定する（agent署名）</button>
+          </div>
+          <input id="levSlider" type="range" min="1" max="40" step="1" value="20" style="margin-top:6px; width:100%;" aria-label="レバレッジ（スライダー）">
+          <span id="levStatus" style="font-size:11.5px; line-height:1.6;"></span>
+        </div>
+        <label>種別
+          <select id="inputType">
+            <option value="market">成行</option>
+            <option value="limit">指値</option>
+            <option value="stopMarket">逆指値（ストップ成行）</option>
+            <option value="stopLimit">逆指値（ストップ指値）</option>
+          </select>
+        </label>
+        <label id="limitPxWrap" style="display:none;"><span id="limitPxLabel">指値価格</span>
+          <input id="inputLimitPx" type="number" step="any" min="0" placeholder="価格">
+        </label>
+        <label id="triggerPxWrap" style="display:none;">トリガー価格（この価格に達したら発動）
+          <input id="inputTriggerPx" type="number" step="any" min="0" placeholder="価格">
+        </label>
+        <div class="row">
+          <label>数量（USD）
+            <input id="inputSizeUsd" type="number" step="any" min="0" placeholder="100">
+          </label>
+          <label>数量（コイン）
+            <input id="inputSizeCoin" type="number" step="any" min="0" placeholder="0.01">
+          </label>
+        </div>
+        <div>
+          <label style="flex-direction:row; justify-content:space-between; align-items:center;">
+            <span>サイズ割合（出金可能額に対する％）</span>
+            <span id="sizePctLabel" class="mono" style="color:var(--text);">0%</span>
+          </label>
+          <input id="sizePct" type="range" min="0" max="100" step="25" value="0" style="width:100%;" aria-label="サイズ割合（％）">
+          <div class="pct-marks"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+        </div>
+        <label style="flex-direction:row; align-items:center; gap:6px; color:var(--text); font-size:12px;">
+          <input id="inputReduceOnly" type="checkbox" style="width:auto;"> Reduce Only（建玉を減らすだけ・増やさない）
+        </label>
+        <label style="flex-direction:row; align-items:center; gap:6px; color:var(--text); font-size:12px;">
+          <input id="inputTpslToggle" type="checkbox" style="width:auto;"> TP/SL を付ける（利確・損切を同時に出す）
+        </label>
+        <div id="tpslWrap">
+          <div class="row">
+            <label>利確 TP（価格）
+              <input id="inputTp" type="number" step="any" min="0" placeholder="未設定">
+            </label>
+            <label>損切 SL（価格）
+              <input id="inputSl" type="number" step="any" min="0" placeholder="未設定">
+            </label>
+          </div>
+          <span class="muted" style="font-size:11px;">TP/SL を付けると入口と同時に normalTpsl で発注します（各1つまで）。Reduce Only と TP/SL、逆指値と TP/SL は同時には使えません。</span>
+        </div>
+        <button id="btnPlaceOrder" class="primary" disabled>発注する（agent署名）</button>
+        <span id="orderResult" style="font-size:12px; line-height:1.6;"></span>
+        <span id="posExceedNote" class="warn" style="font-size:11.5px;"></span>
+        <span id="orderEstimate" class="muted" style="font-size:11.5px;"></span>
+        <span id="orderPanelNote" class="warn" style="font-size:11.5px;"></span>
+        <div class="form-acct">
+          <div id="accountSummary" class="muted">未接続</div>
+          <div id="posContext">現在の建玉: 未接続</div>
+        </div>
+        </div><!-- /#orderFormBody -->
+      </div>
+    </section>
+
     <!-- ================= パネル: 板（L2）／約定ティック（タブ切替） ================= -->
     <section class="panel" data-panel="book">
       <h2><span>板／約定</span>
@@ -438,99 +592,6 @@
         <div id="tradesList"><p class="muted" style="padding:4px;">読み込み中…</p></div>
       </div>
     </section>
-
-    <!-- ================= パネル: 発注 ================= -->
-    <section class="panel nc" data-panel="order">
-      <h2>発注</h2>
-      <button id="sheetCloseBtn" class="sheet-close" type="button" aria-label="発注シートを閉じる">✕</button>
-      <div class="order-grid">
-        <div class="row">
-          <button id="btnConnect" class="primary">ウォレット接続</button>
-        </div>
-        <div class="mono muted" id="accountLabel" style="font-size:11px; word-break:break-all;">未接続</div>
-        <div class="guide-box" id="guideBox">
-          <div class="guide-title" id="guideTitle">はじめるには</div>
-          <div id="guideText">まずウォレットを接続してください。</div>
-          <div id="guideStatus" style="font-size:12px; line-height:1.6;"></div>
-        </div>
-        <div class="order-form" id="orderFormBody">
-        <div class="statusline">
-          <div>ビルダー承認: <span id="builderStatus">—</span><br>
-            <button id="btnApproveBuilder" disabled>メインウォレットで承認する</button></div>
-          <div style="margin-top:4px;">agent: <span id="agentStatus">—</span><br>
-            <button id="btnApproveAgent" disabled>agent を作成・承認する</button></div>
-          <div>取引可否: <span id="tradeReady">—</span></div>
-        </div>
-        <div class="fee-note">
-          約定した注文には通常手数料に加えて <b>ビルダー手数料 0.01%</b>（約定額に対して）がかかり、
-          運営者に支払われます。指値が約定しなければ発生しません。
-        </div>
-        <div class="posctx" id="posContext">現在の建玉: 未接続</div>
-        <div class="side-toggle">
-          <button id="btnSideBuy" class="buy">買い（ロング）</button>
-          <button id="btnSideSell" class="sell">売り（ショート）</button>
-        </div>
-        <div class="row">
-          <label>種別
-            <select id="inputType">
-              <option value="market">成行</option>
-              <option value="limit">指値</option>
-              <option value="stopMarket">逆指値（ストップ成行）</option>
-              <option value="stopLimit">逆指値（ストップ指値）</option>
-            </select>
-          </label>
-          <div>
-            <label>レバレッジ <span id="leverageLabel" class="mono" style="color:var(--text);">—</span></label>
-            <div class="row" style="margin-top:3px;">
-              <select id="levMode" aria-label="マージンモード（クロス／分離）">
-                <option value="cross">クロス</option>
-                <option value="isolated">分離</option>
-              </select>
-              <span style="display:flex; gap:4px; align-items:center;">
-                <input id="levValue" type="number" min="1" step="1" value="20" aria-label="レバレッジ倍率">
-                <span class="muted">x</span>
-              </span>
-            </div>
-            <input id="levSlider" type="range" min="1" max="40" step="1" value="20" style="margin-top:6px;" aria-label="レバレッジ（スライダー）">
-            <button id="btnSetLeverage" type="button" disabled style="margin-top:6px; width:100%;">レバレッジを設定する（agent署名）</button>
-            <span id="levStatus" style="font-size:11.5px; line-height:1.6;"></span>
-          </div>
-        </div>
-        <label id="limitPxWrap" style="display:none;"><span id="limitPxLabel">指値価格</span>
-          <input id="inputLimitPx" type="number" step="any" min="0" placeholder="価格">
-        </label>
-        <label id="triggerPxWrap" style="display:none;">トリガー価格（この価格に達したら発動）
-          <input id="inputTriggerPx" type="number" step="any" min="0" placeholder="価格">
-        </label>
-        <div class="row">
-          <label>数量（USD）
-            <input id="inputSizeUsd" type="number" step="any" min="0" placeholder="100">
-          </label>
-          <label>数量（コイン）
-            <input id="inputSizeCoin" type="number" step="any" min="0" placeholder="0.01">
-          </label>
-        </div>
-        <div class="row">
-          <label>利確 TP（任意・価格）
-            <input id="inputTp" type="number" step="any" min="0" placeholder="未設定">
-          </label>
-          <label>損切 SL（任意・価格）
-            <input id="inputSl" type="number" step="any" min="0" placeholder="未設定">
-          </label>
-        </div>
-        <label style="flex-direction:row; align-items:center; gap:6px; color:var(--text); font-size:12px;">
-          <input id="inputReduceOnly" type="checkbox" style="width:auto;"> Reduce Only（建玉を減らすだけ・増やさない）
-        </label>
-        <span class="muted" style="font-size:11px;">TP/SL を付けると入口と同時に normalTpsl で発注します（各1つまで）。Reduce Only と TP/SL、逆指値と TP/SL は同時には使えません。</span>
-        <button id="btnPlaceOrder" class="primary" disabled>発注する（agent署名）</button>
-        <span id="orderResult" style="font-size:12px; line-height:1.6;"></span>
-        <span id="posExceedNote" class="warn" style="font-size:11.5px;"></span>
-        <span id="orderEstimate" class="muted" style="font-size:11.5px;"></span>
-        <span id="orderPanelNote" class="warn" style="font-size:11.5px;"></span>
-        </div><!-- /#orderFormBody -->
-      </div>
-    </section>
-
   </div>
 </div>
 <div class="sheet-backdrop" id="sheetBackdrop"></div>
@@ -6292,14 +6353,15 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
     const sel = $("marketSelect");
     const netEl = $("networkLabel");
     if (netEl) netEl.textContent = cfg.network;
-    const netSel = $("networkSelect");
-    if (netSel) {
-      netSel.value = cfg.network;
-      netSel.addEventListener("change", () => {
-        const next = netSel.value === "mainnet" ? "mainnet" : "testnet";
-        if (next === cfg.network) return;
-        try { localStorage.setItem("hiraki-network", next); } catch (e) { /* 保存できなくても切替は続行 */ }
-        HLClient.config.network = next;
+    // ネットワーク切替はセグメントボタン（テストネット／メインネットが常時両方見える形）
+    for (const net of ["testnet", "mainnet"]) {
+      const b = $(net === "mainnet" ? "netBtnMainnet" : "netBtnTestnet");
+      if (!b) continue;
+      b.classList.toggle("active", cfg.network === net);
+      b.addEventListener("click", () => {
+        if (net === cfg.network) return;
+        try { localStorage.setItem("hiraki-network", net); } catch (e) { /* 保存できなくても切替は続行 */ }
+        HLClient.config.network = net;
         location.reload(); // 確実な再初期化のためリロードする（適用は IIFE 先頭で行う）
       });
     }
@@ -6340,6 +6402,8 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
           if (px > 0) { S.lastPrice = px; Bus.emit("priceTick", px); }
           if ($("statPrice")) $("statPrice").textContent = px > 0 ? "$" + fmtPx(px) : "—";
           if ($("statChange")) $("statChange").textContent = "—";
+          if ($("statHigh")) $("statHigh").textContent = "—";
+          if ($("statLow")) $("statLow").textContent = "—";
           if ($("statVolume")) $("statVolume").textContent = "—";
           if ($("statOI")) $("statOI").textContent = "—";
           if ($("statFunding")) $("statFunding").textContent = "—";
@@ -6365,6 +6429,21 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
         if ($("statFunding")) {
           const f = Number(ctx.funding) * 100;
           $("statFunding").textContent = (f >= 0 ? "+" : "") + f.toFixed(4) + "%";
+        }
+        // 24h 高安は assetCtxs に無いため、日足ローソク（直近足）の高安で表示する（表示のみ）
+        if ($("statHigh") || $("statLow")) {
+          try {
+            const nowMs = Date.now();
+            const candles = await HLClient.info({
+              type: "candleSnapshot",
+              req: { type: "candleSnapshot", coin: m.coin, interval: "1d", startTime: nowMs - 2 * 24 * 3600 * 1000, endTime: nowMs },
+            });
+            const last = (candles || [])[candles.length - 1];
+            if (last) {
+              if ($("statHigh")) $("statHigh").textContent = "$" + fmtPx(Number(last.h));
+              if ($("statLow")) $("statLow").textContent = "$" + fmtPx(Number(last.l));
+            }
+          } catch (e) { /* 高安は表示のみ。失敗しても他に影響させない */ }
         }
       } catch (e) { /* 統計は表示のみ。失敗しても他パネルに影響させない */ }
     }
@@ -7171,17 +7250,19 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       }
     }
 
-    /* ---- 建玉コンテキスト表示（発注パネル上部: 選択銘柄の現在の建玉） ---- */
+    /* ---- 建玉コンテキスト表示（発注フォーム下部: 選択銘柄の現在の建玉） ---- */
     let currentPos = null; // 選択中銘柄の position オブジェクト（なければ null）
+    let availUsd = 0;      // 出金可能額（サイズ％スライダーの基準。clearinghouseState からキャッシュ）
     async function refreshPosContext() {
       const el = $("posContext");
       if (!el) return;
       currentPos = null;
       const m = S.market;
-      if (!S.mainAddress) { el.textContent = "現在の建玉: 未接続"; updateExceedNote(); return; }
+      if (!S.mainAddress) { availUsd = 0; el.textContent = "現在の建玉: 未接続"; updateExceedNote(); return; }
       if (!m) { el.textContent = "現在の建玉: —"; updateExceedNote(); return; }
       try {
         const st = await HLClient.Info.clearinghouseState(S.mainAddress);
+        availUsd = Number(st.withdrawable || 0);
         const pos = (st.assetPositions || []).map((p) => p.position)
           .find((p) => p.coin === m.coin && Number(p.szi) !== 0) || null;
         currentPos = pos;
@@ -7650,11 +7731,13 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       $("btnSideBuy").classList.toggle("active-buy", S.isBuy);
       $("btnSideSell").classList.toggle("active-sell", !S.isBuy);
       $("btnPlaceOrder").textContent = S.isBuy ? "買いを発注する（agent署名）" : "売りを発注する（agent署名）";
-      $("btnPlaceOrder").className = "primary";
+      $("btnPlaceOrder").className = S.isBuy ? "buy" : "sell";
       updateExceedNote();
     }
 
     $("btnConnect").addEventListener("click", openWalletDialog);
+    // モバイル未接続時に発注パネル（シート）内へ出す接続ボタンも同じモーダルを開く
+    if ($("btnConnectPanel")) $("btnConnectPanel").addEventListener("click", openWalletDialog);
     $("btnApproveBuilder").addEventListener("click", async () => {
       const ok = await approveBuilder();
       if (ok) await continueGuideFlow(); // ビルダー承認が済んだら agent 承認へ自動で進む
@@ -7703,8 +7786,30 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
     });
     if ($("levMode")) $("levMode").addEventListener("change", () => { lev.dirty = true; });
     if ($("btnSetLeverage")) $("btnSetLeverage").addEventListener("click", applyLeverage);
-    $("inputSizeUsd").addEventListener("input", () => syncEstimate(true));
-    $("inputSizeCoin").addEventListener("input", () => syncEstimate(false));
+    $("inputSizeUsd").addEventListener("input", () => { resetSizePct(); syncEstimate(true); });
+    $("inputSizeCoin").addEventListener("input", () => { resetSizePct(); syncEstimate(false); });
+    // サイズ％スライダー: 出金可能額の pct% を USD 数量へ反映する（表示・入力補助のみ。発注ロジックは不変）
+    function resetSizePct() {
+      const s = $("sizePct");
+      if (s && s.value !== "0") s.value = "0";
+      const l = $("sizePctLabel");
+      if (l) l.textContent = "0%";
+    }
+    if ($("sizePct")) $("sizePct").addEventListener("input", () => {
+      const pct = Number($("sizePct").value) || 0;
+      const l = $("sizePctLabel");
+      if (l) l.textContent = pct + "%";
+      if (pct > 0 && availUsd > 0) {
+        $("inputSizeUsd").value = String(Math.round(availUsd * pct) / 100);
+        syncEstimate(true);
+      }
+    });
+    // TP/SL はチェックで展開する（外したら入力値もクリアし、ブラケット無し発注に戻す）
+    if ($("inputTpslToggle") && $("tpslWrap")) $("inputTpslToggle").addEventListener("change", () => {
+      const on = $("inputTpslToggle").checked;
+      $("tpslWrap").classList.toggle("open", on);
+      if (!on) { $("inputTp").value = ""; $("inputSl").value = ""; }
+    });
     // ウォレット選択モーダルの配線
     if ($("btnWalletConnect")) $("btnWalletConnect").addEventListener("click", connectViaWalletConnect);
     if ($("btnWalletCancel")) $("btnWalletCancel").addEventListener("click", closeWalletDialog);
