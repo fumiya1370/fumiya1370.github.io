@@ -345,6 +345,48 @@
   .wallet-install{display:flex; flex-direction:column; gap:6px; margin-top:8px;}
   .wallet-install a{background:var(--card2); border:1px solid var(--line); border-radius:6px;
                     padding:8px 10px; color:var(--link); text-decoration:none; font-size:12.5px; font-weight:600;}
+
+  /* ===== 注文タイプ選択（公式HL型: モバイル=ボトムシート / PC=ボタンの下にドロップダウン） =====
+   * 旧来の <select> は長い日本語ラベルが狭いモバイル上段で切れたため廃止し、
+   * アイコン＋名称（小）＋1行説明のリストから選ぶシート式にした。状態は隠し select #inputType が保持する。 */
+  .otype-btn{display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%;
+    background:var(--card2); color:var(--text); border:1px solid var(--line); border-radius:10px;
+    padding:6px 10px; font-size:12.5px; box-shadow:var(--inset-input); cursor:pointer; text-align:left;}
+  .otype-btn .otype-btn-name{overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:600;}
+  .otype-btn .otype-btn-caret{color:var(--muted); font-size:10px; flex:none;}
+  :root:is([data-theme="light"], :not([data-theme])) .otype-btn{background:#f1f2f4; border-color:#e3e6ea; border-radius:999px;}
+  .otype-overlay{display:none; position:fixed; inset:0; z-index:1100;}
+  .otype-overlay.open{display:block;}
+  .otype-scrim{position:absolute; inset:0; background:rgba(10,14,20,.55);}
+  .otype-sheet{position:absolute; left:0; right:0; bottom:0; max-height:86dvh; overflow-y:auto;
+    background:var(--card); color:var(--text); border-top:1px solid var(--line);
+    border-radius:16px 16px 0 0; padding:16px 16px calc(14px + env(safe-area-inset-bottom));
+    box-shadow:var(--shadow-pop);}
+  .otype-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;}
+  .otype-title{font-size:16px; font-weight:600;}
+  .otype-head .x{background:none; border:none; box-shadow:none; font-size:17px; cursor:pointer; color:var(--muted); padding:4px 8px;}
+  .otype-item{display:flex; gap:13px; align-items:flex-start; width:100%; text-align:left;
+    background:none; border:none; box-shadow:none; border-radius:8px; padding:10px 4px; cursor:pointer; color:var(--text);}
+  .otype-item:active{background:var(--card2);}
+  .otype-item .otype-ic{flex:none; width:22px; height:22px; color:var(--muted); margin-top:1px;}
+  .otype-item .otype-ic svg{width:22px; height:22px; display:block;}
+  .otype-item .otype-tx{display:flex; flex-direction:column; gap:2px; min-width:0; flex:1;}
+  .otype-item .otype-name{font-size:14px; font-weight:500; display:flex; align-items:center; gap:8px;}
+  .otype-item .otype-desc{font-size:12px; color:var(--muted); line-height:1.5;}
+  .otype-item.sel .otype-name{color:var(--accent);}
+  .otype-item.sel .otype-ic{color:var(--accent);}
+  .otype-item .otype-check{flex:none; color:var(--accent); font-size:14px; margin-top:2px; visibility:hidden;}
+  .otype-item.sel .otype-check{visibility:visible;}
+  .otype-item.disabled{opacity:.45; cursor:default;}
+  .otype-soon{font-size:10px; font-weight:700; color:var(--muted); border:1px solid var(--line);
+    border-radius:999px; padding:1px 7px; flex:none;}
+  .otype-adv{font-size:13px; color:var(--text); padding:12px 4px 2px; margin-top:4px;}
+  @media (min-width:901px){
+    .otype-scrim{background:transparent;}
+    .otype-sheet{left:auto; right:auto; bottom:auto; width:360px; max-height:72dvh;
+      border:1px solid var(--line); border-radius:14px; padding:14px;}
+    .otype-item:hover{background:var(--card2);}
+  }
   .wallet-install a:hover{border-color:var(--link);}
 
   /* ===== 接続ガイド（承認ステップの進捗表示） ===== */
@@ -768,25 +810,27 @@
     .mk-tabs button.active{background:var(--accent); background:linear-gradient(180deg, color-mix(in srgb, var(--accent) 68%, #ffffff), var(--accent) 55%, color-mix(in srgb, var(--accent) 86%, #000000));
       color:var(--on-accent); border-color:var(--accent);}
     .mk-head{display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr); gap:8px;
-      padding:5px 8px; font-size:10.5px; color:var(--muted); border-bottom:1px solid var(--line);}
-    .mk-head .mk-h2{display:flex; flex-direction:column; text-align:right; line-height:1.5;}
+      padding:4px 8px; font-size:10px; color:var(--muted); border-bottom:1px solid var(--line);}
+    .mk-head .mk-h2{display:flex; flex-direction:column; text-align:right; line-height:1.45;}
+    /* 行の密度は公式HLモバイルに寄せる（小さい文字＋行高圧縮。タップ領域は 48px を確保） */
     .mk2-row{display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr); gap:8px;
-      align-items:center; width:100%; text-align:left; padding:9px 8px; min-height:54px;
+      align-items:center; width:100%; text-align:left; padding:6px 8px; min-height:48px;
       border:none; border-bottom:1px solid var(--line); background:none; box-shadow:none;
       border-radius:0; cursor:pointer;}
     .mk2-row:active{transform:none; background:var(--card2);}
     .mk2-main{display:flex; align-items:center; gap:2px; min-width:0;}
     .mk-star{flex:none; width:30px; height:30px; min-height:30px !important; padding:0; border:none;
-      background:none; box-shadow:none; font-size:16px; color:var(--muted); border-radius:50%;}
+      background:none; box-shadow:none; font-size:15px; color:var(--muted); border-radius:50%;}
     .mk-star.on{color:#f5b301;}
-    .mk2-namewrap{display:flex; align-items:center; flex-wrap:wrap; gap:3px 5px; min-width:0;}
-    .mk2-name{font-size:14px; font-weight:700; white-space:nowrap;}
-    .mk-badge{font-size:9.5px; font-weight:700; color:var(--accent); border:1px solid var(--accent);
-      border-radius:5px; padding:0 4px; line-height:1.8; flex:none;}
-    .mk-badge.xyz{color:var(--muted); border-color:var(--line);}
-    .mk2-vol, .mk2-last{display:flex; flex-direction:column; text-align:right; min-width:0;}
-    .mk2-vol b, .mk2-last b{font-size:13px; font-weight:600; white-space:nowrap;}
-    .mk2-vol span, .mk2-last span{font-size:11px; color:var(--muted); white-space:nowrap;}
+    .mk2-namewrap{display:flex; align-items:center; flex-wrap:wrap; gap:2px 5px; min-width:0;}
+    .mk2-name{font-size:13.5px; font-weight:600; white-space:nowrap; line-height:1.3;}
+    .mk-badge{font-size:9px; font-weight:700; color:var(--accent);
+      background:color-mix(in srgb, var(--accent) 20%, transparent);
+      border:1px solid transparent; border-radius:5px; padding:0 4px; line-height:1.55; flex:none;}
+    .mk-badge.xyz{color:var(--muted); background:none; border-color:var(--line);}
+    .mk2-vol, .mk2-last{display:flex; flex-direction:column; text-align:right; min-width:0; line-height:1.35;}
+    .mk2-vol b, .mk2-last b{font-size:12.5px; font-weight:600; white-space:nowrap;}
+    .mk2-vol span, .mk2-last span{font-size:10.5px; color:var(--muted); white-space:nowrap;}
     .mk2-last span.pos{color:var(--bid);} .mk2-last span.neg{color:var(--ask);}
     .mk-empty{padding:18px 8px; text-align:center; color:var(--muted); font-size:12.5px;}
 
@@ -1143,12 +1187,19 @@
           <span id="levStatus" style="font-size:11.5px; line-height:1.6;"></span>
         </div>
         <label><span data-i18n="type.label">種別</span>
-          <select id="inputType">
+          <button id="typeBtn" class="otype-btn" type="button" aria-haspopup="dialog" data-i18n-aria="type.selectAria" aria-label="注文タイプを選択">
+            <span class="otype-btn-name" id="typeBtnName">成行</span>
+            <span class="otype-btn-caret" aria-hidden="true">▾</span>
+          </button>
+          <select id="inputType" hidden aria-hidden="true" tabindex="-1">
             <option value="market" data-i18n="type.market">成行</option>
             <option value="limit" data-i18n="type.limit">指値</option>
+            <option value="maker" data-i18n="type.maker">メーカー指値（タッチ価格・Post Only）</option>
             <option value="stopMarket" data-i18n="type.stopMarket">逆指値（ストップ成行）</option>
             <option value="stopLimit" data-i18n="type.stopLimit">逆指値（ストップ指値）</option>
-            <option value="maker" data-i18n="type.maker">メーカー指値（タッチ価格・Post Only）</option>
+            <option value="takeMarket" data-i18n="type.takeMarket">逆指値（テイク成行）</option>
+            <option value="takeLimit" data-i18n="type.takeLimit">逆指値（テイク指値）</option>
+            <option value="trailing" data-i18n="type.trailing">トレーリングストップ</option>
             <option value="twap" data-i18n="type.twap">TWAP（時間分割）</option>
           </select>
         </label>
@@ -1221,6 +1272,9 @@
             </label>
           </div>
           <span class="muted" style="font-size:11px;" data-i18n="twap.note">総数量を等分し、子注文を成行で順次発注します。このページを閉じると止まります（サーバー実行ではありません）。</span>
+        </div>
+        <div id="trailFormWrap" style="display:none;">
+          <span class="muted" style="font-size:11px; display:block;" data-i18n="trail.formNote">トレーリングストップは、選択中の銘柄の建玉を価格に追随して成行決済する注文です。「発注する」を押すと、押し戻し幅やサイズを設定する画面が開きます。</span>
         </div>
         <div class="m-inforows">
           <div><span data-i18n="info.liq">清算価格（現在の建玉）</span><b id="mInfoLiq">—</b></div>
@@ -1749,6 +1803,18 @@
       <button id="btnThemeCancel" type="button" style="flex:1;" data-i18n="common.cancel">キャンセル</button>
       <button id="btnThemeApply" type="button" class="primary" style="flex:1;" data-i18n="theme.apply">テーマを適用する</button>
     </div>
+  </div>
+</div>
+
+<!-- ================= 注文タイプ選択シート（公式HL型: アイコン＋名称＋1行説明） ================= -->
+<div class="otype-overlay" id="otypeOverlay">
+  <div class="otype-scrim" id="otypeScrim"></div>
+  <div class="otype-sheet" role="dialog" aria-modal="true" aria-labelledby="otypeTitle">
+    <div class="otype-head">
+      <span class="otype-title" id="otypeTitle" data-i18n="type.sheetTitle">Order Type</span>
+      <button class="x" id="btnOtypeX" type="button" aria-label="閉じる" data-i18n-aria="common.close">✕</button>
+    </div>
+    <div id="otypeList"></div>
   </div>
 </div>
 
@@ -7276,6 +7342,36 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "type.stopLimit": "逆指値（ストップ指値）",
       "type.maker": "メーカー指値（タッチ価格・Post Only）",
       "type.twap": "TWAP（時間分割）",
+      "type.takeMarket": "逆指値（テイク成行）",
+      "type.takeLimit": "逆指値（テイク指値）",
+      "type.trailing": "トレーリングストップ",
+      "type.scale": "スケール",
+      "type.sheetTitle": "注文タイプ",
+      "type.advanced": "高度な注文",
+      "type.selectAria": "注文タイプを選択",
+      "type.name.market": "成行",
+      "type.name.limit": "指値",
+      "type.name.maker": "メーカー指値",
+      "type.name.scale": "スケール",
+      "type.name.stopLimit": "ストップ指値",
+      "type.name.stopMarket": "ストップ成行",
+      "type.name.takeLimit": "テイク指値",
+      "type.name.takeMarket": "テイク成行",
+      "type.name.trailing": "トレーリング",
+      "type.name.twap": "TWAP",
+      "type.desc.market": "市場価格ですぐに約定します",
+      "type.desc.limit": "指定した価格か、それより有利な価格で約定します",
+      "type.desc.maker": "最良気配（タッチ価格）に Post Only で指値を置きます",
+      "type.desc.scale": "価格帯に指値を分割して配置します",
+      "type.desc.stopLimit": "ロングは現在価格の上、ショートは下で指値を発動します",
+      "type.desc.stopMarket": "ロングは現在価格の上、ショートは下で成行を発動します",
+      "type.desc.takeLimit": "ロングは現在価格の下、ショートは上で指値を発動します",
+      "type.desc.takeMarket": "ロングは現在価格の下、ショートは上で成行を発動します",
+      "type.desc.trailing": "価格に追随し、設定した戻り幅で建玉を成行決済します",
+      "type.desc.twap": "設定した時間で注文を小さく分割して発注します",
+      "trail.formNote": "トレーリングストップは、選択中の銘柄の建玉を価格に追随して成行決済する注文です。「発注する」を押すと、押し戻し幅やサイズを設定する画面が開きます。",
+      "trail.errNoPos": "{coin} の建玉がないため、トレーリングは設定できません",
+      "order.takePlaced": "テイク注文を出しました（トリガー価格で発動）",
       "limitPx.label": "指値価格",
       "limitPx.afterTrigger": "発動後の指値価格",
       "triggerPx.label": "トリガー価格（この価格に達したら発動）",
@@ -7730,6 +7826,36 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "type.stopLimit": "Stop Limit",
       "type.maker": "Maker Limit (touch price, Post Only)",
       "type.twap": "TWAP (time-sliced)",
+      "type.takeMarket": "Take Market",
+      "type.takeLimit": "Take Limit",
+      "type.trailing": "Trailing Stop",
+      "type.scale": "Scale",
+      "type.sheetTitle": "Order Type",
+      "type.advanced": "Advanced",
+      "type.selectAria": "Select order type",
+      "type.name.market": "Market",
+      "type.name.limit": "Limit",
+      "type.name.maker": "Maker Limit",
+      "type.name.scale": "Scale",
+      "type.name.stopLimit": "Stop Limit",
+      "type.name.stopMarket": "Stop Market",
+      "type.name.takeLimit": "Take Limit",
+      "type.name.takeMarket": "Take Market",
+      "type.name.trailing": "Trailing Stop",
+      "type.name.twap": "TWAP",
+      "type.desc.market": "Execute immediately at market price.",
+      "type.desc.limit": "Execute at your price or better.",
+      "type.desc.maker": "Post-only limit at the touch price; never takes the book.",
+      "type.desc.scale": "Split limit orders across a price range.",
+      "type.desc.stopLimit": "Trigger limit orders above market for longs, below for shorts.",
+      "type.desc.stopMarket": "Trigger market orders above market for longs, below for shorts.",
+      "type.desc.takeLimit": "Trigger limit orders below market for longs, above for shorts.",
+      "type.desc.takeMarket": "Trigger market orders below market for longs, above for shorts.",
+      "type.desc.trailing": "Follows price; triggers on a set retracement.",
+      "type.desc.twap": "Split order into smaller trades over a set runtime.",
+      "trail.formNote": "A trailing stop closes the position in the selected coin, following the price. Press the order button to open its settings (retracement and size).",
+      "trail.errNoPos": "No {coin} position, so a trailing stop cannot be set",
+      "order.takePlaced": "Take order placed (activates at the trigger price)",
       "limitPx.label": "Limit Price",
       "limitPx.afterTrigger": "Limit price after trigger",
       "triggerPx.label": "Trigger price (activates when reached)",
@@ -8184,6 +8310,36 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "type.stopLimit": "止损限价",
       "type.maker": "Maker 限价（触价 Post Only）",
       "type.twap": "TWAP（时间分割）",
+      "type.takeMarket": "止盈市价",
+      "type.takeLimit": "止盈限价",
+      "type.trailing": "追踪止损",
+      "type.scale": "缩放订单",
+      "type.sheetTitle": "订单类型",
+      "type.advanced": "高级",
+      "type.selectAria": "选择订单类型",
+      "type.name.market": "市价",
+      "type.name.limit": "限价",
+      "type.name.maker": "Maker 限价",
+      "type.name.scale": "缩放",
+      "type.name.stopLimit": "止损限价",
+      "type.name.stopMarket": "止损市价",
+      "type.name.takeLimit": "止盈限价",
+      "type.name.takeMarket": "止盈市价",
+      "type.name.trailing": "追踪止损",
+      "type.name.twap": "TWAP",
+      "type.desc.market": "立即以市场价格成交。",
+      "type.desc.limit": "以指定价格或更优价格成交。",
+      "type.desc.maker": "以最优报价挂 Post Only 限价单。",
+      "type.desc.scale": "在价格区间内分拆挂限价单。",
+      "type.desc.stopLimit": "多头在市价上方、空头在下方触发限价单。",
+      "type.desc.stopMarket": "多头在市价上方、空头在下方触发市价单。",
+      "type.desc.takeLimit": "多头在市价下方、空头在上方触发限价单。",
+      "type.desc.takeMarket": "多头在市价下方、空头在上方触发市价单。",
+      "type.desc.trailing": "跟随价格，在设定的回撤幅度以市价平仓。",
+      "type.desc.twap": "在设定时间内将订单拆分成交。",
+      "trail.formNote": "追踪止损会跟随价格以市价平掉所选币种的持仓。点击下单按钮将打开设置（回撤幅度与数量）。",
+      "trail.errNoPos": "没有 {coin} 持仓，无法设置追踪止损",
+      "order.takePlaced": "已下止盈单（在触发价格触发）",
       "limitPx.label": "限价价格",
       "limitPx.afterTrigger": "触发后的限价价格",
       "triggerPx.label": "触发价格（达到该价格后触发）",
@@ -8638,6 +8794,36 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "type.stopLimit": "스톱 지정가",
       "type.maker": "메이커 지정가 (터치 가격, Post Only)",
       "type.twap": "TWAP (시간 분할)",
+      "type.takeMarket": "테이크 마켓",
+      "type.takeLimit": "테이크 리밋",
+      "type.trailing": "트레일링 스톱",
+      "type.scale": "스케일",
+      "type.sheetTitle": "주문 유형",
+      "type.advanced": "고급",
+      "type.selectAria": "주문 유형 선택",
+      "type.name.market": "시장가",
+      "type.name.limit": "지정가",
+      "type.name.maker": "메이커 지정가",
+      "type.name.scale": "스케일",
+      "type.name.stopLimit": "스톱 리밋",
+      "type.name.stopMarket": "스톱 마켓",
+      "type.name.takeLimit": "테이크 리밋",
+      "type.name.takeMarket": "테이크 마켓",
+      "type.name.trailing": "트레일링 스톱",
+      "type.name.twap": "TWAP",
+      "type.desc.market": "시장 가격으로 즉시 체결됩니다.",
+      "type.desc.limit": "지정한 가격 또는 더 유리한 가격에 체결됩니다.",
+      "type.desc.maker": "최우선 호가에 Post Only 지정가를 겁니다.",
+      "type.desc.scale": "가격 범위에 지정가를 나눠 배치합니다.",
+      "type.desc.stopLimit": "롱은 시장가 위, 숏은 아래에서 지정가를 발동합니다.",
+      "type.desc.stopMarket": "롱은 시장가 위, 숏은 아래에서 시장가를 발동합니다.",
+      "type.desc.takeLimit": "롱은 시장가 아래, 숏은 위에서 지정가를 발동합니다.",
+      "type.desc.takeMarket": "롱은 시장가 아래, 숏은 위에서 시장가를 발동합니다.",
+      "type.desc.trailing": "가격을 따라가며 설정한 되돌림에서 시장가로 청산합니다.",
+      "type.desc.twap": "설정한 시간 동안 주문을 나눠 체결합니다.",
+      "trail.formNote": "트레일링 스톱은 선택한 종목의 포지션을 가격에 따라가며 시장가로 청산합니다. 주문 버튼을 누르면 되돌림 폭과 사이즈 설정 화면이 열립니다.",
+      "trail.errNoPos": "{coin} 포지션이 없어 트레일링을 설정할 수 없습니다",
+      "order.takePlaced": "테이크 주문을 냈습니다(트리거 가격에서 발동)",
       "limitPx.label": "지정 가격",
       "limitPx.afterTrigger": "발동 후 지정 가격",
       "triggerPx.label": "트리거 가격(이 가격에 도달하면 발동)",
@@ -10185,10 +10371,10 @@ window.COIN_LOGOS = {
         typeEl.dispatchEvent(new Event("change", { bubbles: true }));
         limitEl.value = String(clean);
         limitEl.dispatchEvent(new Event("input", { bubbles: true }));
-      } else if (ty === "limit" || ty === "stopLimit") {
+      } else if (ty === "limit" || ty === "stopLimit" || ty === "takeLimit") {
         limitEl.value = String(clean);
         limitEl.dispatchEvent(new Event("input", { bubbles: true }));
-      } else if (ty === "stopMarket" && trigEl) {
+      } else if ((ty === "stopMarket" || ty === "takeMarket") && trigEl) {
         trigEl.value = String(clean);
         trigEl.dispatchEvent(new Event("input", { bubbles: true }));
       }
@@ -11148,11 +11334,11 @@ window.COIN_LOGOS = {
     /* ---- 数量 USD⇔コイン 同期と見積り ---- */
     function refPrice() {
       const type = $("inputType").value;
-      if (type === "limit" || type === "stopLimit") {
+      if (type === "limit" || type === "stopLimit" || type === "takeLimit") {
         const px = Number($("inputLimitPx").value);
         if (px > 0) return px;
       }
-      if (type === "stopMarket" || type === "stopLimit") {
+      if (type === "stopMarket" || type === "stopLimit" || type === "takeMarket" || type === "takeLimit") {
         const tp = Number(($("inputTriggerPx") || {}).value);
         if (tp > 0) return tp;
       }
@@ -11454,6 +11640,13 @@ window.COIN_LOGOS = {
       const meta = { index: m.asset, szDecimals: m.szDecimals };
       const isBuy = S.isBuy;
       const type = $("inputType").value;
+      if (type === "trailing") {
+        // トレーリングは建玉に対する決済注文: フォームの数量は使わず、建玉カードと同じ設定ダイアログを開く
+        if (!currentPos) await refreshPosContext();
+        if (!currentPos) { setOrderResult(t("trail.errNoPos", { coin: m.coin }), false); return; }
+        await TermTrade.openTrailing(m.coin);
+        return;
+      }
       const szRaw = Number($("inputSizeCoin").value);
       if (!(szRaw > 0)) { log("数量（コイン）を入力してください"); setOrderResult(t("order.errNoSize"), false); return; }
       const sz = HLSigning.roundSize(szRaw, meta.szDecimals);
@@ -11477,12 +11670,12 @@ window.COIN_LOGOS = {
         const mid = Number(mids[m.coin]);
         if (!mid) { log("mid 価格が取得できません: " + m.coin); setOrderResult(t("order.errNoPrice"), false); return; }
 
-        const isStop = type === "stopMarket" || type === "stopLimit";
+        const isTrigger = type === "stopMarket" || type === "stopLimit" || type === "takeMarket" || type === "takeLimit";
         const reduceOnly = !!($("inputReduceOnly") && $("inputReduceOnly").checked);
         const tpIn = Number($("inputTp").value);
         const slIn = Number($("inputSl").value);
         const hasBracket = tpIn > 0 || slIn > 0;
-        if (isStop && hasBracket) {
+        if (isTrigger && hasBracket) {
           log("逆指値と TP/SL の同時指定はできません");
           setOrderResult(t("order.errStopBracket"), false);
           return;
@@ -11511,21 +11704,22 @@ window.COIN_LOGOS = {
           limitPx = HLSigning.roundPrice(pxIn, meta.szDecimals);
           orderType = { limit: { tif: "Gtc" } };
         } else {
-          // 逆指値（単体トリガー注文）: TP/SL 子注文と同じ wire 形式 {trigger:{isMarket, triggerPx, tpsl}}
+          // トリガー注文（単体）: TP/SL 子注文と同じ wire 形式 {trigger:{isMarket, triggerPx, tpsl}}
           // だが、grouping は "na"（入口に紐づかない単独注文）で出す点が子注文と違う。
-          // tpsl はストップ注文なので "sl"（公式の Stop Market / Stop Limit と同じ）。
+          // tpsl はストップ系が "sl"、テイク系が "tp"（公式の Stop/Take Market・Limit と同じ）。
           const trigIn = Number($("inputTriggerPx").value);
           if (!(trigIn > 0)) { log("トリガー価格を入力してください"); setOrderResult(t("order.errNoTriggerPx"), false); return; }
           const triggerPx = HLSigning.roundPrice(trigIn, meta.szDecimals);
-          if (type === "stopMarket") {
+          const tpsl = type.startsWith("take") ? "tp" : "sl";
+          if (type === "stopMarket" || type === "takeMarket") {
             // 発動後は成行相当: p は発動後の上限/下限価格（成行と同じ ±5% バウンド）
             limitPx = HLSigning.roundPrice(triggerPx * (isBuy ? 1.05 : 0.95), meta.szDecimals);
-            orderType = { trigger: { isMarket: true, triggerPx, tpsl: "sl" } };
+            orderType = { trigger: { isMarket: true, triggerPx, tpsl } };
           } else {
             const pxIn = Number($("inputLimitPx").value);
             if (!(pxIn > 0)) { log("発動後の指値価格を入力してください"); setOrderResult(t("order.errNoPostTriggerPx"), false); return; }
             limitPx = HLSigning.roundPrice(pxIn, meta.szDecimals);
-            orderType = { trigger: { isMarket: false, triggerPx, tpsl: "sl" } };
+            orderType = { trigger: { isMarket: false, triggerPx, tpsl } };
           }
         }
 
@@ -11570,7 +11764,7 @@ window.COIN_LOGOS = {
           const s0 = statuses[0] || {};
           if (s0.error) setOrderResult(t("order.errOrder", { err: s0.error }), false);
           else if (s0.filled) setOrderResult(t("order.filled", { coin: m.coin, side: t(isBuy ? "sideWord.buy" : "sideWord.sell"), sz: s0.filled.totalSz, px: s0.filled.avgPx }), true);
-          else if (s0.resting) setOrderResult(isStop ? t("order.stopPlaced") : t("order.limitPlaced"), true);
+          else if (s0.resting) setOrderResult(isTrigger ? t(type.startsWith("take") ? "order.takePlaced" : "order.stopPlaced") : t("order.limitPlaced"), true);
           else setOrderResult(t("order.sent"), true);
         } else {
           setOrderResult(t("order.sentDetail"), true);
@@ -12420,19 +12614,98 @@ window.COIN_LOGOS = {
     $("btnSideSell").addEventListener("click", () => { S.isBuy = false; syncSide(); });
     $("inputType").addEventListener("change", () => {
       const t = $("inputType").value;
-      $("limitPxWrap").style.display = (t === "limit" || t === "stopLimit") ? "" : "none";
-      if ($("triggerPxWrap")) $("triggerPxWrap").style.display = (t === "stopMarket" || t === "stopLimit") ? "" : "none";
-      if ($("limitPxLabel")) $("limitPxLabel").textContent = t === "stopLimit" ? window.t("limitPx.afterTrigger") : window.t("limitPx.label");
+      $("limitPxWrap").style.display = (t === "limit" || t === "stopLimit" || t === "takeLimit") ? "" : "none";
+      if ($("triggerPxWrap")) $("triggerPxWrap").style.display = (t === "stopMarket" || t === "stopLimit" || t === "takeMarket" || t === "takeLimit") ? "" : "none";
+      if ($("limitPxLabel")) $("limitPxLabel").textContent = (t === "stopLimit" || t === "takeLimit") ? window.t("limitPx.afterTrigger") : window.t("limitPx.label");
       syncEstimate(true);
     });
-    // メーカー指値／TWAP 選択時だけ、それぞれの設定欄を出す（既存の種別ハンドラとは別に配線）
+    // メーカー指値／TWAP／トレーリング 選択時だけ、それぞれの設定欄を出す（既存の種別ハンドラとは別に配線）
     $("inputType").addEventListener("change", () => {
       const ty = $("inputType").value;
       if ($("chaseWrap")) $("chaseWrap").style.display = ty === "maker" ? "" : "none";
       if ($("twapWrap")) $("twapWrap").style.display = ty === "twap" ? "" : "none";
+      if ($("trailFormWrap")) $("trailFormWrap").style.display = ty === "trailing" ? "" : "none";
       const cn = $("chaseNote");
       if (cn) cn.textContent = t("chase.note", { max: CHASE_MAX });
     });
+    /* ---- 注文タイプ選択シート（公式HL型） ----
+     * 状態の正は隠し select #inputType（全ロジックが .value を読む）。ボタンは現在値の短い名称を示し、
+     * シートで選ぶと select に値を入れて change を発火する（既存ハンドラがそのまま動く）。
+     * Scale は未実装のため「準備中」バッジ付きで無効表示（ドロワーの準備中表記と統一）。 */
+    const OTYPE_ICONS = {
+      market: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.8 22l8.7-11.5H12z"/></svg>',
+      limit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 8h8.5M17.5 8H20M4 16h2.5M11.5 16H20"/><circle cx="15" cy="8" r="2.3"/><circle cx="9" cy="16" r="2.3"/></svg>',
+      maker: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><path d="M12 3v3.5M12 17.5V21M3 12h3.5M17.5 12H21"/><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/></svg>',
+      scale: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 5.5h16M4 10.5h12M4 15.5h8M4 20.5h4"/></svg>',
+      stopLimit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h16" stroke-dasharray="3 3.5"/><path d="M4 20l5-5.5 3.5 2.5L19 10"/></svg>',
+      stopMarket: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16" stroke-dasharray="3 3.5"/><path d="M12 16.5v-11"/><path d="M6.8 10.7 12 5.5l5.2 5.2"/></svg>',
+      takeLimit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17.5h16" stroke-dasharray="3 3.5"/><path d="M4 4.5 9 10l3.5-2.5L19 14"/></svg>',
+      takeMarket: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16" stroke-dasharray="3 3.5"/><path d="M12 4.5v11"/><path d="m6.8 10.3 5.2 5.2 5.2-5.2"/></svg>',
+      trailing: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19.5c4-.8 5-5.5 8.5-7.3 2.3-1.2 4.3-3 6-6.2" stroke-dasharray="3.5 3"/><circle cx="4.5" cy="19.5" r="1.7" fill="currentColor" stroke="none"/><path d="M14.8 6h5.2v5.2"/></svg>',
+      twap: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3.2 2.2"/></svg>',
+    };
+    const OTYPE_ITEMS = [
+      { v: "market" }, { v: "limit" }, { v: "maker" },
+      { heading: true },
+      { v: "scale", disabled: true }, { v: "stopLimit" }, { v: "stopMarket" },
+      { v: "takeLimit" }, { v: "takeMarket" }, { v: "trailing" }, { v: "twap" },
+    ];
+    function syncTypeBtn() {
+      const nameEl = $("typeBtnName");
+      if (nameEl) nameEl.textContent = t("type.name." + $("inputType").value);
+    }
+    function renderOtypeList() {
+      const list = $("otypeList");
+      if (!list) return;
+      const cur = $("inputType").value;
+      list.innerHTML = OTYPE_ITEMS.map((it) => {
+        if (it.heading) return '<div class="otype-adv">' + t("type.advanced") + "</div>";
+        const sel = it.v === cur;
+        return '<button type="button" class="otype-item' + (sel ? " sel" : "") + (it.disabled ? " disabled" : "") + '"' +
+          ' data-otype="' + it.v + '"' + (it.disabled ? ' aria-disabled="true"' : "") + '>' +
+          '<span class="otype-ic">' + (OTYPE_ICONS[it.v] || "") + "</span>" +
+          '<span class="otype-tx"><span class="otype-name">' + t("type.name." + it.v) +
+          (it.disabled ? '<span class="otype-soon">' + t("common.soon") + "</span>" : "") + "</span>" +
+          '<span class="otype-desc">' + t("type.desc." + it.v) + "</span></span>" +
+          '<span class="otype-check" aria-hidden="true">✓</span></button>';
+      }).join("");
+      list.querySelectorAll("[data-otype]").forEach((b) => b.addEventListener("click", () => {
+        const v = b.getAttribute("data-otype");
+        if (b.classList.contains("disabled")) return; // 準備中は選べない
+        const sel = $("inputType");
+        if (sel.value !== v) {
+          sel.value = v;
+          sel.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+        syncTypeBtn();
+        closeOtypeSheet();
+      }));
+    }
+    function openOtypeSheet() {
+      const ov = $("otypeOverlay");
+      if (!ov) return;
+      renderOtypeList();
+      ov.classList.add("open");
+      // PC ではボタンの下にドロップダウンとして出す（モバイルは CSS のボトムシート）
+      const sheet = ov.querySelector(".otype-sheet");
+      const btn = $("typeBtn");
+      if (sheet && btn && window.innerWidth > 900) {
+        const r = btn.getBoundingClientRect();
+        sheet.style.top = Math.round(r.bottom + 6) + "px";
+        sheet.style.left = Math.max(8, Math.round(r.right - 360)) + "px";
+      } else if (sheet) {
+        sheet.style.top = ""; sheet.style.left = "";
+      }
+    }
+    function closeOtypeSheet() {
+      const ov = $("otypeOverlay");
+      if (ov) ov.classList.remove("open");
+    }
+    if ($("typeBtn")) $("typeBtn").addEventListener("click", openOtypeSheet);
+    if ($("btnOtypeX")) $("btnOtypeX").addEventListener("click", closeOtypeSheet);
+    if ($("otypeScrim")) $("otypeScrim").addEventListener("click", closeOtypeSheet);
+    $("inputType").addEventListener("change", syncTypeBtn);
+    syncTypeBtn();
     { const cn0 = $("chaseNote"); if (cn0) cn0.textContent = t("chase.note", { max: CHASE_MAX }); }
     if ($("btnExecStop")) $("btnExecStop").addEventListener("click", () => stopExec(true));
     $("inputLimitPx").addEventListener("input", () => syncEstimate(true));
@@ -12569,7 +12842,9 @@ window.COIN_LOGOS = {
       const cn2 = $("chaseNote");
       if (cn2) cn2.textContent = t("chase.note", { max: CHASE_MAX });
       const tt = $("inputType").value;
-      if ($("limitPxLabel")) $("limitPxLabel").textContent = tt === "stopLimit" ? t("limitPx.afterTrigger") : t("limitPx.label");
+      if ($("limitPxLabel")) $("limitPxLabel").textContent = (tt === "stopLimit" || tt === "takeLimit") ? t("limitPx.afterTrigger") : t("limitPx.label");
+      syncTypeBtn();
+      renderOtypeList();
     });
     /* ================================================================
      * PC ホットキー（Insilico 相当の最小セット）
@@ -12582,7 +12857,7 @@ window.COIN_LOGOS = {
     if ($("btnHotkeyX")) $("btnHotkeyX").addEventListener("click", closeHotkeyDialog);
     if (hkDialog) hkDialog.addEventListener("click", (ev) => { if (ev.target === hkDialog) closeHotkeyDialog(); });
     function closeAnyModal() {
-      for (const id of ["walletDialog", "closeDialog", "fundDialog", "hotkeyDialog", "themeDialog", "drawer", "drawerBackdrop", "tfEditPanel", "langMenu"]) {
+      for (const id of ["walletDialog", "closeDialog", "fundDialog", "hotkeyDialog", "themeDialog", "drawer", "drawerBackdrop", "tfEditPanel", "langMenu", "otypeOverlay"]) {
         const el = $(id);
         if (el) el.classList.remove("open");
       }
@@ -14599,296 +14874,272 @@ window.COIN_LOGOS = {
 </script>
 <script>window.__SUMMARY_JSON__ = {
  "generated_from": {
-  "whale_snapshot": "snapshot_2026-12-01T11-22-35Z.json",
-  "whale_prev_snapshot": "snapshot_2026-12-01T10-51-01Z.json",
-  "liq_snapshot": "snapshot_2026-12-01T11-19-42Z.json"
+  "whale_snapshot": "snapshot_2026-12-01T12-02-15Z.json",
+  "whale_prev_snapshot": "snapshot_2026-12-01T11-51-30Z.json",
+  "liq_snapshot": "snapshot_2026-12-01T12-00-14Z.json"
  },
  "whale_meta": {
-  "taken_at_utc": "2026-12-01T11:22:35.950306+00:00",
+  "taken_at_utc": "2026-12-01T12:02:15.972960+00:00",
   "sample_size": 923,
   "errors": 0
  },
  "liq_meta": {
-  "collected_at_utc": "2026-12-01T11:19:42.171361+00:00",
+  "collected_at_utc": "2026-12-01T12:00:14.255207+00:00",
   "addresses_polled": 8752,
-  "watchlist_count": 593,
+  "watchlist_count": 586,
   "range_pct": 15.0
  },
  "coins": {
   "BTC": {
    "whale": {
-    "long_accounts": 85,
-    "short_accounts": 89,
-    "long_usd": 412476446.14,
-    "short_usd": 527751955.55,
-    "ls_ratio_size": 0.782,
-    "ls_ratio_accounts": 0.955,
+    "long_accounts": 84,
+    "short_accounts": 90,
+    "long_usd": 409898895.5,
+    "short_usd": 534394847.64,
+    "ls_ratio_size": 0.767,
+    "ls_ratio_accounts": 0.933,
     "movers": [
      {
-      "address": "0xecb63caa47c7c4e77f60f1ce858cf28dc2b82b00",
-      "from_usd": -22898231.71,
-      "to_usd": -26727774.32,
-      "delta_usd": -3829542.61
-     },
-     {
-      "address": "0xbc1bc64be47052fbab69d12fe5da1c3327788d1b",
-      "from_usd": 6128700.0,
-      "to_usd": 9920411.21,
-      "delta_usd": 3791711.21
-     },
-     {
-      "address": "0x69980c845c82e40e5f8ae9d2280cac086a5179ba",
-      "from_usd": -1908470.64,
+      "address": "0xcd2123d3f00325fa83b2743ed85844f8d4bb9826",
+      "from_usd": -698998.24,
       "to_usd": 0.0,
-      "delta_usd": 1908470.64
-     },
-     {
-      "address": "0xfc667adba8d4837586078f4fdcdc29804337ca06",
-      "from_usd": -11993638.89,
-      "to_usd": -13282255.81,
-      "delta_usd": -1288616.91
-     },
-     {
-      "address": "0x6be7cd561eb0132746638a81d4f9b0ab937e6e6b",
-      "from_usd": -551448.0,
-      "to_usd": 552024.0,
-      "delta_usd": 1103472.0
+      "delta_usd": 698998.24
      }
     ],
     "change": {
-     "long_accounts": 1,
-     "short_accounts": 0,
-     "long_usd": 4379049.24,
-     "short_usd": 5772918.03
+     "long_accounts": 0,
+     "short_accounts": -1,
+     "long_usd": 107886.86,
+     "short_usd": -703154.76
     }
    },
    "liq": {
-    "mark_px": 61329.0,
-    "long_within_usd": 331068164.09,
-    "short_within_usd": 167800942.85,
-    "long_beyond_usd": 501392071.7,
-    "short_beyond_usd": 630743407.66,
-    "positions_found": 1254,
+    "mark_px": 61247.0,
+    "long_within_usd": 333576577.22,
+    "short_within_usd": 171240826.47,
+    "long_beyond_usd": 494226304.51,
+    "short_beyond_usd": 628485542.69,
+    "positions_found": 1242,
     "top_long_clusters": [
      {
       "from_pct": -7,
       "to_pct": -6,
-      "price_from": 57035.97,
-      "price_to": 57649.26,
-      "usd": 91513144.55
+      "price_from": 56959.71,
+      "price_to": 57572.18,
+      "usd": 95739429.91
      },
      {
       "from_pct": -10,
       "to_pct": -9,
-      "price_from": 55196.1,
-      "price_to": 55809.39,
-      "usd": 65617586.91
+      "price_from": 55122.3,
+      "price_to": 55734.77,
+      "usd": 62272156.78
      },
      {
       "from_pct": -2,
       "to_pct": -1,
-      "price_from": 60102.42,
-      "price_to": 60715.71,
-      "usd": 40051063.78
+      "price_from": 60022.06,
+      "price_to": 60634.53,
+      "usd": 40071772.89
      }
     ],
     "top_short_clusters": [
      {
       "from_pct": 14,
       "to_pct": 15,
-      "price_from": 69915.06,
-      "price_to": 70528.35,
-      "usd": 90618965.55
+      "price_from": 69821.58,
+      "price_to": 70434.05,
+      "usd": 90599950.35
      },
      {
-      "from_pct": 3,
-      "to_pct": 4,
-      "price_from": 63168.87,
-      "price_to": 63782.16,
-      "usd": 20042983.64
+      "from_pct": 2,
+      "to_pct": 3,
+      "price_from": 62471.94,
+      "price_to": 63084.41,
+      "usd": 22016734.54
      },
      {
       "from_pct": 0,
       "to_pct": 1,
-      "price_from": 61329.0,
-      "price_to": 61942.29,
-      "usd": 17424747.83
+      "price_from": 61247.0,
+      "price_to": 61859.47,
+      "usd": 15283374.06
      }
     ],
     "buckets": [
      {
       "from_pct": -15,
       "to_pct": -14,
-      "long_usd": 3271800.18,
+      "long_usd": 6993204.97,
       "short_usd": 0.0
      },
      {
       "from_pct": -14,
       "to_pct": -13,
-      "long_usd": 4427174.7,
+      "long_usd": 4452511.07,
       "short_usd": 0.0
      },
      {
       "from_pct": -13,
       "to_pct": -12,
-      "long_usd": 19374144.57,
+      "long_usd": 17660576.6,
       "short_usd": 0.0
      },
      {
       "from_pct": -12,
       "to_pct": -11,
-      "long_usd": 12265068.91,
+      "long_usd": 2202243.9,
       "short_usd": 0.0
      },
      {
       "from_pct": -11,
       "to_pct": -10,
-      "long_usd": 9049973.42,
+      "long_usd": 20040204.12,
       "short_usd": 0.0
      },
      {
       "from_pct": -10,
       "to_pct": -9,
-      "long_usd": 65617586.91,
+      "long_usd": 62272156.78,
       "short_usd": 0.0
      },
      {
       "from_pct": -9,
       "to_pct": -8,
-      "long_usd": 26371451.04,
+      "long_usd": 9733692.24,
       "short_usd": 0.0
      },
      {
       "from_pct": -8,
       "to_pct": -7,
-      "long_usd": 15810255.93,
+      "long_usd": 31438453.74,
       "short_usd": 0.0
      },
      {
       "from_pct": -7,
       "to_pct": -6,
-      "long_usd": 91513144.55,
+      "long_usd": 95739429.91,
       "short_usd": 0.0
      },
      {
       "from_pct": -6,
       "to_pct": -5,
-      "long_usd": 15477677.65,
+      "long_usd": 14401874.33,
       "short_usd": 0.0
      },
      {
       "from_pct": -5,
       "to_pct": -4,
-      "long_usd": 4947797.57,
+      "long_usd": 5995777.35,
       "short_usd": 0.0
      },
      {
       "from_pct": -4,
       "to_pct": -3,
-      "long_usd": 20149908.95,
+      "long_usd": 5695372.35,
       "short_usd": 0.0
      },
      {
       "from_pct": -3,
       "to_pct": -2,
-      "long_usd": 2741115.91,
+      "long_usd": 16879306.98,
       "short_usd": 0.0
      },
      {
       "from_pct": -2,
       "to_pct": -1,
-      "long_usd": 40051063.78,
+      "long_usd": 40071772.89,
       "short_usd": 0.0
      },
      {
       "from_pct": 0,
       "to_pct": 1,
       "long_usd": 0.0,
-      "short_usd": 17424747.83
+      "short_usd": 15283374.06
      },
      {
       "from_pct": 1,
       "to_pct": 2,
       "long_usd": 0.0,
-      "short_usd": 9323894.95
+      "short_usd": 9700296.16
      },
      {
       "from_pct": 2,
       "to_pct": 3,
       "long_usd": 0.0,
-      "short_usd": 5170706.32
+      "short_usd": 22016734.54
      },
      {
       "from_pct": 3,
       "to_pct": 4,
       "long_usd": 0.0,
-      "short_usd": 20042983.64
+      "short_usd": 8321006.07
      },
      {
       "from_pct": 4,
       "to_pct": 5,
       "long_usd": 0.0,
-      "short_usd": 619914.19
+      "short_usd": 637088.65
      },
      {
       "from_pct": 5,
       "to_pct": 6,
       "long_usd": 0.0,
-      "short_usd": 3819140.09
+      "short_usd": 2593925.71
      },
      {
       "from_pct": 6,
       "to_pct": 7,
       "long_usd": 0.0,
-      "short_usd": 1285974.69
+      "short_usd": 2505161.35
      },
      {
       "from_pct": 7,
       "to_pct": 8,
       "long_usd": 0.0,
-      "short_usd": 8576251.3
+      "short_usd": 3993492.32
      },
      {
       "from_pct": 8,
       "to_pct": 9,
       "long_usd": 0.0,
-      "short_usd": 6385091.99
+      "short_usd": 11054131.14
      },
      {
       "from_pct": 9,
       "to_pct": 10,
       "long_usd": 0.0,
-      "short_usd": 2297871.79
+      "short_usd": 2372963.85
      },
      {
       "from_pct": 10,
       "to_pct": 11,
       "long_usd": 0.0,
-      "short_usd": 337791.55
+      "short_usd": 337686.68
      },
      {
       "from_pct": 11,
       "to_pct": 12,
       "long_usd": 0.0,
-      "short_usd": 544668.63
+      "short_usd": 545149.63
      },
      {
       "from_pct": 12,
       "to_pct": 13,
       "long_usd": 0.0,
-      "short_usd": 918036.58
+      "short_usd": 918121.28
      },
      {
       "from_pct": 13,
       "to_pct": 14,
       "long_usd": 0.0,
-      "short_usd": 434903.75
+      "short_usd": 361744.67
      },
      {
       "from_pct": 14,
       "to_pct": 15,
       "long_usd": 0.0,
-      "short_usd": 90618965.55
+      "short_usd": 90599950.35
      }
     ]
    }
@@ -14897,210 +15148,210 @@ window.COIN_LOGOS = {
    "whale": {
     "long_accounts": 54,
     "short_accounts": 52,
-    "long_usd": 173812349.32,
-    "short_usd": 249425647.45,
-    "ls_ratio_size": 0.697,
+    "long_usd": 174049088.72,
+    "short_usd": 246587061.75,
+    "ls_ratio_size": 0.706,
     "ls_ratio_accounts": 1.038,
     "movers": [
      {
       "address": "0xf517639a8872e756ac98d3c65507d2ebc25cc032",
-      "from_usd": -9098375.02,
-      "to_usd": -3305641.92,
-      "delta_usd": 5792733.1
+      "from_usd": -2657701.53,
+      "to_usd": 0.0,
+      "delta_usd": 2657701.53
+     },
+     {
+      "address": "0x53d46373a2431cb7d79da4dfa4a2739cc53dd6d8",
+      "from_usd": -854250.0,
+      "to_usd": 0.0,
+      "delta_usd": 854250.0
      }
     ],
     "change": {
-     "long_accounts": 0,
-     "short_accounts": 0,
-     "long_usd": -702528.59,
-     "short_usd": -4956311.33
+     "long_accounts": -2,
+     "short_accounts": 1,
+     "long_usd": -336550.74,
+     "short_usd": -2962745.8
     }
    },
    "liq": {
-    "mark_px": 1712.6,
-    "long_within_usd": 69059569.03,
-    "short_within_usd": 49343522.4,
-    "long_beyond_usd": 310797823.12,
-    "short_beyond_usd": 362768414.26,
-    "positions_found": 636,
+    "mark_px": 1709.5,
+    "long_within_usd": 69124224.97,
+    "short_within_usd": 49286581.25,
+    "long_beyond_usd": 310839987.47,
+    "short_beyond_usd": 359687712.54,
+    "positions_found": 639,
     "top_long_clusters": [
      {
       "from_pct": -6,
       "to_pct": -5,
-      "price_from": 1609.844,
-      "price_to": 1626.97,
-      "usd": 19948568.67
+      "price_from": 1606.93,
+      "price_to": 1624.025,
+      "usd": 25330729.88
      },
      {
       "from_pct": -8,
       "to_pct": -7,
-      "price_from": 1575.592,
-      "price_to": 1592.718,
-      "usd": 14377900.74
+      "price_from": 1572.74,
+      "price_to": 1589.835,
+      "usd": 13764032.0
      },
      {
-      "from_pct": -5,
-      "to_pct": -4,
-      "price_from": 1626.97,
-      "price_to": 1644.096,
-      "usd": 11129305.35
+      "from_pct": -4,
+      "to_pct": -3,
+      "price_from": 1641.12,
+      "price_to": 1658.215,
+      "usd": 11064987.69
      }
     ],
     "top_short_clusters": [
      {
-      "from_pct": 13,
-      "to_pct": 14,
-      "price_from": 1935.238,
-      "price_to": 1952.364,
-      "usd": 14799415.51
+      "from_pct": 14,
+      "to_pct": 15,
+      "price_from": 1948.83,
+      "price_to": 1965.925,
+      "usd": 21787052.15
      },
      {
       "from_pct": 12,
       "to_pct": 13,
-      "price_from": 1918.112,
-      "price_to": 1935.238,
-      "usd": 8691844.99
+      "price_from": 1914.64,
+      "price_to": 1931.735,
+      "usd": 8849286.77
      },
      {
-      "from_pct": 7,
-      "to_pct": 8,
-      "price_from": 1832.482,
-      "price_to": 1849.608,
-      "usd": 7548421.46
+      "from_pct": 1,
+      "to_pct": 2,
+      "price_from": 1726.595,
+      "price_to": 1743.69,
+      "usd": 8156500.4
      }
     ],
     "buckets": [
      {
       "from_pct": -15,
       "to_pct": -14,
-      "long_usd": 10528489.64,
+      "long_usd": 143511.12,
       "short_usd": 0.0
      },
      {
       "from_pct": -14,
       "to_pct": -13,
-      "long_usd": 219200.93,
+      "long_usd": 10254600.0,
       "short_usd": 0.0
      },
      {
       "from_pct": -13,
       "to_pct": -12,
-      "long_usd": 2654530.0,
+      "long_usd": 219418.68,
       "short_usd": 0.0
      },
      {
       "from_pct": -12,
       "to_pct": -11,
-      "long_usd": 2068239.09,
+      "long_usd": 519862.12,
       "short_usd": 0.0
      },
      {
       "from_pct": -11,
       "to_pct": -10,
-      "long_usd": 428125.0,
+      "long_usd": 4885316.55,
       "short_usd": 0.0
      },
      {
       "from_pct": -10,
       "to_pct": -9,
-      "long_usd": 260204.33,
+      "long_usd": 384562.34,
       "short_usd": 0.0
      },
      {
       "from_pct": -9,
       "to_pct": -8,
-      "long_usd": 1190008.02,
+      "long_usd": 878073.91,
       "short_usd": 0.0
      },
      {
       "from_pct": -8,
       "to_pct": -7,
-      "long_usd": 14377900.74,
+      "long_usd": 13764032.0,
       "short_usd": 0.0
      },
      {
       "from_pct": -7,
       "to_pct": -6,
-      "long_usd": 5601472.91,
+      "long_usd": 1079119.75,
       "short_usd": 0.0
      },
      {
       "from_pct": -6,
       "to_pct": -5,
-      "long_usd": 19948568.67,
+      "long_usd": 25330729.88,
       "short_usd": 0.0
      },
      {
       "from_pct": -5,
       "to_pct": -4,
-      "long_usd": 11129305.35,
+      "long_usd": 458091.23,
       "short_usd": 0.0
      },
      {
       "from_pct": -4,
       "to_pct": -3,
-      "long_usd": 520923.32,
+      "long_usd": 11064987.69,
       "short_usd": 0.0
      },
      {
       "from_pct": -3,
       "to_pct": -2,
-      "long_usd": 131386.36,
+      "long_usd": 100425.83,
       "short_usd": 0.0
      },
      {
       "from_pct": -2,
       "to_pct": -1,
-      "long_usd": 1214.67,
+      "long_usd": 41493.89,
       "short_usd": 0.0
-     },
-     {
-      "from_pct": 0,
-      "to_pct": 1,
-      "long_usd": 0.0,
-      "short_usd": 1550800.2
      },
      {
       "from_pct": 1,
       "to_pct": 2,
       "long_usd": 0.0,
-      "short_usd": 6650401.3
+      "short_usd": 8156500.4
      },
      {
       "from_pct": 2,
       "to_pct": 3,
       "long_usd": 0.0,
-      "short_usd": 551326.93
+      "short_usd": 393613.65
      },
      {
       "from_pct": 3,
       "to_pct": 4,
       "long_usd": 0.0,
-      "short_usd": 223999.89
+      "short_usd": 333374.36
      },
      {
       "from_pct": 4,
       "to_pct": 5,
       "long_usd": 0.0,
-      "short_usd": 60037.82
+      "short_usd": 147438.11
      },
      {
-      "from_pct": 5,
-      "to_pct": 6,
+      "from_pct": 6,
+      "to_pct": 7,
       "long_usd": 0.0,
-      "short_usd": 1080.36
+      "short_usd": 1970.8
      },
      {
       "from_pct": 7,
       "to_pct": 8,
       "long_usd": 0.0,
-      "short_usd": 7548421.46
+      "short_usd": 6739725.81
      },
      {
       "from_pct": 8,
       "to_pct": 9,
       "long_usd": 0.0,
-      "short_usd": 158962.11
+      "short_usd": 959204.5
      },
      {
       "from_pct": 9,
@@ -15112,431 +15363,412 @@ window.COIN_LOGOS = {
       "from_pct": 10,
       "to_pct": 11,
       "long_usd": 0.0,
-      "short_usd": 1815238.88
-     },
-     {
-      "from_pct": 11,
-      "to_pct": 12,
-      "long_usd": 0.0,
-      "short_usd": 274075.2
+      "short_usd": 1817564.68
      },
      {
       "from_pct": 12,
       "to_pct": 13,
       "long_usd": 0.0,
-      "short_usd": 8691844.99
+      "short_usd": 8849286.77
      },
      {
       "from_pct": 13,
       "to_pct": 14,
       "long_usd": 0.0,
-      "short_usd": 14799415.51
+      "short_usd": 100836.66
      },
      {
       "from_pct": 14,
       "to_pct": 15,
       "long_usd": 0.0,
-      "short_usd": 7017904.39
+      "short_usd": 21787052.15
      }
     ]
    }
   },
   "ZEC": {
    "whale": {
-    "long_accounts": 40,
+    "long_accounts": 39,
     "short_accounts": 50,
-    "long_usd": 49850015.09,
-    "short_usd": 81046640.37,
-    "ls_ratio_size": 0.615,
-    "ls_ratio_accounts": 0.8,
-    "movers": [
-     {
-      "address": "0x5f94a51948d2376ad34a6fadfa2544e651b74b96",
-      "from_usd": 902145.49,
-      "to_usd": 0.0,
-      "delta_usd": -902145.49
-     }
-    ],
+    "long_usd": 49113948.99,
+    "short_usd": 80599919.86,
+    "ls_ratio_size": 0.609,
+    "ls_ratio_accounts": 0.78,
+    "movers": [],
     "change": {
-     "long_accounts": 0,
-     "short_accounts": 0,
-     "long_usd": -894765.77,
-     "short_usd": 169741.43
+     "long_accounts": -1,
+     "short_accounts": 1,
+     "long_usd": -13475.65,
+     "short_usd": -25140.21
     }
    },
    "liq": {
-    "mark_px": 848.93,
-    "long_within_usd": 25200564.78,
-    "short_within_usd": 13405947.35,
-    "long_beyond_usd": 89066451.36,
-    "short_beyond_usd": 114683860.17,
-    "positions_found": 534,
+    "mark_px": 842.7872,
+    "long_within_usd": 26011498.02,
+    "short_within_usd": 13233304.71,
+    "long_beyond_usd": 86858742.74,
+    "short_beyond_usd": 113953611.84,
+    "positions_found": 531,
     "top_long_clusters": [
      {
       "from_pct": -15,
       "to_pct": -14,
-      "price_from": 721.5905,
-      "price_to": 730.0798,
-      "usd": 17772159.98
+      "price_from": 716.3691,
+      "price_to": 724.797,
+      "usd": 18098336.57
      },
      {
       "from_pct": -12,
       "to_pct": -11,
-      "price_from": 747.0584,
-      "price_to": 755.5477,
-      "usd": 2959214.3
+      "price_from": 741.6527,
+      "price_to": 750.0806,
+      "usd": 2976787.19
      },
      {
-      "from_pct": -7,
-      "to_pct": -6,
-      "price_from": 789.5049,
-      "price_to": 797.9942,
-      "usd": 1773985.21
+      "from_pct": -5,
+      "to_pct": -4,
+      "price_from": 800.6478,
+      "price_to": 809.0757,
+      "usd": 1584907.87
      }
     ],
     "top_short_clusters": [
      {
-      "from_pct": 6,
-      "to_pct": 7,
-      "price_from": 899.8658,
-      "price_to": 908.3551,
-      "usd": 9418246.79
+      "from_pct": 7,
+      "to_pct": 8,
+      "price_from": 901.7823,
+      "price_to": 910.2102,
+      "usd": 9370166.43
      },
      {
       "from_pct": 9,
       "to_pct": 10,
-      "price_from": 925.3337,
-      "price_to": 933.823,
-      "usd": 1351445.84
+      "price_from": 918.638,
+      "price_to": 927.0659,
+      "usd": 1031575.36
      },
      {
-      "from_pct": 12,
-      "to_pct": 13,
-      "price_from": 950.8016,
-      "price_to": 959.2909,
-      "usd": 940631.6
+      "from_pct": 13,
+      "to_pct": 14,
+      "price_from": 952.3495,
+      "price_to": 960.7774,
+      "usd": 931661.27
      }
     ],
     "buckets": [
      {
       "from_pct": -15,
       "to_pct": -14,
-      "long_usd": 17772159.98,
+      "long_usd": 18098336.57,
       "short_usd": 0.0
      },
      {
       "from_pct": -14,
       "to_pct": -13,
-      "long_usd": 259407.46,
+      "long_usd": 543376.42,
       "short_usd": 0.0
      },
      {
       "from_pct": -13,
       "to_pct": -12,
-      "long_usd": 441417.28,
+      "long_usd": 583889.0,
       "short_usd": 0.0
      },
      {
       "from_pct": -12,
       "to_pct": -11,
-      "long_usd": 2959214.3,
+      "long_usd": 2976787.19,
       "short_usd": 0.0
      },
      {
-      "from_pct": -10,
-      "to_pct": -9,
-      "long_usd": 379447.28,
-      "short_usd": 0.0
-     },
-     {
-      "from_pct": -8,
-      "to_pct": -7,
-      "long_usd": 5104.02,
+      "from_pct": -9,
+      "to_pct": -8,
+      "long_usd": 380429.76,
       "short_usd": 0.0
      },
      {
       "from_pct": -7,
       "to_pct": -6,
-      "long_usd": 1773985.21,
+      "long_usd": 429165.16,
       "short_usd": 0.0
      },
      {
       "from_pct": -6,
       "to_pct": -5,
-      "long_usd": 409566.08,
+      "long_usd": 1414606.05,
       "short_usd": 0.0
      },
      {
       "from_pct": -5,
       "to_pct": -4,
-      "long_usd": 1200263.16,
+      "long_usd": 1584907.87,
       "short_usd": 0.0
-     },
-     {
-      "from_pct": 2,
-      "to_pct": 3,
-      "long_usd": 0.0,
-      "short_usd": 273886.21
      },
      {
       "from_pct": 3,
       "to_pct": 4,
       "long_usd": 0.0,
-      "short_usd": 125359.35
+      "short_usd": 276504.54
      },
      {
       "from_pct": 4,
       "to_pct": 5,
       "long_usd": 0.0,
-      "short_usd": 110016.74
+      "short_usd": 125844.29
      },
      {
       "from_pct": 5,
       "to_pct": 6,
       "long_usd": 0.0,
-      "short_usd": 130949.94
+      "short_usd": 76676.99
      },
      {
       "from_pct": 6,
       "to_pct": 7,
       "long_usd": 0.0,
-      "short_usd": 9418246.79
+      "short_usd": 113908.95
+     },
+     {
+      "from_pct": 7,
+      "to_pct": 8,
+      "long_usd": 0.0,
+      "short_usd": 9370166.43
      },
      {
       "from_pct": 9,
       "to_pct": 10,
       "long_usd": 0.0,
-      "short_usd": 1351445.84
+      "short_usd": 1031575.36
      },
      {
       "from_pct": 10,
       "to_pct": 11,
       "long_usd": 0.0,
-      "short_usd": 904945.43
+      "short_usd": 328409.78
+     },
+     {
+      "from_pct": 11,
+      "to_pct": 12,
+      "long_usd": 0.0,
+      "short_usd": 20156.17
      },
      {
       "from_pct": 12,
       "to_pct": 13,
       "long_usd": 0.0,
-      "short_usd": 940631.6
+      "short_usd": 807839.47
      },
      {
       "from_pct": 13,
       "to_pct": 14,
       "long_usd": 0.0,
-      "short_usd": 150465.45
+      "short_usd": 931661.27
+     },
+     {
+      "from_pct": 14,
+      "to_pct": 15,
+      "long_usd": 0.0,
+      "short_usd": 150561.46
      }
     ]
    }
   },
   "HYPE": {
    "whale": {
-    "long_accounts": 68,
-    "short_accounts": 68,
-    "long_usd": 342839840.84,
-    "short_usd": 228589182.89,
-    "ls_ratio_size": 1.5,
-    "ls_ratio_accounts": 1.0,
+    "long_accounts": 73,
+    "short_accounts": 61,
+    "long_usd": 341119531.08,
+    "short_usd": 226081347.97,
+    "ls_ratio_size": 1.509,
+    "ls_ratio_accounts": 1.197,
     "movers": [
      {
-      "address": "0x5f94a51948d2376ad34a6fadfa2544e651b74b96",
-      "from_usd": 839020.54,
-      "to_usd": 0.0,
-      "delta_usd": -839020.54
-     },
-     {
-      "address": "0x082e843a431aef031264dc232693dd710aedca88",
-      "from_usd": 96511351.37,
-      "to_usd": 97317848.3,
-      "delta_usd": 806496.93
-     },
-     {
       "address": "0x2ae2519036ba86b7d08a70cb30a3a34a6c3a78ae",
-      "from_usd": 0.0,
-      "to_usd": -535272.66,
-      "delta_usd": -535272.66
-     },
-     {
-      "address": "0xecb63caa47c7c4e77f60f1ce858cf28dc2b82b00",
-      "from_usd": -11019687.52,
-      "to_usd": -11549745.49,
-      "delta_usd": -530057.97
+      "from_usd": -531123.08,
+      "to_usd": 0.0,
+      "delta_usd": 531123.08
      }
     ],
     "change": {
-     "long_accounts": -3,
-     "short_accounts": 4,
-     "long_usd": 2811334.07,
-     "short_usd": 3764195.77
+     "long_accounts": 1,
+     "short_accounts": -2,
+     "long_usd": -601686.52,
+     "short_usd": -863287.47
     }
    },
    "liq": {
-    "mark_px": 70.549,
-    "long_within_usd": 16425171.95,
-    "short_within_usd": 26890324.29,
-    "long_beyond_usd": 468869811.0,
-    "short_beyond_usd": 394979646.72,
-    "positions_found": 994,
+    "mark_px": 70.039,
+    "long_within_usd": 20217076.79,
+    "short_within_usd": 24849073.4,
+    "long_beyond_usd": 460180663.29,
+    "short_beyond_usd": 393849833.5,
+    "positions_found": 992,
     "top_long_clusters": [
      {
-      "from_pct": -9,
-      "to_pct": -8,
-      "price_from": 64.1996,
-      "price_to": 64.9051,
-      "usd": 6116836.64
+      "from_pct": -8,
+      "to_pct": -7,
+      "price_from": 64.4359,
+      "price_to": 65.1363,
+      "usd": 8077999.69
+     },
+     {
+      "from_pct": -15,
+      "to_pct": -14,
+      "price_from": 59.5331,
+      "price_to": 60.2335,
+      "usd": 3811450.24
      },
      {
       "from_pct": -12,
       "to_pct": -11,
-      "price_from": 62.0831,
-      "price_to": 62.7886,
-      "usd": 5738922.05
-     },
-     {
-      "from_pct": -8,
-      "to_pct": -7,
-      "price_from": 64.9051,
-      "price_to": 65.6106,
-      "usd": 2019191.59
+      "price_from": 61.6343,
+      "price_to": 62.3347,
+      "usd": 2995797.36
      }
     ],
     "top_short_clusters": [
      {
-      "from_pct": 12,
-      "to_pct": 13,
-      "price_from": 79.0149,
-      "price_to": 79.7204,
-      "usd": 20721607.66
+      "from_pct": 13,
+      "to_pct": 14,
+      "price_from": 79.1441,
+      "price_to": 79.8445,
+      "usd": 20565324.08
+     },
+     {
+      "from_pct": 11,
+      "to_pct": 12,
+      "price_from": 77.7433,
+      "price_to": 78.4437,
+      "usd": 1793472.72
      },
      {
       "from_pct": 14,
       "to_pct": 15,
-      "price_from": 80.4259,
-      "price_to": 81.1313,
-      "usd": 3291119.98
-     },
-     {
-      "from_pct": 10,
-      "to_pct": 11,
-      "price_from": 77.6039,
-      "price_to": 78.3094,
-      "usd": 1812361.04
+      "price_from": 79.8445,
+      "price_to": 80.5448,
+      "usd": 1303153.0
      }
     ],
     "buckets": [
      {
       "from_pct": -15,
       "to_pct": -14,
-      "long_usd": 9464.38,
+      "long_usd": 3811450.24,
       "short_usd": 0.0
      },
      {
       "from_pct": -14,
       "to_pct": -13,
-      "long_usd": 335056.09,
+      "long_usd": 9527.92,
       "short_usd": 0.0
      },
      {
       "from_pct": -13,
       "to_pct": -12,
-      "long_usd": 48015.49,
+      "long_usd": 335570.74,
       "short_usd": 0.0
      },
      {
       "from_pct": -12,
       "to_pct": -11,
-      "long_usd": 5738922.05,
+      "long_usd": 2995797.36,
       "short_usd": 0.0
      },
      {
       "from_pct": -11,
       "to_pct": -10,
-      "long_usd": 356187.94,
+      "long_usd": 2767795.66,
       "short_usd": 0.0
      },
      {
       "from_pct": -10,
       "to_pct": -9,
-      "long_usd": 632067.77,
+      "long_usd": 353189.0,
       "short_usd": 0.0
      },
      {
       "from_pct": -9,
       "to_pct": -8,
-      "long_usd": 6116836.64,
+      "long_usd": 635309.48,
       "short_usd": 0.0
      },
      {
       "from_pct": -8,
       "to_pct": -7,
-      "long_usd": 2019191.59,
+      "long_usd": 8077999.69,
       "short_usd": 0.0
      },
      {
       "from_pct": -7,
       "to_pct": -6,
-      "long_usd": 504181.37,
+      "long_usd": 553653.6,
       "short_usd": 0.0
      },
      {
       "from_pct": -6,
       "to_pct": -5,
-      "long_usd": 665248.62,
+      "long_usd": 325348.09,
       "short_usd": 0.0
      },
      {
-      "from_pct": 2,
-      "to_pct": 3,
-      "long_usd": 0.0,
-      "short_usd": 63425.49
+      "from_pct": -5,
+      "to_pct": -4,
+      "long_usd": 351435.0,
+      "short_usd": 0.0
      },
      {
       "from_pct": 3,
       "to_pct": 4,
       "long_usd": 0.0,
-      "short_usd": 27424.29
+      "short_usd": 63730.52
      },
      {
       "from_pct": 4,
       "to_pct": 5,
       "long_usd": 0.0,
-      "short_usd": 25845.96
+      "short_usd": 27621.0
      },
      {
       "from_pct": 5,
       "to_pct": 6,
       "long_usd": 0.0,
-      "short_usd": 880629.29
+      "short_usd": 100309.67
      },
      {
-      "from_pct": 7,
-      "to_pct": 8,
+      "from_pct": 6,
+      "to_pct": 7,
       "long_usd": 0.0,
-      "short_usd": 67265.51
+      "short_usd": 893894.62
      },
      {
       "from_pct": 8,
       "to_pct": 9,
       "long_usd": 0.0,
-      "short_usd": 645.07
+      "short_usd": 66192.99
      },
      {
-      "from_pct": 10,
-      "to_pct": 11,
+      "from_pct": 9,
+      "to_pct": 10,
       "long_usd": 0.0,
-      "short_usd": 1812361.04
+      "short_usd": 35374.8
      },
      {
-      "from_pct": 12,
-      "to_pct": 13,
+      "from_pct": 11,
+      "to_pct": 12,
       "long_usd": 0.0,
-      "short_usd": 20721607.66
+      "short_usd": 1793472.72
+     },
+     {
+      "from_pct": 13,
+      "to_pct": 14,
+      "long_usd": 0.0,
+      "short_usd": 20565324.08
      },
      {
       "from_pct": 14,
       "to_pct": 15,
       "long_usd": 0.0,
-      "short_usd": 3291119.98
+      "short_usd": 1303153.0
      }
     ]
    }
@@ -15550,8 +15782,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 26726337.97,
-    "value_delta_pct": 0.196
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x1c498a93b145e7a73d69691e9023f6f308e1cc3f",
@@ -15559,8 +15791,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 15767247.67,
-    "value_delta_pct": 0.331
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x24de6b77e8bc31c40aa452926daa6bbab7a71b0f",
@@ -15568,8 +15800,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 15183775.41,
-    "value_delta_pct": 1.696
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x393d0b87ed38fc779fd9611144ae649ba6082109",
@@ -15577,8 +15809,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 3984059.85,
-    "value_delta_pct": 0.653
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xe6111266afdcdf0b1fe8505028cc1f7419d798a7",
@@ -15586,8 +15818,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 2264204.68,
-    "value_delta_pct": 0.494
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xaacda0c3abb5da3d13cd5c1429b0a7410aa481a6",
@@ -15595,8 +15827,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": -531999.99,
-    "value_delta_pct": -0.139
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x8d68efbf06fb8cf932518bcb53705e674c4852dc",
@@ -15604,8 +15836,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 299341.65,
-    "value_delta_pct": 0.083
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x875783b13e6157e8fb70985c9602afa18e7a31d1",
@@ -15613,8 +15845,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 2238539.96,
-    "value_delta_pct": 1.024
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x488d2a9b70cc18ef66057a48ab3d59da1c59fe08",
@@ -15622,8 +15854,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 1402503.32,
-    "value_delta_pct": 0.657
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x4eb8d907136189a34c9b087950211b6a566f7819",
@@ -15631,8 +15863,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 1031391.46,
-    "value_delta_pct": 0.605
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x05cafe987297448f21a3c7ae0ae815fddecac655",
@@ -15640,8 +15872,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 999261.2,
-    "value_delta_pct": 0.605
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xdfc24b077bc1425ad1dea75bcb6f8158e10df303",
@@ -15649,8 +15881,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 18134.07,
-    "value_delta_pct": 0.012
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x85530f0ff6496c72a619f37a60f3c1a59077737f",
@@ -15658,8 +15890,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 1276398.15,
-    "value_delta_pct": 0.966
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x527366e601d2e378aa0e6f488ce318be4948065f",
@@ -15676,8 +15908,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 1013593.89,
-    "value_delta_pct": 0.818
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x87f9cd15f5050a9283b8896300f7c8cf69ece2cf",
@@ -15685,8 +15917,8 @@ window.COIN_LOGOS = {
     "month_volume": 24095914211.23,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": -1190550.89,
-    "value_delta_pct": -0.991
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x469f690213c467c39a23efacfd2816896009d7d8",
@@ -15694,7 +15926,7 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 310.47,
+    "value_delta_usd": 0.0,
     "value_delta_pct": 0.0
    },
    {
@@ -15705,11 +15937,11 @@ window.COIN_LOGOS = {
     "top_position": {
      "coin": "BTC",
      "side": "short",
-     "szi": -435.80972,
-     "usd": 26727774.32
+     "szi": -441.34422,
+     "usd": 27031009.44
     },
-    "value_delta_usd": 3308752.57,
-    "value_delta_pct": 3.701
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x493db0ed7514c975e9abcc110bd40c473b6763e3",
@@ -15717,8 +15949,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 693652.0,
-    "value_delta_pct": 0.758
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x3258e4e06929b746854c989de764efd015db3943",
@@ -15726,22 +15958,22 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 455712.95,
-    "value_delta_pct": 0.5
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xf5d81a135f756ca16544e53c20fc20643ec3ad53",
     "account_value": 86562154.62,
     "month_volume": 45725910724.19,
-    "positions_count": 31,
+    "positions_count": 32,
     "top_position": {
      "coin": "BTC",
      "side": "short",
-     "szi": -12.44729,
-     "usd": 763379.85
+     "szi": -6.45759,
+     "usd": 395508.01
     },
-    "value_delta_usd": -1018770.22,
-    "value_delta_pct": -1.163
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xfec495e7432264678175bea68c4d7678944f6635",
@@ -15749,8 +15981,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 754229.07,
-    "value_delta_pct": 0.966
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x7aa14144f5811aab1ba4a07f014a592f8c9d864c",
@@ -15758,8 +15990,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 511004.55,
-    "value_delta_pct": 0.657
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xfc667adba8d4837586078f4fdcdc29804337ca06",
@@ -15769,11 +16001,11 @@ window.COIN_LOGOS = {
     "top_position": {
      "coin": "BTC",
      "side": "short",
-     "szi": -216.57382,
-     "usd": 13282255.81
+     "szi": -217.66545,
+     "usd": 13331355.82
     },
-    "value_delta_usd": -212269.94,
-    "value_delta_pct": -0.271
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xe867fbdad3291530e41530301ecb77693850c78e",
@@ -15781,8 +16013,8 @@ window.COIN_LOGOS = {
     "month_volume": 21212949.99,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": -68847.07,
-    "value_delta_pct": -0.089
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x0d446c3372a9ba9cddef0eef7a1afab6dc0e8c0b",
@@ -15799,8 +16031,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 575338.95,
-    "value_delta_pct": 0.818
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x4e14fc11f58b64740e66e4b1aa188a4b007c0eab",
@@ -15808,8 +16040,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 1851.37,
-    "value_delta_pct": 0.003
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xd0e2842e830f2107f151ec0bd307c5871a3b4018",
@@ -15817,8 +16049,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 442512.74,
-    "value_delta_pct": 0.657
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xbdfa4f4492dd7b7cf211209c4791af8d52bf5c50",
@@ -15826,8 +16058,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 328515.41,
-    "value_delta_pct": 0.503
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x85ecf584f25db6f146718b86d493e33c5af72052",
@@ -15835,8 +16067,8 @@ window.COIN_LOGOS = {
     "month_volume": 52593857649.42,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 100510.45,
-    "value_delta_pct": 0.164
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x856c35038594767646266bc7fd68dc26480e910d",
@@ -15847,10 +16079,10 @@ window.COIN_LOGOS = {
      "coin": "BTC",
      "side": "short",
      "szi": -18.50345,
-     "usd": 1134798.09
+     "usd": 1133280.8
     },
-    "value_delta_usd": 291146.42,
-    "value_delta_pct": 0.48
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xf9693821d9235a3c08b1c5abfd8dd6d908ee9e12",
@@ -15858,8 +16090,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 300134.27,
-    "value_delta_pct": 0.5
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xef406d8e729b6de82852912289f8b70bbdc49956",
@@ -15867,8 +16099,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 389015.07,
-    "value_delta_pct": 0.657
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x659ddde484fd9dc313917d5de92a52b6a74a9d63",
@@ -15876,8 +16108,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 74010.34,
-    "value_delta_pct": 0.128
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x03b9a189e2480d1e4c3007080b29f362282130fa",
@@ -15885,8 +16117,8 @@ window.COIN_LOGOS = {
     "month_volume": 362067880.5,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 379143.18,
-    "value_delta_pct": 0.702
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xf47aad93dbdd5cfae218fe02ede7fe6e503cb942",
@@ -15894,8 +16126,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 348269.78,
-    "value_delta_pct": 0.657
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x5a264a3c43e7c4a7355f15af76f865cfde8c2208",
@@ -15903,8 +16135,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 306604.54,
-    "value_delta_pct": 0.605
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x4ec8fe22a531a96c8a846aaf5cbef73202649a80",
@@ -15912,22 +16144,22 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 0.4,
+    "value_delta_usd": 0.0,
     "value_delta_pct": 0.0
    },
    {
     "address": "0xdf954bbe619273a56e0cfa90dad8382195dc7d72",
     "account_value": 47538453.01,
     "month_volume": 316006451.53,
-    "positions_count": 164,
+    "positions_count": 165,
     "top_position": {
      "coin": "BTC",
      "side": "short",
-     "szi": -670.12489,
-     "usd": 41098089.38
+     "szi": -670.40619,
+     "usd": 41060367.92
     },
-    "value_delta_usd": -126617.68,
-    "value_delta_pct": -0.266
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x484bc1608211d0604bf70bae72792a56884562f8",
@@ -15938,10 +16170,10 @@ window.COIN_LOGOS = {
      "coin": "BTC",
      "side": "short",
      "szi": -14.31005,
-     "usd": 877749.85
+     "usd": 876447.63
     },
-    "value_delta_usd": 2191478.03,
-    "value_delta_pct": 4.847
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x77375a8c9d13bf79afb2a87f1b0ac1dfd5f5bf66",
@@ -15952,10 +16184,10 @@ window.COIN_LOGOS = {
      "coin": "HYPE",
      "side": "long",
      "szi": 115211.03,
-     "usd": 8128599.01
+     "usd": 8067191.53
     },
-    "value_delta_usd": 219055.9,
-    "value_delta_pct": 0.469
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xff4cd3826ecee12acd4329aada4a2d3419fc463c",
@@ -15963,8 +16195,8 @@ window.COIN_LOGOS = {
     "month_volume": 14405386195.85,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 19694.25,
-    "value_delta_pct": 0.042
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x4f8613500222a4b6e7f570c23ec59c7d936977f1",
@@ -15972,8 +16204,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 441888.46,
-    "value_delta_pct": 0.966
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xf992aa323ec183733213f874b6322b8bd1aad625",
@@ -15981,8 +16213,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": -52598.54,
-    "value_delta_pct": -0.114
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x5db8407afb7d4afe1f9c47e59be79e7a7c29f18c",
@@ -15990,8 +16222,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 227602.12,
-    "value_delta_pct": 0.5
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x45d26f28196d226497130c4bac709d808fed4029",
@@ -16002,10 +16234,10 @@ window.COIN_LOGOS = {
      "coin": "HYPE",
      "side": "short",
      "szi": -433080.0,
-     "usd": 30555526.32
+     "usd": 30324694.68
     },
-    "value_delta_usd": 275498.3,
-    "value_delta_pct": 0.631
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x5c28f772c43b12d5e4bcddfca52d8ea663d46ca6",
@@ -16013,8 +16245,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 286002.96,
-    "value_delta_pct": 0.657
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x931dee7d984fdf3a6984937a153580a0bd5492c5",
@@ -16022,8 +16254,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 286002.94,
-    "value_delta_pct": 0.657
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xb6a498c99e2a9a3bfed7d5d7499329f79bb91d47",
@@ -16031,8 +16263,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 286002.94,
-    "value_delta_pct": 0.657
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x6b05807ca5015895ed3e5175ae00b3d41d024b4e",
@@ -16040,8 +16272,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": -50166.82,
-    "value_delta_pct": -0.114
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x5a4c72baec04cb0a3b4e61b373727c793315072c",
@@ -16049,8 +16281,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 217931.45,
-    "value_delta_pct": 0.5
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x1419e75330c71ce463102e6a1eb62fe80b412d5f",
@@ -16058,8 +16290,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 414390.15,
-    "value_delta_pct": 0.963
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x910538a18bd911de72e849822c8d658b72ed0541",
@@ -16067,8 +16299,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 619.46,
-    "value_delta_pct": 0.001
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xf818fa41af44a1b42ba7433f4ec472be40a2c268",
@@ -16079,10 +16311,10 @@ window.COIN_LOGOS = {
      "coin": "XMR",
      "side": "short",
      "szi": -1500.0,
-     "usd": 581550.0
+     "usd": 581055.0
     },
-    "value_delta_usd": -372836.16,
-    "value_delta_pct": -0.874
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x6183aecb22b09b4cb167f2b42c611243c7e74318",
@@ -16090,8 +16322,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 402740.33,
-    "value_delta_pct": 0.966
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xdc94648b243ba2b3e627d7984018b72d96ffb55f",
@@ -16099,8 +16331,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 397621.74,
-    "value_delta_pct": 0.966
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x80d70db097193ad5a60d434329e72251c19609b9",
@@ -16108,8 +16340,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 312074.93,
-    "value_delta_pct": 0.758
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x15a9d84539028adc387c0bcf02588954e4fa4138",
@@ -16117,8 +16349,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 412329.44,
-    "value_delta_pct": 1.024
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x3e71175af4d2a685411d4bb3c9550b525b2fb9eb",
@@ -16126,8 +16358,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 200551.79,
-    "value_delta_pct": 0.5
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x1e8fa79fc581a496513c1d90207e88f289aa158d",
@@ -16135,8 +16367,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 405565.67,
-    "value_delta_pct": 1.024
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x4c7ea3e9b0e7f0f2ab0d60c22b6d12ff81c09899",
@@ -16144,8 +16376,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 323814.43,
-    "value_delta_pct": 0.818
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x13c50dcdee4bbcba71baf578b345cdd35c7928be",
@@ -16153,8 +16385,8 @@ window.COIN_LOGOS = {
     "month_volume": 4106650.52,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 205824.52,
-    "value_delta_pct": 0.524
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xd9b7b09eb1e2ccbfe293e96a2172a80a47a9582e",
@@ -16162,8 +16394,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 296271.73,
-    "value_delta_pct": 0.758
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x15a4f009bb324a3fb9e36137136b201e3fe0dfdb",
@@ -16174,10 +16406,10 @@ window.COIN_LOGOS = {
      "coin": "ETH",
      "side": "short",
      "szi": -30000.0,
-     "usd": 51387000.0
+     "usd": 51288000.0
     },
-    "value_delta_usd": -1073469.18,
-    "value_delta_pct": -2.721
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x6788a77eab0023851b1b7b4ad6b1cc0a79afbcf1",
@@ -16185,8 +16417,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 385148.89,
-    "value_delta_pct": 1.024
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xcac19662ec88d23fa1c81ac0e8570b0cf2ff26b3",
@@ -16197,10 +16429,10 @@ window.COIN_LOGOS = {
      "coin": "VVV",
      "side": "short",
      "szi": -62359.64,
-     "usd": 1626963.01
+     "usd": 1593475.88
     },
-    "value_delta_usd": -76893.51,
-    "value_delta_pct": -0.204
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xb3bd5fafb3dcb7ff0d27a6dcdb1974a2f8ac221d",
@@ -16208,8 +16440,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": -8333.73,
-    "value_delta_pct": -0.023
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xfd7a84563bf1962498ba82baf3a66b2b326ffb32",
@@ -16217,8 +16449,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 292674.37,
-    "value_delta_pct": 0.818
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xc882b111a75c0c657fc507c04fbfcd2cc984f071",
@@ -16226,8 +16458,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": -8254.65,
-    "value_delta_pct": -0.023
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x0c46eb73fae2816f219fcf11f50d6d3c59b5819e",
@@ -16235,8 +16467,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 268404.78,
-    "value_delta_pct": 0.755
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x62bc1fe6009388219dd84f9dca37930f6fb6fa22",
@@ -16244,8 +16476,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 512.34,
-    "value_delta_pct": 0.001
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x980a88234fd755cc40a2edc2ab2bf41ffc33a16a",
@@ -16253,8 +16485,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 268694.4,
-    "value_delta_pct": 0.758
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xfc27136e42af1732ddc9ce2605ea9bff1b959d9d",
@@ -16264,11 +16496,11 @@ window.COIN_LOGOS = {
     "top_position": {
      "coin": "BTC",
      "side": "short",
-     "szi": -923.83543,
-     "usd": 56665293.77
+     "szi": -923.83598,
+     "usd": 56583106.1
     },
-    "value_delta_usd": -724430.14,
-    "value_delta_pct": -1.988
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xfe7409d80806b7477b55837f741f726809a0785b",
@@ -16276,8 +16508,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 360562.68,
-    "value_delta_pct": 1.024
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x556d2bbd04cc98c6eb9b626c9d829dd5fec5605e",
@@ -16285,8 +16517,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 232172.2,
-    "value_delta_pct": 0.657
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xbcd5eaedcb8b975a1310f954ede23e6d23ab7e49",
@@ -16294,8 +16526,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 266945.09,
-    "value_delta_pct": 0.758
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x423d7f725ae7056f03f7ef57f9d0303f91c62e06",
@@ -16303,8 +16535,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 231152.6,
-    "value_delta_pct": 0.657
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xa7621b2a64ec9438669071922dc9bc5c1534f8c7",
@@ -16312,8 +16544,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 287309.44,
-    "value_delta_pct": 0.818
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x35e7771e1b64f8b5c1c9efa82e2242aecd4153b1",
@@ -16321,8 +16553,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 358328.91,
-    "value_delta_pct": 1.024
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x4e5319deb1072b01439ee674db5c321d11fd96f8",
@@ -16330,8 +16562,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 230788.7,
-    "value_delta_pct": 0.657
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x05ffafc6c0efe96584e7237cf27132fcd9d308ce",
@@ -16339,8 +16571,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": -40512.54,
-    "value_delta_pct": -0.114
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x987f82a4a19848eaac4fe0be550d1eb4e1518573",
@@ -16348,8 +16580,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 176016.42,
-    "value_delta_pct": 0.5
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x14972b3f0140ad3e80f191d4b3f5728d7ee5a652",
@@ -16357,8 +16589,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 175921.86,
-    "value_delta_pct": 0.5
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x6eba10acaaf584f662691a13795aef5741287359",
@@ -16366,8 +16598,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 286683.84,
-    "value_delta_pct": 0.818
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x1abd8168ea60b37a6a8cc149fa058910d89b0767",
@@ -16375,8 +16607,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": -40469.55,
-    "value_delta_pct": -0.114
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x0b8aa35c28b7c6ab18f11dc168f437a8a69fd4f8",
@@ -16387,10 +16619,10 @@ window.COIN_LOGOS = {
      "coin": "HYPE",
      "side": "short",
      "szi": -34244.17,
-     "usd": 2416028.93
+     "usd": 2397639.81
     },
-    "value_delta_usd": -69998.61,
-    "value_delta_pct": -0.198
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x8888888c43cbb7e1c4132542e46831bffd866ed3",
@@ -16398,8 +16630,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 357318.24,
-    "value_delta_pct": 1.024
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x320c8988e3d1b5198f335802d7bfd2728a8fcac6",
@@ -16407,8 +16639,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 283957.17,
-    "value_delta_pct": 0.813
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xbee95bb47bc4e28bb1fd489a2d0f873fe59172ad",
@@ -16416,8 +16648,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 264398.75,
-    "value_delta_pct": 0.758
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x88806a71d74ad0a510b350545c9ae490912f0888",
@@ -16425,8 +16657,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": -40228.84,
-    "value_delta_pct": -0.114
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x10f32d13169dace9fa37ad7dcdc9071c290f3c11",
@@ -16434,8 +16666,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 263800.86,
-    "value_delta_pct": 0.758
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x7aca09667816a4817b8bc697fb239ad42ff9f553",
@@ -16443,8 +16675,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 284478.05,
-    "value_delta_pct": 0.818
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x08e9c89f46dccee91bdb85c6532eb93a4c335efe",
@@ -16452,8 +16684,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 174472.68,
-    "value_delta_pct": 0.5
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xf605cd3adabbc3110bc3efb85ebe7be57590a527",
@@ -16461,8 +16693,8 @@ window.COIN_LOGOS = {
     "month_volume": 683178.71,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 500.96,
-    "value_delta_pct": 0.001
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x71f0019cc7fa79e4f42587fb7b9a817d8d2429ec",
@@ -16470,8 +16702,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": -8017.05,
-    "value_delta_pct": -0.023
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x7fdafde5cfb5465924316eced2d3715494c517d1",
@@ -16481,11 +16713,11 @@ window.COIN_LOGOS = {
     "top_position": {
      "coin": "BTC",
      "side": "short",
-     "szi": -861.1155,
-     "usd": 52818241.42
+     "szi": -861.66297,
+     "usd": 52775133.59
     },
-    "value_delta_usd": 367799.9,
-    "value_delta_pct": 1.072
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xf02021e26e0bbfef8ffa2cc9cb64305a8ae465b4",
@@ -16493,8 +16725,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 225194.69,
-    "value_delta_pct": 0.656
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x9ff9dbfadad1def3075d340bfc151c9392526880",
@@ -16502,8 +16734,8 @@ window.COIN_LOGOS = {
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 206340.39,
-    "value_delta_pct": 0.605
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x64b766b07362405a9cc19c2226490f3015929da9",
@@ -16514,10 +16746,10 @@ window.COIN_LOGOS = {
      "coin": "BTC",
      "side": "long",
      "szi": 646.32785,
-     "usd": 39638640.71
+     "usd": 39586288.16
     },
-    "value_delta_usd": 303817.62,
-    "value_delta_pct": 0.907
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    }
   ],
   "by_volume": [
@@ -16527,22 +16759,22 @@ window.COIN_LOGOS = {
     "month_volume": 52593857649.42,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 100510.45,
-    "value_delta_pct": 0.164
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xf5d81a135f756ca16544e53c20fc20643ec3ad53",
     "account_value": 86562154.62,
     "month_volume": 45725910724.19,
-    "positions_count": 31,
+    "positions_count": 32,
     "top_position": {
      "coin": "BTC",
      "side": "short",
-     "szi": -12.44729,
-     "usd": 763379.85
+     "szi": -6.45759,
+     "usd": 395508.01
     },
-    "value_delta_usd": -1018770.22,
-    "value_delta_pct": -1.163
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x399965e15d4e61ec3529cc98b7f7ebb93b733336",
@@ -16550,8 +16782,8 @@ window.COIN_LOGOS = {
     "month_volume": 35276351109.54,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 39619.53,
-    "value_delta_pct": 0.163
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x7839e2f2c375dd2935193f2736167514efff9916",
@@ -16559,8 +16791,8 @@ window.COIN_LOGOS = {
     "month_volume": 28973447968.84,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 240.85,
-    "value_delta_pct": 0.002
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x8c625ff57d8a4374784c7eff585dfdc42ccec974",
@@ -16568,8 +16800,8 @@ window.COIN_LOGOS = {
     "month_volume": 28518360019.17,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 9978.03,
-    "value_delta_pct": 0.143
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x87f9cd15f5050a9283b8896300f7c8cf69ece2cf",
@@ -16577,8 +16809,8 @@ window.COIN_LOGOS = {
     "month_volume": 24095914211.23,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": -1190550.89,
-    "value_delta_pct": -0.991
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xdf9ea6ec3b7109935ccb4fb267e15ac1fb077ab1",
@@ -16589,10 +16821,10 @@ window.COIN_LOGOS = {
      "coin": "HYPE",
      "side": "short",
      "szi": -20000.01,
-     "usd": 1412940.71
+     "usd": 1401500.7
     },
-    "value_delta_usd": -8225.73,
-    "value_delta_pct": -0.14
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xc926ddba8b7617dbc65712f20cf8e1b58b8598d3",
@@ -16602,11 +16834,11 @@ window.COIN_LOGOS = {
     "top_position": {
      "coin": "BTC",
      "side": "short",
-     "szi": -4.96756,
-     "usd": 304655.49
+     "szi": -2.2822,
+     "usd": 139780.19
     },
-    "value_delta_usd": 26807.01,
-    "value_delta_pct": 0.086
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xecb63caa47c7c4e77f60f1ce858cf28dc2b82b00",
@@ -16616,11 +16848,11 @@ window.COIN_LOGOS = {
     "top_position": {
      "coin": "BTC",
      "side": "short",
-     "szi": -435.80972,
-     "usd": 26727774.32
+     "szi": -441.34422,
+     "usd": 27031009.44
     },
-    "value_delta_usd": 3308752.57,
-    "value_delta_pct": 3.701
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xff4cd3826ecee12acd4329aada4a2d3419fc463c",
@@ -16628,8 +16860,8 @@ window.COIN_LOGOS = {
     "month_volume": 14405386195.85,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 19694.25,
-    "value_delta_pct": 0.042
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x1f250df59a777d61cb8bd043c12970f3afe4f925",
@@ -16640,10 +16872,10 @@ window.COIN_LOGOS = {
      "coin": "BTC",
      "side": "long",
      "szi": 500.0,
-     "usd": 30661000.0
+     "usd": 30610000.0
     },
-    "value_delta_usd": -224968.38,
-    "value_delta_pct": -21.768
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x7b7f72a28fe109fa703eeed7984f2a8a68fedee2",
@@ -16653,11 +16885,11 @@ window.COIN_LOGOS = {
     "top_position": {
      "coin": "BTC",
      "side": "short",
-     "szi": -37.70802,
-     "usd": 2312519.74
+     "szi": -9.16481,
+     "usd": 561060.5
     },
-    "value_delta_usd": 13438.76,
-    "value_delta_pct": 0.181
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xfc667adba8d4837586078f4fdcdc29804337ca06",
@@ -16667,11 +16899,11 @@ window.COIN_LOGOS = {
     "top_position": {
      "coin": "BTC",
      "side": "short",
-     "szi": -216.57382,
-     "usd": 13282255.81
+     "szi": -217.66545,
+     "usd": 13331355.82
     },
-    "value_delta_usd": -212269.94,
-    "value_delta_pct": -0.271
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x5c9b84105d63f0c8ed35fd62f66d9b8c6800ce01",
@@ -16682,10 +16914,10 @@ window.COIN_LOGOS = {
      "coin": "HYPE",
      "side": "long",
      "szi": 2282.66,
-     "usd": 161055.36
+     "usd": 159813.59
     },
-    "value_delta_usd": -12032.74,
-    "value_delta_pct": -0.082
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xe357fa9fecb084f0303ff341b0bc55c89f2bb5ce",
@@ -16693,8 +16925,8 @@ window.COIN_LOGOS = {
     "month_volume": 5404347955.79,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": -3945.61,
-    "value_delta_pct": -0.049
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xeeb56331b6a250fe2dbc123f08bdb87aa9840464",
@@ -16702,8 +16934,8 @@ window.COIN_LOGOS = {
     "month_volume": 4814851302.09,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": -4939.16,
-    "value_delta_pct": -0.045
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x04889bbfa46fcf754ba06b1ca6d3e83265dcd87d",
@@ -16714,10 +16946,10 @@ window.COIN_LOGOS = {
      "coin": "BTC",
      "side": "long",
      "szi": 1050.0,
-     "usd": 64388100.0
+     "usd": 64281000.0
     },
-    "value_delta_usd": 43299.93,
-    "value_delta_pct": 0.903
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xe4c6ae25959d7fc66cf2dd5965fb78c5e09c4048",
@@ -16725,8 +16957,8 @@ window.COIN_LOGOS = {
     "month_volume": 3947227540.71,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": -948.49,
-    "value_delta_pct": -0.15
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x6355f7cf36b24044cd5b089a845113327d0ee58e",
@@ -16734,8 +16966,8 @@ window.COIN_LOGOS = {
     "month_volume": 3785816953.8,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": -20502.28,
-    "value_delta_pct": -0.118
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xf84d8d3863043d578b17c1f76dded6655d1f05fc",
@@ -16743,8 +16975,8 @@ window.COIN_LOGOS = {
     "month_volume": 3544675994.69,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 3127.8,
-    "value_delta_pct": 0.323
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xa764f11b66e6bb68a45c5e83824cac05d207646a",
@@ -16755,10 +16987,10 @@ window.COIN_LOGOS = {
      "coin": "BTC",
      "side": "long",
      "szi": 235.4363,
-     "usd": 14437424.79
+     "usd": 14413410.29
     },
-    "value_delta_usd": 11124.95,
-    "value_delta_pct": 1.426
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xbeccae9ffcb69e9d42a1d4e744abf8056149562d",
@@ -16768,11 +17000,11 @@ window.COIN_LOGOS = {
     "top_position": {
      "coin": "BTC",
      "side": "short",
-     "szi": -17.40056,
-     "usd": 1067037.14
+     "szi": -8.54386,
+     "usd": 523055.11
     },
-    "value_delta_usd": 61778.07,
-    "value_delta_pct": 3.831
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x31dea2516beee92135b96f464eeec3cf292a13f2",
@@ -16782,11 +17014,11 @@ window.COIN_LOGOS = {
     "top_position": {
      "coin": "BTC",
      "side": "short",
-     "szi": -46.48639,
-     "usd": 2850233.98
+     "szi": -35.9229,
+     "usd": 2199307.71
     },
-    "value_delta_usd": 23592.53,
-    "value_delta_pct": 0.196
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xbf732ea04197942783e34730ed6e0f6099575d58",
@@ -16797,10 +17029,10 @@ window.COIN_LOGOS = {
      "coin": "ZEC",
      "side": "long",
      "szi": 3500.0,
-     "usd": 2970835.0
+     "usd": 2950710.0
     },
-    "value_delta_usd": 30346.76,
-    "value_delta_pct": 5.678
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xc179e03922afe8fa9533d3f896338b9fb87ce0c8",
@@ -16811,10 +17043,10 @@ window.COIN_LOGOS = {
      "coin": "XMR",
      "side": "long",
      "szi": 10547.224,
-     "usd": 4090002.52
+     "usd": 4084096.08
     },
-    "value_delta_usd": -27265.5,
-    "value_delta_pct": -2.594
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xfc27136e42af1732ddc9ce2605ea9bff1b959d9d",
@@ -16824,11 +17056,11 @@ window.COIN_LOGOS = {
     "top_position": {
      "coin": "BTC",
      "side": "short",
-     "szi": -923.83543,
-     "usd": 56665293.77
+     "szi": -923.83598,
+     "usd": 56583106.1
     },
-    "value_delta_usd": -724430.14,
-    "value_delta_pct": -1.988
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x856c35038594767646266bc7fd68dc26480e910d",
@@ -16839,10 +17071,10 @@ window.COIN_LOGOS = {
      "coin": "BTC",
      "side": "short",
      "szi": -18.50345,
-     "usd": 1134798.09
+     "usd": 1133280.8
     },
-    "value_delta_usd": 291146.42,
-    "value_delta_pct": 0.48
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x7fdafde5cfb5465924316eced2d3715494c517d1",
@@ -16852,11 +17084,11 @@ window.COIN_LOGOS = {
     "top_position": {
      "coin": "BTC",
      "side": "short",
-     "szi": -861.1155,
-     "usd": 52818241.42
+     "szi": -861.66297,
+     "usd": 52775133.59
     },
-    "value_delta_usd": 367799.9,
-    "value_delta_pct": 1.072
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x57dd78cd36e76e2011e8f6dc25cabbaba994494b",
@@ -16867,10 +17099,10 @@ window.COIN_LOGOS = {
      "coin": "ONDO",
      "side": "short",
      "szi": -25.0,
-     "usd": 7.18
+     "usd": 7.2
     },
-    "value_delta_usd": 14710.33,
-    "value_delta_pct": 0.115
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x4e23288cee4960f9f962195c22948e4bc7ae20c3",
@@ -16881,24 +17113,24 @@ window.COIN_LOGOS = {
      "coin": "HYPE",
      "side": "long",
      "szi": 31887.35,
-     "usd": 2252745.62
+     "usd": 2234506.05
     },
-    "value_delta_usd": -6747.49,
-    "value_delta_pct": -0.271
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x3bcae23e8c380dab4732e9a159c0456f12d866f3",
     "account_value": 7500692.62,
     "month_volume": 2066757690.73,
-    "positions_count": 2,
+    "positions_count": 4,
     "top_position": {
-     "coin": "LIT",
-     "side": "short",
-     "szi": -101051.0,
-     "usd": 294381.77
+     "coin": "BTC",
+     "side": "long",
+     "szi": 15.0,
+     "usd": 918285.0
     },
-    "value_delta_usd": -9645.84,
-    "value_delta_pct": -0.128
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xb07856ebcb6b37967eaf7c4b4e64dcce28c6de15",
@@ -16906,8 +17138,8 @@ window.COIN_LOGOS = {
     "month_volume": 2047613251.89,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 8660.17,
-    "value_delta_pct": 0.1
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xe4baa9cd51176265ef709a81307f9971030009e6",
@@ -16915,8 +17147,8 @@ window.COIN_LOGOS = {
     "month_volume": 2009223978.28,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": -2163.4,
-    "value_delta_pct": -0.537
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x49e96e255ba418d08e66c35b588e2f2f3766e1d0",
@@ -16924,8 +17156,8 @@ window.COIN_LOGOS = {
     "month_volume": 1888890679.85,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 36912.43,
-    "value_delta_pct": 0.12
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x023a3d058020fb76cca98f01b3c48c8938a22355",
@@ -16936,10 +17168,10 @@ window.COIN_LOGOS = {
      "coin": "ETH",
      "side": "long",
      "szi": 1113.2495,
-     "usd": 1906551.09
+     "usd": 1902320.75
     },
-    "value_delta_usd": -33454.46,
-    "value_delta_pct": -0.407
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x862dd8e68f30693e3d3c9daa42a440bc6d2a1f0c",
@@ -16947,8 +17179,8 @@ window.COIN_LOGOS = {
     "month_volume": 1856091502.57,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": -297.64,
-    "value_delta_pct": -0.007
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x933ad14ea3d9f9597126fa1833a8ebb3c1bfe3ad",
@@ -16956,8 +17188,8 @@ window.COIN_LOGOS = {
     "month_volume": 1844892089.73,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 137.2,
-    "value_delta_pct": 0.041
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xad8be12a452b5b8f9ad9883f6e8e67536627db4b",
@@ -16965,22 +17197,22 @@ window.COIN_LOGOS = {
     "month_volume": 1831818920.72,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": -2784.52,
-    "value_delta_pct": -0.481
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xf517639a8872e756ac98d3c65507d2ebc25cc032",
     "account_value": 10401882.95,
     "month_volume": 1796750849.38,
-    "positions_count": 13,
+    "positions_count": 12,
     "top_position": {
      "coin": "BTC",
      "side": "short",
      "szi": -607.11868,
-     "usd": 37223660.51
+     "usd": 37169019.83
     },
-    "value_delta_usd": -190640.96,
-    "value_delta_pct": -1.8
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xf71ab4e4172730ed096b832f37982942935c7215",
@@ -16991,10 +17223,10 @@ window.COIN_LOGOS = {
      "coin": "BTC",
      "side": "long",
      "szi": 29.41257,
-     "usd": 1803640.56
+     "usd": 1800666.95
     },
-    "value_delta_usd": 8388.76,
-    "value_delta_pct": 0.54
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x04dbde5c9d1e6a3239c8ff8ee3fca386a4a3c605",
@@ -17002,8 +17234,8 @@ window.COIN_LOGOS = {
     "month_volume": 1770245111.81,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": -838.39,
-    "value_delta_pct": -0.077
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x1c1c270b573d55b68b3d14722b5d5d401511bed0",
@@ -17011,8 +17243,8 @@ window.COIN_LOGOS = {
     "month_volume": 1769686152.69,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": -22606.57,
-    "value_delta_pct": -1.273
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x4b62652d2f176bf5422c8157c5b37984837d57ca",
@@ -17023,10 +17255,10 @@ window.COIN_LOGOS = {
      "coin": "BTC",
      "side": "short",
      "szi": -20.41127,
-     "usd": 1251661.94
+     "usd": 1249598.36
     },
-    "value_delta_usd": -10362.74,
-    "value_delta_pct": -33.898
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xbc76170c8a15b34941ba9e00567d7e0f11ba417c",
@@ -17034,8 +17266,8 @@ window.COIN_LOGOS = {
     "month_volume": 1715336878.61,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": -0.01,
-    "value_delta_pct": -0.0
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xf27ebb91ea420f73b59b205ac7e0b77a90ec8f3c",
@@ -17045,11 +17277,11 @@ window.COIN_LOGOS = {
     "top_position": {
      "coin": "WLD",
      "side": "short",
-     "szi": -106259.5,
-     "usd": 26559.56
+     "szi": -98781.5,
+     "usd": 24614.37
     },
-    "value_delta_usd": 210.09,
-    "value_delta_pct": 0.006
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x6c2c8c6e60dfaf81145ffad13736a4847ad4a201",
@@ -17060,10 +17292,10 @@ window.COIN_LOGOS = {
      "coin": "BTC",
      "side": "short",
      "szi": -7.15897,
-     "usd": 439003.07
+     "usd": 438279.3
     },
-    "value_delta_usd": -1246.0,
-    "value_delta_pct": -14.406
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xec4a6f59960fb55a7fa49262e2628687b322cf62",
@@ -17071,8 +17303,8 @@ window.COIN_LOGOS = {
     "month_volume": 1692359867.56,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": -4962.76,
-    "value_delta_pct": -0.347
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x6ba889db7f923622d3548f621ecc2054b80c1817",
@@ -17080,13 +17312,13 @@ window.COIN_LOGOS = {
     "month_volume": 1491506040.56,
     "positions_count": 53,
     "top_position": {
-     "coin": "BTC",
-     "side": "short",
-     "szi": -4.22487,
-     "usd": 259102.83
+     "coin": "XRP",
+     "side": "long",
+     "szi": 193869.0,
+     "usd": 185265.09
     },
-    "value_delta_usd": 31032.6,
-    "value_delta_pct": 0.409
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xe1d39d2b30da977d470e0652239372b7ad4b7766",
@@ -17094,8 +17326,8 @@ window.COIN_LOGOS = {
     "month_volume": 1489499691.45,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 387.24,
-    "value_delta_pct": 0.122
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xdcb45a8992c3cea077c3d631ee92572f64778858",
@@ -17106,10 +17338,10 @@ window.COIN_LOGOS = {
      "coin": "BTC",
      "side": "long",
      "szi": 159.83823,
-     "usd": 9802558.97
+     "usd": 9783378.38
     },
-    "value_delta_usd": 83594.59,
-    "value_delta_pct": 1.04
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xdcac85ecae7148886029c20e661d848a4de99ce2",
@@ -17117,8 +17349,8 @@ window.COIN_LOGOS = {
     "month_volume": 1413139531.02,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 58132.1,
-    "value_delta_pct": 0.399
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xf58b673c1633ccef0ac58263cdc95ed80f817fc7",
@@ -17129,10 +17361,10 @@ window.COIN_LOGOS = {
      "coin": "ETH",
      "side": "short",
      "szi": -111.6742,
-     "usd": 191186.23
+     "usd": 190884.71
     },
-    "value_delta_usd": 2518.45,
-    "value_delta_pct": 0.065
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x024294c53a69c1e6b39810b3fac87385752fffa1",
@@ -17140,8 +17372,8 @@ window.COIN_LOGOS = {
     "month_volume": 1333124732.61,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": -942707.05,
-    "value_delta_pct": -5.099
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x7717a7a245d9f950e586822b8c9b46863ed7bd7e",
@@ -17151,11 +17383,11 @@ window.COIN_LOGOS = {
     "top_position": {
      "coin": "ZEC",
      "side": "short",
-     "szi": -951.3,
-     "usd": 807824.93
+     "szi": -941.48,
+     "usd": 793460.51
     },
-    "value_delta_usd": 37567.07,
-    "value_delta_pct": 0.478
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x643b713c5c6b86f74c0bbd77d0fe257acc772801",
@@ -17163,8 +17395,8 @@ window.COIN_LOGOS = {
     "month_volume": 1180429737.58,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 7088.04,
-    "value_delta_pct": 0.544
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x68bd85dc5c94a5511e959d299617eb19cd26c298",
@@ -17175,10 +17407,10 @@ window.COIN_LOGOS = {
      "coin": "HYPE",
      "side": "short",
      "szi": -1000.0,
-     "usd": 70633.0
+     "usd": 70083.8
     },
-    "value_delta_usd": -7378.24,
-    "value_delta_pct": -0.238
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x524ed67d718b4f62558fd9ac5f977bd5e51c0de0",
@@ -17189,10 +17421,10 @@ window.COIN_LOGOS = {
      "coin": "ETH",
      "side": "long",
      "szi": 7500.0,
-     "usd": 12840000.0
+     "usd": 12819750.0
     },
-    "value_delta_usd": 16340.29,
-    "value_delta_pct": 1.76
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x24fb6523036ebcb3cc51deff138066dccf6bed0f",
@@ -17203,10 +17435,10 @@ window.COIN_LOGOS = {
      "coin": "SOL",
      "side": "long",
      "szi": 18000.0,
-     "usd": 1326762.0
+     "usd": 1324854.0
     },
-    "value_delta_usd": -1998.24,
-    "value_delta_pct": -0.126
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x0b8aa35c28b7c6ab18f11dc168f437a8a69fd4f8",
@@ -17217,10 +17449,10 @@ window.COIN_LOGOS = {
      "coin": "HYPE",
      "side": "short",
      "szi": -34244.17,
-     "usd": 2416028.93
+     "usd": 2397639.81
     },
-    "value_delta_usd": -69998.61,
-    "value_delta_pct": -0.198
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xb1ec7febea4f841d525785955b7fe0e812d6e86a",
@@ -17231,10 +17463,10 @@ window.COIN_LOGOS = {
      "coin": "HYPE",
      "side": "long",
      "szi": 234412.6,
-     "usd": 16552108.1
+     "usd": 16412867.01
     },
-    "value_delta_usd": 100555.2,
-    "value_delta_pct": 1.025
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x54dbc1fbf6b1cd59807db61109b1d9eb91fd1a04",
@@ -17245,10 +17477,10 @@ window.COIN_LOGOS = {
      "coin": "HYPE",
      "side": "long",
      "szi": 27500.0,
-     "usd": 1942407.5
+     "usd": 1927304.5
     },
-    "value_delta_usd": 17599.28,
-    "value_delta_pct": 8.767
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x577a00a0ee907ee481791049477a3c1fa1470568",
@@ -17258,25 +17490,25 @@ window.COIN_LOGOS = {
     "top_position": {
      "coin": "HYPE",
      "side": "long",
-     "szi": 23099.24,
-     "usd": 1631568.62
+     "szi": 13099.24,
+     "usd": 918044.52
     },
-    "value_delta_usd": -1717.7,
-    "value_delta_pct": -0.166
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x7019197d2b2ae7b44eee12a76015eb1fe94abd36",
     "account_value": 922765.44,
     "month_volume": 858955311.52,
-    "positions_count": 130,
+    "positions_count": 133,
     "top_position": {
      "coin": "RUNE",
      "side": "long",
-     "szi": 46314.0,
-     "usd": 27465.13
+     "szi": 41028.8,
+     "usd": 24457.68
     },
-    "value_delta_usd": 3605.15,
-    "value_delta_pct": 0.392
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x345e9d43c865d6ba40d2e38194e0ff881b9c292c",
@@ -17287,10 +17519,10 @@ window.COIN_LOGOS = {
      "coin": "HYPE",
      "side": "short",
      "szi": -1007.0,
-     "usd": 71127.43
+     "usd": 70574.39
     },
-    "value_delta_usd": -21118.71,
-    "value_delta_pct": -0.405
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xf382f419448b471da26225c4f849bb240be5578c",
@@ -17298,8 +17530,8 @@ window.COIN_LOGOS = {
     "month_volume": 828884008.98,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": -7.63,
-    "value_delta_pct": -0.0
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xf08193e61aedd3139bcb0c95c773e3c65de9e39e",
@@ -17310,17 +17542,22 @@ window.COIN_LOGOS = {
      "coin": "HYPE",
      "side": "long",
      "szi": 219612.31,
-     "usd": 15511876.29
+     "usd": 15391265.21
     },
-    "value_delta_usd": -14399.32,
-    "value_delta_pct": -0.376
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x3f5fdb2410cba492b7c3828c811c6662b2894d0b",
     "account_value": 177401.2,
     "month_volume": 759510092.43,
-    "positions_count": 0,
-    "top_position": null,
+    "positions_count": 1,
+    "top_position": {
+     "coin": "BTC",
+     "side": "short",
+     "szi": -30.0,
+     "usd": 1836630.0
+    },
     "value_delta_usd": 0.0,
     "value_delta_pct": 0.0
    },
@@ -17330,8 +17567,8 @@ window.COIN_LOGOS = {
     "month_volume": 743978417.24,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 3344.93,
-    "value_delta_pct": 0.102
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x1ee7a73cb5b0b6b056d8138085b2009e6a6bedf5",
@@ -17342,10 +17579,10 @@ window.COIN_LOGOS = {
      "coin": "ETH",
      "side": "long",
      "szi": 6000.0,
-     "usd": 10272000.0
+     "usd": 10255800.0
     },
-    "value_delta_usd": 60553.29,
-    "value_delta_pct": 3.655
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x6beffb9bec3364ae579fa7cb864effefa7bf2695",
@@ -17353,8 +17590,8 @@ window.COIN_LOGOS = {
     "month_volume": 722763379.6,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 365.4,
-    "value_delta_pct": 0.179
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x5b5d51203a0f9079f8aeb098a6523a13f298c060",
@@ -17362,8 +17599,8 @@ window.COIN_LOGOS = {
     "month_volume": 718943182.4,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 0.1,
-    "value_delta_pct": 0.002
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xf129e9c78fcdbf02051f87ea0333c121825a1125",
@@ -17371,8 +17608,8 @@ window.COIN_LOGOS = {
     "month_volume": 702782010.81,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": -26874.01,
-    "value_delta_pct": -0.47
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x64b766b07362405a9cc19c2226490f3015929da9",
@@ -17383,10 +17620,10 @@ window.COIN_LOGOS = {
      "coin": "BTC",
      "side": "long",
      "szi": 646.32785,
-     "usd": 39638640.71
+     "usd": 39586288.16
     },
-    "value_delta_usd": 303817.62,
-    "value_delta_pct": 0.907
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xd4c1f7e8d876c4749228d515473d36f919583d1d",
@@ -17396,25 +17633,25 @@ window.COIN_LOGOS = {
     "top_position": {
      "coin": "ZEC",
      "side": "short",
-     "szi": -4905.88,
-     "usd": 4161903.3
+     "szi": -5027.12,
+     "usd": 4237610.8
     },
-    "value_delta_usd": 28457.67,
-    "value_delta_pct": 0.941
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xcefb139ff6e06ab96dbf361c80fd27510b3b912b",
     "account_value": 1069922.71,
     "month_volume": 692919353.92,
-    "positions_count": 5,
+    "positions_count": 9,
     "top_position": {
-     "coin": "BERA",
+     "coin": "SKY",
      "side": "long",
-     "szi": 2972651.6,
-     "usd": 259869.2
+     "szi": 4568379.0,
+     "usd": 256400.27
     },
-    "value_delta_usd": 595.12,
-    "value_delta_pct": 0.056
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xb83de012dba672c76a7dbbbf3e459cb59d7d6e36",
@@ -17422,8 +17659,8 @@ window.COIN_LOGOS = {
     "month_volume": 686030129.03,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": -0.55,
-    "value_delta_pct": -0.014
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xc3ed57a7a8fa374af47eba5dd713bc2946f800dd",
@@ -17447,13 +17684,8 @@ window.COIN_LOGOS = {
     "address": "0xf1abc9dab0ccf1c8b1697668afd328a6e2105748",
     "account_value": 256.86,
     "month_volume": 682374646.46,
-    "positions_count": 1,
-    "top_position": {
-     "coin": "BTC",
-     "side": "short",
-     "szi": -2.74689,
-     "usd": 168438.75
-    },
+    "positions_count": 0,
+    "top_position": null,
     "value_delta_usd": 0.0,
     "value_delta_pct": 0.0
    },
@@ -17463,8 +17695,8 @@ window.COIN_LOGOS = {
     "month_volume": 673284010.71,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 5152.65,
-    "value_delta_pct": 0.269
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x434f3e0d9d2e2b880af135a44fe79f786f4a62b0",
@@ -17472,8 +17704,8 @@ window.COIN_LOGOS = {
     "month_volume": 668128933.81,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": -727.32,
-    "value_delta_pct": -0.04
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xae6446c95cc4e455e9cf56f28757ab728d88e81e",
@@ -17481,8 +17713,8 @@ window.COIN_LOGOS = {
     "month_volume": 665538311.78,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 19433.03,
-    "value_delta_pct": 0.153
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xe31501c472d557bfa145ce105d325fb2dd4cb867",
@@ -17490,8 +17722,8 @@ window.COIN_LOGOS = {
     "month_volume": 659520086.76,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 43.27,
-    "value_delta_pct": 0.002
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x152e41f0b83e6cad4b5dc730c1d6279b7d67c9dc",
@@ -17499,8 +17731,8 @@ window.COIN_LOGOS = {
     "month_volume": 620894711.65,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 113721.64,
-    "value_delta_pct": 1.293
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x8e80c4b533dd977cf716b5c24fd9223129272804",
@@ -17509,12 +17741,12 @@ window.COIN_LOGOS = {
     "positions_count": 1,
     "top_position": {
      "coin": "BTC",
-     "side": "short",
-     "szi": -0.40915,
-     "usd": 25089.0
+     "side": "long",
+     "szi": 0.60208,
+     "usd": 36859.94
     },
-    "value_delta_usd": 987.08,
-    "value_delta_pct": 0.485
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xfe7ce058edc7cfcde9ef8262ba51f8d4796ab7ae",
@@ -17525,10 +17757,10 @@ window.COIN_LOGOS = {
      "coin": "BTC",
      "side": "short",
      "szi": -64.07313,
-     "usd": 3929540.99
+     "usd": 3924351.07
     },
-    "value_delta_usd": -401874.59,
-    "value_delta_pct": -1.477
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x54c5b295195ffa2613ab4f3893b29afdb8a49558",
@@ -17546,7 +17778,7 @@ window.COIN_LOGOS = {
     "positions_count": 0,
     "top_position": null,
     "value_delta_usd": 0.0,
-    "value_delta_pct": 0.657
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x469e9a7f624b04c24f0e64edf8d8a277e6bf58a5",
@@ -17557,10 +17789,10 @@ window.COIN_LOGOS = {
      "coin": "ETH",
      "side": "short",
      "szi": -5000.0,
-     "usd": 8559000.0
+     "usd": 8546000.0
     },
-    "value_delta_usd": -35955.24,
-    "value_delta_pct": -0.359
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x50805e660ffc16694363e3273fe921dea3a89247",
@@ -17571,10 +17803,10 @@ window.COIN_LOGOS = {
      "coin": "BTC",
      "side": "long",
      "szi": 40.06526,
-     "usd": 2456793.73
+     "usd": 2452835.28
     },
-    "value_delta_usd": 10149.47,
-    "value_delta_pct": 4.106
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x970181c8e347f026da8932b7a9352fafc5bc2a31",
@@ -17582,8 +17814,8 @@ window.COIN_LOGOS = {
     "month_volume": 551252841.27,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": -24974.29,
-    "value_delta_pct": -1.441
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x1367df28c0681431b8a8f3d887576a1cad85560e",
@@ -17591,8 +17823,8 @@ window.COIN_LOGOS = {
     "month_volume": 549186073.96,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 3549.1,
-    "value_delta_pct": 0.212
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xf6d9174125c78eebf3ce880afd704bd1dcc33e13",
@@ -17600,8 +17832,8 @@ window.COIN_LOGOS = {
     "month_volume": 548813121.03,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": -19.73,
-    "value_delta_pct": -0.025
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x874226b22939904f436ff0434e1fd0ab257c8427",
@@ -17612,10 +17844,10 @@ window.COIN_LOGOS = {
      "coin": "ZEC",
      "side": "long",
      "szi": 15000.0,
-     "usd": 12725250.0
+     "usd": 12644850.0
     },
-    "value_delta_usd": 195941.94,
-    "value_delta_pct": 2.857
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x75c3f4a9f37194d42aa141fe5e7b640c48f9dca3",
@@ -17632,7 +17864,7 @@ window.COIN_LOGOS = {
     "month_volume": 522373774.53,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 0.28,
+    "value_delta_usd": 0.0,
     "value_delta_pct": 0.0
    },
    {
@@ -17641,8 +17873,8 @@ window.COIN_LOGOS = {
     "month_volume": 519075210.62,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 671.66,
-    "value_delta_pct": 0.097
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xd6e1a6f7bb47aca69aaa511210227d40926ff256",
@@ -17653,10 +17885,10 @@ window.COIN_LOGOS = {
      "coin": "ZEC",
      "side": "short",
      "szi": -852.88,
-     "usd": 723540.75
+     "usd": 718969.31
     },
-    "value_delta_usd": 8477.8,
-    "value_delta_pct": 0.147
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x8fb661545816bcb561f280c4501591643c454667",
@@ -17667,10 +17899,10 @@ window.COIN_LOGOS = {
      "coin": "ETH",
      "side": "long",
      "szi": 224.2364,
-     "usd": 383892.72
+     "usd": 383287.28
     },
-    "value_delta_usd": -2075.56,
-    "value_delta_pct": -0.17
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x90dbb196cacf24bd212b377a0dd62eaad5e8151b",
@@ -17681,10 +17913,10 @@ window.COIN_LOGOS = {
      "coin": "HYPE",
      "side": "long",
      "szi": 150000.82,
-     "usd": 10593507.91
+     "usd": 10515357.48
     },
-    "value_delta_usd": 86570.41,
-    "value_delta_pct": 1.558
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    }
   ]
  },
