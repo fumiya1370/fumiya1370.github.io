@@ -1,8 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" translate="no">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f4f6f8" media="(prefers-color-scheme: light)">
+<meta name="google" content="notranslate">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <title>ひらきボード（試作・testnet）</title>
 <script>
   // 保存済み言語を初回描画から反映する（フォント・lang 属性のチラつき防止）。
@@ -471,7 +477,8 @@
     .m-stage-tabs{display:flex; order:0; flex:1 1 100%; gap:2px;
       border-bottom:1px solid var(--line); background:var(--card); border-radius:10px 10px 0 0; padding:0 4px;}
     .m-stage-tabs button{flex:1; background:none; border:none; box-shadow:none; border-radius:0;
-      padding:9px 2px; font-size:12.5px; font-weight:600; color:var(--muted); min-height:38px;
+      padding:9px 2px; font-size:12px; font-weight:600; color:var(--muted); min-height:38px;
+      white-space:nowrap; letter-spacing:0;
       border-bottom:2px solid transparent;}
     .m-stage-tabs button.active{color:var(--text); border-bottom-color:var(--accent);}
     .m-stage-tabs button:active{transform:none;}
@@ -637,6 +644,13 @@
     .modal-card{max-width:none; width:100%; max-height:calc(100dvh - 24px); overflow-y:auto;}
     .modal-card button, .modal-card input, .modal-card select{min-height:40px;}
   }
+
+  /* ===== 狭幅（600px以下）: ヘッダーの製品名テキストを省略しロゴのみにする
+     （名前が「ひら…」と切れたまま接続ボタン等を圧迫しないため） ===== */
+  @media (max-width:600px){
+    .topbar .brand .brand-name{display:none;}
+    .topbar .brand-logo{margin-right:0;}
+  }
 </style>
 </head>
 <body>
@@ -644,7 +658,7 @@
 <!-- ================= パネル: ヘッダー（ロゴ＋ナビ／ネットワーク・テーマ・接続） ================= -->
 <header class="topbar panel-head" data-panel="header">
   <button id="btnDrawer" type="button" aria-label="メニューを開く" data-i18n-aria="header.menuOpen">☰</button>
-  <span class="brand"><svg class="brand-logo brand-logo-light" viewBox="0 0 240 240" aria-hidden="true"><rect x="8" y="8" width="224" height="224" rx="52" fill="#111111"/><path d="M38 82 C74 74 100 86 120 100 C140 86 166 74 202 82 C188 116 160 132 134 130 L134 178 L106 178 L106 130 C80 132 52 116 38 82 Z" fill="#ffffff"/></svg><svg class="brand-logo brand-logo-dark" viewBox="0 0 240 240" aria-hidden="true"><path d="M38 82 C74 74 100 86 120 100 C140 86 166 74 202 82 C188 116 160 132 134 130 L134 178 L106 178 L106 130 C80 132 52 116 38 82 Z" fill="#ffffff"/></svg>ひらきボード <span class="muted tagline" style="font-weight:400;" data-i18n="header.tagline">はじめてのHLデータ</span></span>
+  <span class="brand"><svg class="brand-logo brand-logo-light" viewBox="0 0 240 240" aria-hidden="true"><rect x="8" y="8" width="224" height="224" rx="52" fill="#111111"/><path d="M38 82 C74 74 100 86 120 100 C140 86 166 74 202 82 C188 116 160 132 134 130 L134 178 L106 178 L106 130 C80 132 52 116 38 82 Z" fill="#ffffff"/></svg><svg class="brand-logo brand-logo-dark" viewBox="0 0 240 240" aria-hidden="true"><path d="M38 82 C74 74 100 86 120 100 C140 86 166 74 202 82 C188 116 160 132 134 130 L134 178 L106 178 L106 130 C80 132 52 116 38 82 Z" fill="#ffffff"/></svg><span class="brand-name">ひらきボード</span> <span class="muted tagline" style="font-weight:400;" data-i18n="header.tagline">はじめてのHLデータ</span></span>
   <!-- 画面遷移ナビ（取引／ポートフォリオ＋準備中項目） -->
   <nav class="navtabs" data-panel="nav">
     <button class="nav-tab active" data-view="trade" type="button" data-i18n="nav.trade">取引</button>
@@ -6996,7 +7010,7 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "mk.colMarket": "Market", "mk.colVolume": "Volume", "mk.colOI": "Open Interest", "mk.colLast": "Last Price", "mk.colChange": "24h Change",
       "mk.favAdd": "お気に入りに追加", "mk.favRemove": "お気に入りから外す",
       "mk.noResults": "該当する銘柄がありません", "mk.noFavs": "お気に入りはまだありません（☆で追加できます）",
-      "mtab.chart": "Chart", "mtab.book": "Order Book", "mtab.trades": "Trades", "mtab.funding": "Funding",
+      "mtab.chart": "チャート", "mtab.book": "板", "mtab.trades": "約定", "mtab.funding": "ファンディング",
       "fund.curRate": "現在のレート（1時間）", "fund.annual": "年率換算", "fund.next": "次回ファンディングまで",
       "fund.historyTitle": "ファンディング履歴（直近）", "fund.note": "ファンディングは毎時発生します（Hyperliquid の仕様）。履歴は公開情報です。",
       "fund.fail": "ファンディング情報を取得できませんでした",
@@ -7804,7 +7818,7 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "mk.colMarket": "Market", "mk.colVolume": "Volume", "mk.colOI": "Open Interest", "mk.colLast": "Last Price", "mk.colChange": "24h Change",
       "mk.favAdd": "添加到收藏", "mk.favRemove": "取消收藏",
       "mk.noResults": "没有符合的市场", "mk.noFavs": "暂无收藏（点击 ☆ 添加）",
-      "mtab.chart": "Chart", "mtab.book": "Order Book", "mtab.trades": "Trades", "mtab.funding": "Funding",
+      "mtab.chart": "图表", "mtab.book": "盘口", "mtab.trades": "成交", "mtab.funding": "资金费率",
       "fund.curRate": "当前费率（1小时）", "fund.annual": "年化", "fund.next": "距下次资金费用",
       "fund.historyTitle": "资金费率历史（近期）", "fund.note": "资金费用每小时结算一次（Hyperliquid 规则）。历史为公开数据。",
       "fund.fail": "无法加载资金费率数据",
@@ -8208,7 +8222,7 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "mk.colMarket": "Market", "mk.colVolume": "Volume", "mk.colOI": "Open Interest", "mk.colLast": "Last Price", "mk.colChange": "24h Change",
       "mk.favAdd": "즐겨찾기 추가", "mk.favRemove": "즐겨찾기 해제",
       "mk.noResults": "검색 결과가 없습니다", "mk.noFavs": "즐겨찾기가 없습니다(☆로 추가할 수 있습니다)",
-      "mtab.chart": "Chart", "mtab.book": "Order Book", "mtab.trades": "Trades", "mtab.funding": "Funding",
+      "mtab.chart": "차트", "mtab.book": "호가", "mtab.trades": "체결", "mtab.funding": "펀딩",
       "fund.curRate": "현재 요율(1시간)", "fund.annual": "연율 환산", "fund.next": "다음 펀딩까지",
       "fund.historyTitle": "펀딩 내역(최근)", "fund.note": "펀딩은 매시간 발생합니다(Hyperliquid 사양). 내역은 공개 정보입니다.",
       "fund.fail": "펀딩 정보를 불러오지 못했습니다",
@@ -11758,6 +11772,16 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
   });
 })();
 
+</script>
+<script>
+  // PWA: Service Worker 登録（インストール可能化＋オフライン時の最低限表示）。
+  // キャッシュ戦略は sw.js 側でネットワーク優先（古い画面・古いデータを掴ませない）。
+  // 登録に失敗しても画面の動作には影響しない。
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js").catch(function () {});
+    });
+  }
 </script>
 <script>window.__SUMMARY_JSON__ = {
  "generated_from": {
