@@ -108,6 +108,9 @@ nav.main-nav a:hover{color:var(--ink)}
 .ms-live i{width:5px;height:5px;border-radius:50%;background:#ff5c6c;animation:msPulse 1.6s ease-in-out infinite}
 @keyframes msPulse{0%,100%{opacity:1}50%{opacity:.25}}
 .ms-tf{position:absolute;top:7px;right:8px;z-index:2;font-size:8.5px;font-weight:700;color:#7d8a86;letter-spacing:.08em}
+.ms-period{position:absolute;top:7px;left:8px;z-index:2;display:none;align-items:center;font-size:8.5px;font-weight:800;letter-spacing:.1em;color:#a7f3e9;background:rgba(45,212,191,.12);border:1px solid rgba(45,212,191,.3);border-radius:99px;padding:2px 7px}
+.ms-period.on{display:inline-flex}
+.ms-period.sim{color:#c6d2cd;background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16)}
 .ms-sec{margin:12px 10px 0;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05);padding:10px 12px;flex:none}
 .ms-sec .h{display:flex;justify-content:space-between;align-items:baseline;font-size:9.5px;font-weight:700;color:#93a39d;letter-spacing:.06em}
 .ms-sec .h b{color:#e8edec;font-size:11px}
@@ -318,7 +321,7 @@ footer{background:#0a0d0c;color:#93a39d;padding:64px 0 40px;font-size:13px}
     </div>
     <div class="hero-visual">
       <div class="phone">
-        <div class="mock-screen" role="img" aria-label="ひらきボード（試作）のターミナル画面（ダークテーマ・モバイル）。BTCのライブチャートが動いています">
+        <div class="mock-screen" role="img" aria-label="ひらきボード（試作）のターミナル画面（ダークテーマ・モバイル）。BTCの2025年チャートが再生されています">
           <div class="ms-top">
             <span class="ms-burger" aria-hidden="true"><i></i><i></i><i></i></span>
             <span class="ms-logo" aria-hidden="true"><svg viewBox="0 0 240 240" fill="none"><path d="M38 82 C74 74 100 86 120 100 C140 86 166 74 202 82 C188 116 160 132 134 130 L134 178 L106 178 L106 130 C80 132 52 116 38 82 Z" fill="#ffffff"/></svg></span>
@@ -340,8 +343,8 @@ footer{background:#0a0d0c;color:#93a39d;padding:64px 0 40px;font-size:13px}
             </div>
           </div>
           <div class="ms-chart">
-            <span class="ms-live" id="msLive"><i></i>LIVE</span>
-            <span class="ms-tf">BTC · 5m</span>
+            <span class="ms-period" id="msPeriod">BTC · 2025</span>
+            <span class="ms-tf" id="msDate"></span>
             <canvas id="msChart" aria-hidden="true"></canvas>
           </div>
           <div class="ms-sec">
@@ -684,7 +687,7 @@ if(e.target.tagName==='A'){n.classList.remove('open');t.setAttribute('aria-expan
 })();
 </script>
 <script>
-/* ---- hero live chart (Hyperliquid public API + fallback simulation) ---- */
+/* ---- hero chart: BTC 2025 daily-data replay (Hyperliquid public API + fallback) ---- */
 (function(){
 "use strict";
 var canvas=document.getElementById('msChart');
@@ -692,53 +695,50 @@ if(!canvas||!canvas.getContext) return;
 var ctx=canvas.getContext('2d');
 var priceEl=document.getElementById('msPrice');
 var changeEl=document.getElementById('msChange');
-var liveEl=document.getElementById('msLive');
+var periodEl=document.getElementById('msPeriod');
+var dateEl=document.getElementById('msDate');
 var bookEl=document.getElementById('msBook');
 var visual=document.querySelector('.hero-visual');
 var reduced=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 var UP='#2dd4bf',DOWN='#ff5c6c';
-var N=48,STEP=5*60*1000,POLL_MS=7000,SIM_MS=1300;
-var candles=[],mode='sim',lastPrice=null,tickCount=0;
-var pollTimer=null,simTimer=null,inView=true,running=false;
+var STEP_MS=450,HOLD_MS=1800,DAY=86400000;
+var series=[],shown=0,mode='sim',lastPrice=null,fetching=false;
+var timer=null,inView=true,running=false,holdUntil=0;
 
 function fmt(n){return n.toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1});}
+function fmtDate(t){var d=new Date(t);function p(x){return (x<10?'0':'')+x;}return d.getUTCFullYear()+'/'+p(d.getUTCMonth()+1)+'/'+p(d.getUTCDate());}
 
-function genSimCandles(start){
-  var arr=[],p=start||91200,now=Date.now();
-  var t0=Math.floor(now/STEP)*STEP-(N-1)*STEP;
-  for(var i=0;i<N;i++){
-    var o=p,c=o+(Math.random()-0.485)*0.0038*p;
-    arr.push({t:t0+i*STEP,o:o,h:Math.max(o,c)+Math.random()*0.0011*p,l:Math.min(o,c)-Math.random()*0.0011*p,c:c,v:200+Math.random()*900});
+/* fallback: high-volatility random walk with big swinging waves (image only, no period label) */
+function genSimSeries(){
+  var arr=[],p=67400,t0=Date.UTC(2024,11,30);
+  for(var i=0;i<48;i++){
+    var drift=Math.sin(i/5.2)*0.055+(Math.random()-0.5)*0.028;
+    var o=p,c=o*(1+drift);
+    arr.push({t:t0+i*7*DAY,o:o,h:Math.max(o,c)*(1+Math.random()*0.018),l:Math.min(o,c)*(1-Math.random()*0.018),c:c,v:200+Math.random()*900});
     p=c;
   }
   return arr;
 }
-function simTick(){
-  var last=candles[candles.length-1];
-  if(!last) return;
-  last.c+=(Math.random()-0.49)*0.00085*last.c;
-  if(last.c>last.h)last.h=last.c;
-  if(last.c<last.l)last.l=last.c;
-  last.v+=Math.random()*26;
-  tickCount++;
-  if(tickCount>=14){
-    candles.push({t:last.t+STEP,o:last.c,h:last.c,l:last.c,c:last.c,v:140+Math.random()*220});
-    candles.shift();
-    tickCount=0;
+/* aggregate daily candles into weekly bars so the year's waves stay readable in the small mock */
+function aggregateWeekly(daily){
+  var out=[];
+  for(var i=0;i<daily.length;i+=7){
+    var g=daily.slice(i,i+7),h=-Infinity,l=Infinity,v=0,j;
+    for(j=0;j<g.length;j++){if(g[j].h>h)h=g[j].h;if(g[j].l<l)l=g[j].l;v+=g[j].v;}
+    out.push({t:g[0].t,o:g[0].o,h:h,l:l,c:g[g.length-1].c,v:v});
   }
-  draw();updateReadout();
+  return out;
 }
-function startSim(){
-  if(simTimer||reduced) return;
-  simTimer=setInterval(simTick,SIM_MS);
-}
-function stopSim(){
-  if(simTimer){clearInterval(simTimer);simTimer=null;}
+function setBadge(){
+  if(!periodEl) return;
+  periodEl.textContent=(mode==='real')?'BTC · 2025':'イメージ';
+  periodEl.classList.toggle('sim',mode!=='real');
+  periodEl.classList.add('on');
 }
 function draw(){
   var wrap=canvas.parentElement;
   var w=wrap.clientWidth,h=wrap.clientHeight;
-  if(!w||!h||!candles.length) return;
+  if(!w||!h||!series.length||!shown) return;
   var dpr=window.devicePixelRatio||1;
   var W=Math.round(w*dpr),H=Math.round(h*dpr);
   if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H;}
@@ -746,15 +746,16 @@ function draw(){
   ctx.clearRect(0,0,w,h);
   var volH=Math.max(12,h*0.16),priceH=h-volH-8;
   var min=Infinity,max=-Infinity,vmax=0,i,k;
-  for(i=0;i<candles.length;i++){k=candles[i];if(k.l<min)min=k.l;if(k.h>max)max=k.h;if(k.v>vmax)vmax=k.v;}
+  for(i=0;i<series.length;i++){k=series[i];if(k.l<min)min=k.l;if(k.h>max)max=k.h;if(k.v>vmax)vmax=k.v;}
   var pad=(max-min)*0.09||1;max+=pad;min-=pad;
   function Y(p){return 4+(max-p)/(max-min)*priceH;}
   ctx.strokeStyle='rgba(255,255,255,.05)';ctx.lineWidth=1;ctx.beginPath();
   for(var g=1;g<=3;g++){var gy=4+priceH*g/4;ctx.moveTo(0,gy);ctx.lineTo(w,gy);}
   ctx.stroke();
-  var cw=w/candles.length,bw=Math.max(2,cw*0.62);
-  for(i=0;i<candles.length;i++){
-    k=candles[i];
+  var cw=w/series.length,bw=Math.max(2,cw*0.62);
+  var n=Math.min(shown,series.length);
+  for(i=0;i<n;i++){
+    k=series[i];
     var cx=i*cw+cw/2,up=k.c>=k.o,col=up?UP:DOWN;
     ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=1;
     ctx.beginPath();ctx.moveTo(cx,Y(k.h));ctx.lineTo(cx,Y(k.l));ctx.stroke();
@@ -765,7 +766,7 @@ function draw(){
       ctx.globalAlpha=.5;ctx.fillRect(cx-bw/2,h-vh,bw,vh);ctx.globalAlpha=1;
     }
   }
-  var last=candles[candles.length-1],ly=Y(last.c);
+  var last=series[n-1],ly=Y(last.c);
   ctx.strokeStyle='rgba(232,237,236,.32)';ctx.setLineDash([3,3]);
   ctx.beginPath();ctx.moveTo(0,ly);ctx.lineTo(w,ly);ctx.stroke();ctx.setLineDash([]);
 }
@@ -779,8 +780,9 @@ function updateBook(p){
   bookEl.innerHTML=html;
 }
 function updateReadout(){
-  if(!candles.length) return;
-  var last=candles[candles.length-1],first=candles[0],p=last.c;
+  if(!series.length||!shown) return;
+  var n=Math.min(shown,series.length);
+  var cur=series[n-1],p=cur.c;
   if(lastPrice!==null&&p!==lastPrice&&!reduced){
     priceEl.classList.remove('flash-up','flash-down');
     void priceEl.offsetWidth;
@@ -789,49 +791,61 @@ function updateReadout(){
   }
   lastPrice=p;
   priceEl.textContent=fmt(p);
-  var ch=(p/first.o-1)*100;
-  changeEl.textContent=(ch>=0?'+':'')+ch.toFixed(2)+'%（4h）';
+  var ch=(p/series[0].o-1)*100;
+  changeEl.textContent=(ch>=0?'+':'')+ch.toFixed(2)+'%'+(mode==='real'?'（2025年初来）':'');
   changeEl.className='c num '+(ch>=0?'up':'down');
+  if(dateEl) dateEl.textContent=(mode==='real')?fmtDate(cur.t):'';
   updateBook(p);
 }
-function fetchLive(){
-  var now=Date.now();
-  var body=JSON.stringify({type:'candleSnapshot',req:{coin:'BTC',interval:'5m',startTime:now-N*STEP,endTime:now}});
-  return fetch('https://api.hyperliquid.xyz/info',{method:'POST',headers:{'Content-Type':'application/json'},body:body})
+function step(){
+  if(shown>=series.length){
+    if(!holdUntil) holdUntil=Date.now()+HOLD_MS;
+    if(Date.now()<holdUntil) return;
+    holdUntil=0;shown=1;
+  }else{
+    shown++;
+  }
+  draw();updateReadout();
+}
+function startTimer(){
+  if(timer||reduced) return;
+  timer=setInterval(step,STEP_MS);
+}
+function stopTimer(){
+  if(timer){clearInterval(timer);timer=null;}
+}
+function fetchReal(){
+  if(fetching||mode==='real') return;
+  fetching=true;
+  var body=JSON.stringify({type:'candleSnapshot',req:{coin:'BTC',interval:'1d',startTime:Date.UTC(2025,0,1),endTime:Date.UTC(2026,0,1)}});
+  fetch('https://api.hyperliquid.xyz/info',{method:'POST',headers:{'Content-Type':'application/json'},body:body})
   .then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json();})
   .then(function(data){
-    if(!data||data.length<5)throw new Error('short');
-    candles=data.slice(-N).map(function(d){return{t:d.t,o:+d.o,h:+d.h,l:+d.l,c:+d.c,v:+d.v};});
-    mode='live';
-    if(liveEl)liveEl.classList.add('on');
-    stopSim();
-    draw();updateReadout();
-  });
-}
-function enterSim(){
-  mode='sim';
-  if(liveEl)liveEl.classList.remove('on');
-  candles=genSimCandles(lastPrice||91200);
-  draw();updateReadout();
-  startSim();
+    fetching=false;
+    if(!data||data.length<60)throw new Error('short');
+    var daily=data.filter(function(d){return d.t<Date.UTC(2026,0,1);}).map(function(d){return{t:d.t,o:+d.o,h:+d.h,l:+d.l,c:+d.c,v:+d.v};});
+    series=aggregateWeekly(daily);
+    mode='real';
+    shown=reduced?series.length:1;
+    holdUntil=0;lastPrice=null;
+    setBadge();draw();updateReadout();
+  })
+  .catch(function(){fetching=false;});
 }
 function start(){
   if(running) return;
   running=true;
-  if(reduced){
-    fetchLive().catch(function(){candles=genSimCandles(91200);mode='sim';draw();updateReadout();});
-    return;
+  if(!series.length){
+    series=genSimSeries();mode='sim';
+    shown=reduced?series.length:1;
+    setBadge();draw();updateReadout();
   }
-  if(!candles.length){candles=genSimCandles(91200);draw();updateReadout();}
-  fetchLive().catch(function(){enterSim();});
-  pollTimer=setInterval(function(){
-    fetchLive().catch(function(){if(mode==='live')enterSim();});
-  },POLL_MS);
+  fetchReal();
+  startTimer();
 }
 function stop(){
   running=false;
-  if(pollTimer){clearInterval(pollTimer);pollTimer=null;}
-  stopSim();
+  stopTimer();
 }
 function updateRun(){
   if(inView&&!document.hidden)start();else stop();
