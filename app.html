@@ -40,6 +40,7 @@
     --inset-hi:inset 0 1px 0 rgba(255,255,255,.65);
     --inset-input:inset 0 1px 3px rgba(16,24,40,.07);
     --glass:rgba(255,255,255,.85);
+    --sf-panelglow: var(--shadow-panel);
   }
   :root[data-theme="dark"]{
     --bg:#000000; --card:#0b0d0b; --card2:#171a18; --line:#1e2421;
@@ -54,6 +55,22 @@
     --inset-hi:inset 0 1px 0 rgba(255,255,255,.07);
     --inset-input:inset 0 1px 3px rgba(0,0,0,.45);
     --glass:rgba(9,14,12,.8);
+    --sf-panelglow: 0 0 26px -8px rgba(30,200,107,.30), var(--shadow-panel);
+  }
+  /* ネイビー（Insilico OG 風）: 深いネイビーブルーの面に、ダークと同じ鮮やかな緑/赤 */
+  :root[data-theme="navy"]{
+    --bg:#060d1f; --card:#0c1a33; --card2:#14263f; --line:#1e3355;
+    --text:#eef2fa; --muted:#8fa3c4; --accent:#1ec86b; --warn:#ff9800; --err:#ff5252; --link:#6ea8ff;
+    --bid:#1ec86b; --ask:#ff4d67;
+    --on-accent:#04160b; --on-bid:#04160b; --on-ask:#ffffff; --fee-bg:#0a2a1e; --fee-line:#175c38;
+    --log-bg:#050b18; --banner-bg:#33270a; --banner-line:#ff9800; --banner-text:#ffd9a0;
+    --shadow-panel:0 1px 2px rgba(1,4,12,.6), 0 14px 34px -18px rgba(1,4,12,.85);
+    --shadow-pop:0 18px 48px -12px rgba(1,4,12,.9);
+    --shadow-btn:0 1px 2px rgba(1,4,12,.55);
+    --inset-hi:inset 0 1px 0 rgba(255,255,255,.08);
+    --inset-input:inset 0 1px 3px rgba(0,0,0,.5);
+    --glass:rgba(9,19,40,.82);
+    --sf-panelglow: 0 0 26px -8px rgba(64,140,255,.32), var(--shadow-panel);
   }
   *{box-sizing:border-box; margin:0; padding:0;}
   html{-webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
@@ -124,21 +141,21 @@
    * ・売りボタンは淡いグレー地に濃い文字（赤で主張しない）
    * ・入力欄は淡グレーの pill 型
    * ・板の深さバーは淡く（数字の緑/赤ははっきり） */
-  :root:not([data-theme="dark"]) button.sell{
+  :root:is([data-theme="light"], :not([data-theme])) button.sell{
     background:#eceff1;
     background:linear-gradient(180deg, #f4f6f8, #e4e9ec);
     color:#1b2432; border-color:#d3dade;}
-  :root:not([data-theme="dark"]) .side-toggle button.active-sell{
+  :root:is([data-theme="light"], :not([data-theme])) .side-toggle button.active-sell{
     background:#e4e9ec;
     background:linear-gradient(180deg, #f4f6f8, #dfe5e9);
     color:#14161a; box-shadow:var(--inset-hi), var(--shadow-btn);}
-  :root:not([data-theme="dark"]) input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
-  :root:not([data-theme="dark"]) select{
+  :root:is([data-theme="light"], :not([data-theme])) input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  :root:is([data-theme="light"], :not([data-theme])) select{
     background:#f1f2f4; border-color:#e3e6ea; border-radius:999px;}
-  :root:not([data-theme="dark"]) input:focus, :root:not([data-theme="dark"]) select:focus{
+  :root:is([data-theme="light"], :not([data-theme])) input:focus, :root:is([data-theme="light"], :not([data-theme])) select:focus{
     border-color:var(--accent); outline:2px solid color-mix(in srgb, var(--accent) 45%, #ffffff); outline-offset:0;}
-  :root:not([data-theme="dark"]) .mk-search input{background:transparent; border-color:transparent; outline:none;}
-  :root:not([data-theme="dark"]) .book .depth{opacity:.13;}
+  :root:is([data-theme="light"], :not([data-theme])) .mk-search input{background:transparent; border-color:transparent; outline:none;}
+  :root:is([data-theme="light"], :not([data-theme])) .book .depth{opacity:.13;}
   label{font-size:11px; color:var(--muted); display:flex; flex-direction:column; gap:3px; letter-spacing:.03em;}
   table{width:100%; border-collapse:collapse; font-size:12px;}
   th,td{padding:4px 6px; border-bottom:1px solid var(--line); text-align:right; font-variant-numeric:tabular-nums;}
@@ -152,8 +169,24 @@
   .topbar .brand{font-weight:700; font-size:14px; white-space:nowrap;}
   .brand-logo{width:26px; height:26px; vertical-align:-7px; margin-right:7px;}
   .brand-logo-dark{display:none;}
-  :root[data-theme="dark"] .brand-logo-light{display:none;}
-  :root[data-theme="dark"] .brand-logo-dark{display:inline-block;}
+  :root:is([data-theme="dark"], [data-theme="navy"]) .brand-logo-light{display:none;}
+  :root:is([data-theme="dark"], [data-theme="navy"]) .brand-logo-dark{display:inline-block;}
+  /* ===== テーマ選択（Insilico 風カード3枚＋適用ボタン） ===== */
+  .theme-cards{display:flex; flex-direction:column; gap:10px; margin-top:10px;}
+  .theme-card{display:flex; gap:12px; align-items:center; text-align:left; width:100%;
+              padding:10px; border-radius:12px; border:2px solid var(--line);
+              background:var(--card2); box-shadow:none;}
+  .theme-card:hover{border-color:var(--muted);}
+  .theme-card.selected{border-color:var(--accent);}
+  .theme-card .tc-main{flex:1; min-width:0; display:flex; flex-direction:column;}
+  .theme-card .tc-name{font-weight:700; font-size:13.5px; color:var(--text);}
+  .theme-card .tc-desc{color:var(--muted); font-size:11.5px; line-height:1.55; margin-top:2px;}
+  .theme-card .tc-check{flex:none; margin-left:auto; color:var(--accent); font-size:16px; font-weight:700; visibility:hidden;}
+  .theme-card.selected .tc-check{visibility:visible;}
+  .theme-thumb{flex:none; width:112px; height:70px; border-radius:8px; display:block;
+               border:1px solid rgba(127,140,160,.35); box-shadow:var(--inset-hi);}
+  .drawer-theme-btn{display:flex; align-items:center; justify-content:space-between; width:100%;
+                    margin-top:6px; min-height:42px; font-size:13px; font-weight:600;}
   .topbar select{width:auto; font-size:13px;}
   .topbar .spacer{flex:1;}
   .topbar .navtabs{padding:0; flex-wrap:nowrap; gap:2px;}
@@ -372,6 +405,67 @@
            box-shadow:var(--inset-hi), var(--shadow-btn);}
   .dh-card .k{font-size:11px; color:var(--muted);}
   .dh-card .v{font-size:16px; font-weight:700; margin-top:2px;}
+
+  /* ===== データ画面: SF コマンドデッキ（この画面専用の演出。他画面の公式準拠レイアウトには影響しない） =====
+     数字はすべて summary.json の実測スナップショット。発光・スイープは演出のみでライブデータを装わない。 */
+  .sf-top{display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap;}
+  .sf-status{display:inline-flex; align-items:center; gap:7px; font-size:11px; font-weight:700; letter-spacing:.08em;
+    border:1px solid color-mix(in srgb, var(--accent) 55%, var(--line)); border-radius:4px; padding:4px 9px;
+    color:var(--accent); white-space:nowrap; flex:none;}
+  .sf-livedot{width:7px; height:7px; border-radius:50%; background:var(--accent); flex:none;
+    box-shadow:0 0 8px var(--accent); animation:sfPulse 2.6s ease-in-out infinite;}
+  @keyframes sfPulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .sf-cadence{font-size:11px; color:var(--muted); margin-top:6px; letter-spacing:.02em; line-height:1.6;}
+  .sf-panel{position:relative; min-width:0; margin-top:14px; padding:12px; border:1px solid var(--line); border-radius:6px;
+    background-color:var(--card); box-shadow:var(--sf-panelglow, var(--shadow-panel));
+    background-image:
+      linear-gradient(color-mix(in srgb, var(--accent) 70%, transparent), color-mix(in srgb, var(--accent) 70%, transparent)),
+      linear-gradient(color-mix(in srgb, var(--accent) 70%, transparent), color-mix(in srgb, var(--accent) 70%, transparent)),
+      linear-gradient(color-mix(in srgb, var(--accent) 70%, transparent), color-mix(in srgb, var(--accent) 70%, transparent)),
+      linear-gradient(color-mix(in srgb, var(--accent) 70%, transparent), color-mix(in srgb, var(--accent) 70%, transparent)),
+      linear-gradient(color-mix(in srgb, var(--accent) 70%, transparent), color-mix(in srgb, var(--accent) 70%, transparent)),
+      linear-gradient(color-mix(in srgb, var(--accent) 70%, transparent), color-mix(in srgb, var(--accent) 70%, transparent)),
+      linear-gradient(color-mix(in srgb, var(--accent) 70%, transparent), color-mix(in srgb, var(--accent) 70%, transparent)),
+      linear-gradient(color-mix(in srgb, var(--accent) 70%, transparent), color-mix(in srgb, var(--accent) 70%, transparent));
+    background-repeat:no-repeat;
+    background-size:14px 2px, 2px 14px, 14px 2px, 2px 14px, 14px 2px, 2px 14px, 14px 2px, 2px 14px;
+    background-position:0 0, 0 0, 100% 0, 100% 0, 0 100%, 0 100%, 100% 100%, 100% 100%;}
+  .sf-head{display:flex; align-items:center; gap:9px; margin-bottom:9px; flex-wrap:wrap;}
+  .sf-tag{font-family:ui-monospace,Menlo,monospace; font-size:9.5px; font-weight:700; letter-spacing:.22em;
+    color:var(--accent); border:1px solid color-mix(in srgb, var(--accent) 50%, transparent);
+    padding:2px 7px; border-radius:3px; white-space:nowrap;}
+  .sf-title{font-size:13px; font-weight:700; letter-spacing:.03em;}
+  .sf-sonar-wrap{height:210px;}
+  .sf-sonar-wrap canvas, .sf-orbit-wrap canvas{width:100%; height:100%; display:block;}
+  .sf-top-lines{display:flex; flex-direction:column; gap:3px; margin:9px 0 2px; font-size:11.5px;}
+  .sf-top-line{display:flex; align-items:center; gap:7px;}
+  .sf-dot{width:8px; height:8px; border-radius:2px; flex:none;}
+  .sf-grid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px; align-items:start;}
+  .sf-orbit-wrap{position:relative; width:min(250px, 78vw); aspect-ratio:1/1; margin:2px auto 6px;}
+  .sf-orbit-center{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; pointer-events:none;}
+  .sf-orbit-pct{font-size:24px; font-weight:800; letter-spacing:.01em;}
+  .sf-orbit-lab{font-family:ui-monospace,Menlo,monospace; font-size:9.5px; letter-spacing:.3em; color:var(--muted); margin-top:1px;}
+  .sf-lg-row{display:flex; align-items:center; gap:7px; font-size:12px; margin-top:3px;}
+  .sf-lg-row b{margin-left:auto;}
+  .sf-log{background:var(--log-bg); border:1px solid var(--line); border-radius:6px; padding:9px 10px;
+    font-family:ui-monospace,Menlo,monospace; font-size:11px; line-height:1.9; overflow-x:auto;}
+  .sf-log-line{display:flex; gap:9px; align-items:baseline; white-space:nowrap; animation:sfLogIn .35s ease both;}
+  .sf-log-t{color:var(--muted); flex:none;}
+  @keyframes sfLogIn{from{opacity:0; transform:translateX(-5px)}to{opacity:1; transform:none}}
+  .sf-cursor{color:var(--accent); animation:sfPulse 1.1s steps(1) infinite;}
+  @keyframes sfFlash{0%{border-color:var(--accent); box-shadow:0 0 0 1px var(--accent), 0 0 26px -4px var(--accent);}}
+  .sf-flash{animation:sfFlash .9s ease-out;}
+  #dhCards .dh-card{border-top:2px solid color-mix(in srgb, var(--accent) 55%, var(--line));}
+  #dhCards .dh-card .k{text-transform:uppercase; letter-spacing:.06em; font-size:10.5px;}
+  @media (max-width:900px){
+    .sf-grid{grid-template-columns:minmax(0,1fr);}
+    .sf-sonar-wrap{height:180px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .sf-livedot, .sf-cursor{animation:none;}
+    .sf-log-line{animation:none;}
+    .sf-flash{animation:none;}
+  }
 
   /* ===== スマホ最適化（900px以下・公式アプリ型: 下部3タブ＋ドロワー） ===== */
   @media (max-width:900px){
@@ -635,9 +729,8 @@
     /* --- データビュー --- */
     .cluster-row{grid-template-columns:1fr 92px 1fr;}
     .cluster-now{grid-template-columns:1fr 92px 1fr;}
-    #dhLsTable, #dhMovers{overflow-x:auto; -webkit-overflow-scrolling:touch; max-width:100%;}
+    #dhLsTable{overflow-x:auto; -webkit-overflow-scrolling:touch; max-width:100%;}
     #dhLsTable table{min-width:520px;}
-    #dhMovers table{min-width:480px;}
 
     /* --- モーダル: 画面幅いっぱい・縦スクロール可 --- */
     .modal-overlay{padding:12px 8px;}
@@ -686,27 +779,85 @@
       <button type="button" data-lang-btn="ko">한국어<span class="chk">✓</span></button>
     </span>
   </span>
-    <button id="themeToggle" type="button" title="ライト／ダーク切替" data-i18n-title="theme.title">🌙 ダーク</button>
+    <button id="themeToggle" type="button" title="テーマ" data-i18n-title="theme.title">🌙 Dark</button>
     <script>
       (function(){
         var root = document.documentElement;
+        var THEMES = ["dark", "navy", "light"];
+        var FALLBACK = { dark: "🌙 Dark", navy: "🌊 Navy", light: "☀️ Light" };
+        function valid(v){ return THEMES.indexOf(v) >= 0 ? v : "light"; }
         var saved = null;
         try { saved = localStorage.getItem("hiraki-theme"); } catch(e) {}
-        if (saved === "dark") root.setAttribute("data-theme", "dark");
-        var btn = document.getElementById("themeToggle");
-        function label(){
-          var dark = root.getAttribute("data-theme") === "dark";
+        // 旧保存値 "dark" / "light" はそのまま有効。"navy" が増えただけ
+        var current = valid(saved);
+        root.setAttribute("data-theme", current);
+        var pending = current;
+        function labelFor(name){
           // i18n.js 読込後は辞書の文言を使う（未読込の初期表示だけ英語フォールバック）
-          btn.textContent = window.t ? window.t(dark ? "theme.lightLabel" : "theme.darkLabel")
-                                     : (dark ? "☀️ Light" : "🌙 Dark");
+          return window.t ? window.t("theme." + name + "Label") : FALLBACK[name];
         }
-        label();
-        btn.addEventListener("click", function(){
-          var next = root.getAttribute("data-theme") === "dark" ? "" : "dark";
-          if (next) root.setAttribute("data-theme", "dark"); else root.removeAttribute("data-theme");
-          try { localStorage.setItem("hiraki-theme", next || "light"); } catch(e) {}
-          label();
-          if (window.__setChartTheme) window.__setChartTheme(next || "light");
+        function syncCards(){
+          document.querySelectorAll("[data-theme-pick]").forEach(function(card){
+            card.classList.toggle("selected", card.getAttribute("data-theme-pick") === pending);
+          });
+        }
+        function refreshLabel(){
+          var btn = document.getElementById("themeToggle");
+          if (btn) btn.textContent = labelFor(current);
+          var dl = document.getElementById("drawerThemeLabel");
+          if (dl) dl.textContent = labelFor(current);
+          syncCards();
+        }
+        window.__refreshThemeLabel = refreshLabel;
+        window.__currentTheme = function(){ return current; };
+        window.__applyTheme = function(name){
+          current = valid(name); pending = current;
+          root.setAttribute("data-theme", current);
+          try { localStorage.setItem("hiraki-theme", current); } catch(e) {}
+          refreshLabel();
+          if (window.__setChartTheme) window.__setChartTheme(current);
+        };
+        window.__openThemeDialog = function(){
+          pending = current;
+          syncCards();
+          var d = document.getElementById("themeDialog");
+          if (d) d.classList.add("open");
+        };
+        function closeDialog(){
+          var d = document.getElementById("themeDialog");
+          if (d) d.classList.remove("open");
+        }
+        var btn = document.getElementById("themeToggle");
+        if (btn) btn.addEventListener("click", function(){ window.__openThemeDialog(); });
+        refreshLabel();
+        // ドロワー・モーダル側の配線は DOM 構築後に行う（この時点ではまだ後方の要素が無い）
+        document.addEventListener("DOMContentLoaded", function(){
+          var dbtn = document.getElementById("drawerThemeBtn");
+          if (dbtn) dbtn.addEventListener("click", function(){
+            var dr = document.getElementById("drawer");
+            if (dr) dr.classList.remove("open");
+            var bd = document.getElementById("drawerBackdrop");
+            if (bd) bd.classList.remove("open");
+            window.__openThemeDialog();
+          });
+          document.querySelectorAll("[data-theme-pick]").forEach(function(card){
+            card.addEventListener("click", function(){
+              pending = card.getAttribute("data-theme-pick");
+              syncCards();
+            });
+          });
+          var apply = document.getElementById("btnThemeApply");
+          if (apply) apply.addEventListener("click", function(){
+            window.__applyTheme(pending);
+            closeDialog();
+          });
+          var cancel = document.getElementById("btnThemeCancel");
+          if (cancel) cancel.addEventListener("click", closeDialog);
+          var x = document.getElementById("btnThemeX");
+          if (x) x.addEventListener("click", closeDialog);
+          var dlg = document.getElementById("themeDialog");
+          if (dlg) dlg.addEventListener("click", function(ev){ if (ev.target === dlg) closeDialog(); });
+          refreshLabel();
         });
       })();
     </script>
@@ -751,6 +902,11 @@
       <button type="button" data-lang-btn="zh">中文</button>
       <button type="button" data-lang-btn="ko">한국어</button>
     </span>
+  </div>
+  <div class="drawer-sep"></div>
+  <div class="drawer-net drawer-theme">
+    <span class="muted" style="font-size:11.5px;" data-i18n="theme.title">テーマ</span>
+    <button type="button" id="drawerThemeBtn" class="drawer-theme-btn"><span id="drawerThemeLabel">🌙 Dark</span><span aria-hidden="true">›</span></button>
   </div>
 </aside>
 
@@ -1169,19 +1325,43 @@
 
 <!-- ================= パネル: データビュー（自前データの見せ場・清算クラスター/クジラL/S/ムーバー） ================= -->
 <section class="panel screen-main" data-panel="datahub" id="dataView" style="display:none; margin:8px;">
-  <h2><span data-i18n="dh.title">自前データ（実測）</span> <span class="muted" data-i18n="dh.subtitle">数値は観測対象アドレスの実測値で、市場全体ではなく下限値です</span></h2>
-  <div id="dhMeta" class="muted" style="font-size:11.5px; line-height:1.7;" data-i18n="common.loading">読み込み中…</div>
+  <div class="sf-top">
+    <h2><span data-i18n="dh.title">自前データ（実測）</span> <span class="muted" data-i18n="dh.subtitle">数値は観測対象アドレスの実測値で、市場全体ではなく下限値です</span></h2>
+    <span class="sf-status"><span class="sf-livedot" aria-hidden="true"></span><span class="sf-tag" style="border:none; padding:0;">SNAPSHOT</span><span id="dhUpdated">—</span></span>
+  </div>
+  <p class="sf-cadence" data-i18n="dh.cadence">データは約30分間隔のスナップショット更新です（ライブ配信ではありません）</p>
+  <div id="dhMeta" class="muted" style="font-size:11.5px; line-height:1.7; margin-top:4px;" data-i18n="common.loading">読み込み中…</div>
   <div class="dh-coins" id="dhCoins"></div>
   <div class="dh-cards" id="dhCards"></div>
-  <div class="dh-sec" data-i18n="dh.clusterTitle">清算クラスター（価格帯 1% 刻み・±15%）</div>
-  <p class="muted" style="font-size:11.5px; line-height:1.6;" data-i18n="dh.clusterNote">下のロング清算＝価格が下がった時に強制決済（売り）されうる額／上のショート清算＝価格が上がった時に強制決済（買い）されうる額。中央が現在価格です。</p>
-  <div class="cluster" id="dhCluster" style="margin-top:8px;"><p class="muted" data-i18n="common.loading">読み込み中…</p></div>
-  <div class="dh-sec" data-i18n="dh.lsTitle">クジラ ロング／ショート（銘柄別）</div>
-  <div id="dhLsTable"><p class="muted" data-i18n="common.loading">読み込み中…</p></div>
-  <div class="dh-sec" data-i18n="dh.moversTitle">クジラの大きな動き（前回スナップショット比 ±$500k 以上）</div>
-  <div id="dhMovers"><p class="muted" data-i18n="common.loading">読み込み中…</p></div>
-  <div class="dh-sec" data-i18n="dh.sparkTitle">L/S 比率の推移（この端末で記録）</div>
-  <div id="dhSpark"><p class="muted" data-i18n="dh.sparkEmpty">記録が貯まると、ここに推移グラフが出ます。</p></div>
+
+  <div class="sf-panel" id="dhSonarPanel">
+    <div class="sf-head"><span class="sf-tag">LIQ-SONAR</span><span class="sf-title" data-i18n="dh.clusterTitle">清算クラスター（価格帯 1% 刻み・±15%）</span></div>
+    <div class="sf-sonar-wrap"><canvas id="dhSonar"></canvas></div>
+    <div class="sf-top-lines" id="dhSonarTop"></div>
+    <p class="muted" style="font-size:11.5px; line-height:1.6; margin-top:8px;" data-i18n="dh.clusterNote">下のロング清算＝価格が下がった時に強制決済（売り）されうる額／上のショート清算＝価格が上がった時に強制決済（買い）されうる額。中央が現在価格です。</p>
+    <div class="cluster" id="dhCluster" style="margin-top:8px;"><p class="muted" data-i18n="common.loading">読み込み中…</p></div>
+  </div>
+
+  <div class="sf-grid">
+    <div class="sf-panel" id="dhOrbitPanel">
+      <div class="sf-head"><span class="sf-tag">WHALE ORBIT</span><span class="sf-title" data-i18n="dh.lsTitle">クジラ ロング／ショート（銘柄別）</span></div>
+      <div class="sf-orbit-wrap"><canvas id="dhOrbit"></canvas>
+        <div class="sf-orbit-center"><div class="sf-orbit-pct dh-num" id="dhOrbitPct">—</div><div class="sf-orbit-lab">LONG</div></div>
+      </div>
+      <div id="dhOrbitLegend"></div>
+      <div id="dhLsTable" style="margin-top:10px;"><p class="muted" data-i18n="common.loading">読み込み中…</p></div>
+    </div>
+    <div class="sf-panel" id="dhLogPanel">
+      <div class="sf-head"><span class="sf-tag">EVENT LOG</span><span class="sf-title" data-i18n="dh.moversTitle">クジラの大きな動き（前回スナップショット比 ±$500k 以上）</span></div>
+      <div class="sf-log" id="dhLog"><div class="sf-log-line"><span class="muted" data-i18n="common.loading">読み込み中…</span></div></div>
+      <p class="muted" style="font-size:11px; margin-top:6px; line-height:1.6;" data-i18n="dh.moversNote">符号付き建玉額（マイナス=ショート）の前回スナップショット（約30分前）との差です。</p>
+    </div>
+  </div>
+
+  <div class="sf-panel">
+    <div class="sf-head"><span class="sf-tag">TELEMETRY</span><span class="sf-title" data-i18n="dh.sparkTitle">L/S 比率の推移（この端末で記録）</span></div>
+    <div id="dhSpark"><p class="muted" data-i18n="dh.sparkEmpty">記録が貯まると、ここに推移グラフが出ます。</p></div>
+  </div>
   <p class="muted dh-note" style="margin-top:12px;" data-i18n="dh.note">注記: クジラは口座額・出来高上位アドレス集合の 30 分ごとのスナップショット、清算はポーリング対象アドレスの建玉から推計した実測値です。どちらも観測範囲内の下限値であり、市場全体の値ではありません。推移グラフは、この端末でデータを見たタイミングの記録（最大 30 分に 1 回）です。</p>
 </section>
 
@@ -1325,6 +1505,35 @@
       <tr><td><b>?</b></td><td data-i18n="hk.rowHelp">この一覧を開く</td></tr>
     </table>
     <p class="muted" style="font-size:11.5px; line-height:1.6; margin-top:8px;" data-i18n="hk.note">入力欄にフォーカスがある間は無効です（Esc は除く）。PC 表示のときだけ有効です。</p>
+  </div>
+</div>
+
+<!-- ================= モーダル: テーマ選択（Insilico 風・プレビューカード3枚） ================= -->
+<div class="modal-overlay" id="themeDialog">
+  <div class="modal-card" style="max-width:440px;">
+    <h3><span data-i18n="theme.selectTitle">テーマを選択</span><button class="x" id="btnThemeX" type="button" aria-label="閉じる" data-i18n-aria="common.close">✕</button></h3>
+    <p class="muted" style="font-size:12px; line-height:1.6;" data-i18n="theme.selectNote">端末の外観を選択できます。いつでも変更できます。</p>
+    <div class="theme-cards">
+      <button type="button" class="theme-card" data-theme-pick="dark">
+        <svg class="theme-thumb" viewBox="0 0 112 70" aria-hidden="true"><rect width="112" height="70" fill="#000000"/><rect x="5" y="5" width="64" height="40" fill="#0b0d0b" stroke="#1e2421"/><polyline points="9,36 19,27 29,32 39,18 49,24 59,12 66,16" fill="none" stroke="#1ec86b" stroke-width="2"/><rect x="76" y="6" width="26" height="5" fill="#ff4d67" opacity=".55"/><rect x="76" y="14" width="31" height="5" fill="#ff4d67" opacity=".55"/><rect x="76" y="22" width="21" height="5" fill="#ff4d67" opacity=".55"/><rect x="76" y="30" width="29" height="5" fill="#1ec86b" opacity=".55"/><rect x="76" y="38" width="24" height="5" fill="#1ec86b" opacity=".55"/><rect x="5" y="51" width="102" height="4" fill="#171a18"/><rect x="5" y="59" width="76" height="4" fill="#171a18"/></svg>
+        <span class="tc-main"><span class="tc-name" data-i18n="theme.dark">ダーク</span><span class="tc-desc" data-i18n="theme.darkDesc">真っ黒基調に鮮やかな緑と赤。夜中のトレードでも目が痛くならない色合い。</span></span>
+        <span class="tc-check" aria-hidden="true">✓</span>
+      </button>
+      <button type="button" class="theme-card" data-theme-pick="navy">
+        <svg class="theme-thumb" viewBox="0 0 112 70" aria-hidden="true"><rect width="112" height="70" fill="#060d1f"/><rect x="5" y="5" width="64" height="40" fill="#0c1a33" stroke="#1e3355"/><polyline points="9,36 19,27 29,32 39,18 49,24 59,12 66,16" fill="none" stroke="#1ec86b" stroke-width="2"/><rect x="76" y="6" width="26" height="5" fill="#ff4d67" opacity=".55"/><rect x="76" y="14" width="31" height="5" fill="#ff4d67" opacity=".55"/><rect x="76" y="22" width="21" height="5" fill="#ff4d67" opacity=".55"/><rect x="76" y="30" width="29" height="5" fill="#1ec86b" opacity=".55"/><rect x="76" y="38" width="24" height="5" fill="#1ec86b" opacity=".55"/><rect x="5" y="51" width="102" height="4" fill="#14263f"/><rect x="5" y="59" width="76" height="4" fill="#14263f"/></svg>
+        <span class="tc-main"><span class="tc-name" data-i18n="theme.navy">ネイビー</span><span class="tc-desc" data-i18n="theme.navyDesc">深いネイビーブルー基調。Insilico の初期モデルのような落ち着いた色合い。</span></span>
+        <span class="tc-check" aria-hidden="true">✓</span>
+      </button>
+      <button type="button" class="theme-card" data-theme-pick="light">
+        <svg class="theme-thumb" viewBox="0 0 112 70" aria-hidden="true"><rect width="112" height="70" fill="#f4f6f8"/><rect x="5" y="5" width="64" height="40" fill="#ffffff" stroke="#d9dee5"/><polyline points="9,36 19,27 29,32 39,18 49,24 59,12 66,16" fill="none" stroke="#00b578" stroke-width="2"/><rect x="76" y="6" width="26" height="5" fill="#f6465d" opacity=".5"/><rect x="76" y="14" width="31" height="5" fill="#f6465d" opacity=".5"/><rect x="76" y="22" width="21" height="5" fill="#f6465d" opacity=".5"/><rect x="76" y="30" width="29" height="5" fill="#00b578" opacity=".5"/><rect x="76" y="38" width="24" height="5" fill="#00b578" opacity=".5"/><rect x="5" y="51" width="102" height="4" fill="#eef1f4"/><rect x="5" y="59" width="76" height="4" fill="#eef1f4"/></svg>
+        <span class="tc-main"><span class="tc-name" data-i18n="theme.light">ライト</span><span class="tc-desc" data-i18n="theme.lightDesc">明るく清潔感があり、コントラストが高い。こういうのが好きな人もいる。</span></span>
+        <span class="tc-check" aria-hidden="true">✓</span>
+      </button>
+    </div>
+    <div style="display:flex; gap:8px; margin-top:12px;">
+      <button id="btnThemeCancel" type="button" style="flex:1;" data-i18n="common.cancel">キャンセル</button>
+      <button id="btnThemeApply" type="button" class="primary" style="flex:1;" data-i18n="theme.apply">テーマを適用する</button>
+    </div>
   </div>
 </div>
 
@@ -6698,8 +6907,18 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "net.testnet": "テストネット",
       "net.mainnet": "メインネット",
       "theme.darkLabel": "🌙 ダーク",
+      "theme.navyLabel": "🌊 ネイビー",
       "theme.lightLabel": "☀️ ライト",
-      "theme.title": "ライト／ダーク切替",
+      "theme.title": "テーマ",
+      "theme.selectTitle": "テーマを選択",
+      "theme.selectNote": "端末の外観を選択できます。いつでも変更できます。",
+      "theme.dark": "ダーク",
+      "theme.navy": "ネイビー",
+      "theme.light": "ライト",
+      "theme.darkDesc": "真っ黒基調に鮮やかな緑と赤。夜中のトレードでも目が痛くならない色合い。",
+      "theme.navyDesc": "深いネイビーブルー基調。Insilico の初期モデルのような落ち着いた色合い。",
+      "theme.lightDesc": "明るく清潔感があり、コントラストが高い。こういうのが好きな人もいる。",
+      "theme.apply": "テーマを適用する",
       "lang.label": "言語切替",
       "stat.price": "価格",
       "stat.change": "24h 変動",
@@ -7043,6 +7262,12 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "dh.sparkNote": "{coin} ロング比率: 最小 {min}% / 最大 {max}% / 最新 {last}%（{n} 件の記録）",
       "dh.sparkEmptyN": "記録が貯まると、ここに推移グラフが出ます（この端末でデータを見たタイミング・最大30分に1回記録）。現在の記録: {n} 件",
       "dh.loadFail": "summary.json を読み込めませんでした",
+      "dh.cadence": "データは約30分間隔のスナップショット更新です（ライブ配信ではありません）",
+      "dh.lastUpdate": "最終更新 {t}",
+      "dh.logHead": "前回スナップショットとの差分イベント",
+      "dh.topLong": "ロング清算の最大密集: {from}%〜{to}% · {usd}",
+      "dh.topShort": "ショート清算の最大密集: {from}%〜{to}% · {usd}",
+      "dh.orbitNodes": "観測アドレス: ロング {l} 件 / ショート {s} 件",
       "mk.title": "銘柄（Markets）",
       "mk.hint": "タップで取引画面へ",
       "mk.fail": "銘柄の取得に失敗しました（通信環境を確認してください）",
@@ -7135,8 +7360,18 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "net.testnet": "Testnet",
       "net.mainnet": "Mainnet",
       "theme.darkLabel": "🌙 Dark",
+      "theme.navyLabel": "🌊 Navy",
       "theme.lightLabel": "☀️ Light",
-      "theme.title": "Toggle light / dark",
+      "theme.title": "Theme",
+      "theme.selectTitle": "Select a theme",
+      "theme.selectNote": "Choose the look of your terminal. You can change it anytime.",
+      "theme.dark": "Dark",
+      "theme.navy": "Navy",
+      "theme.light": "Light",
+      "theme.darkDesc": "Pure black with vivid green and red. Easy on the eyes, even at 3 a.m.",
+      "theme.navyDesc": "Deep navy blue, like Insilico's original theme. Calm and focused.",
+      "theme.lightDesc": "Bright and clean with high contrast. Some people prefer it this way.",
+      "theme.apply": "Apply theme",
       "lang.label": "Language",
       "stat.price": "Price",
       "stat.change": "24h Change",
@@ -7480,6 +7715,12 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "dh.sparkNote": "{coin} long ratio: min {min}% / max {max}% / latest {last}% ({n} records)",
       "dh.sparkEmptyN": "A history chart will appear here as records accumulate (recorded when you view data on this device, at most once every 30 min). Current records: {n}",
       "dh.loadFail": "Could not load summary.json",
+      "dh.cadence": "Data refreshes as snapshots about every 30 minutes (not a live feed)",
+      "dh.lastUpdate": "Last update {t}",
+      "dh.logHead": "Events vs the previous snapshot",
+      "dh.topLong": "Densest long liquidations: {from}% to {to}% · {usd}",
+      "dh.topShort": "Densest short liquidations: {from}% to {to}% · {usd}",
+      "dh.orbitNodes": "Observed addresses: {l} long / {s} short",
       "mk.title": "Markets",
       "mk.hint": "Tap to open the Trade screen",
       "mk.fail": "Failed to load markets (check your connection)",
@@ -7572,8 +7813,18 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "net.testnet": "测试网",
       "net.mainnet": "主网",
       "theme.darkLabel": "🌙 深色",
+      "theme.navyLabel": "🌊 海军蓝",
       "theme.lightLabel": "☀️ 浅色",
-      "theme.title": "切换浅色/深色",
+      "theme.title": "主题",
+      "theme.selectTitle": "选择主题",
+      "theme.selectNote": "选择终端的外观，随时可以更改。",
+      "theme.dark": "深色",
+      "theme.navy": "海军蓝",
+      "theme.light": "浅色",
+      "theme.darkDesc": "纯黑底色配鲜明的绿与红，凌晨看盘也不刺眼。",
+      "theme.navyDesc": "深邃的海军蓝，像 Insilico 的初代主题，沉稳专注。",
+      "theme.lightDesc": "明亮干净，对比度高，也有人就喜欢这样的。",
+      "theme.apply": "应用主题",
       "lang.label": "语言切换",
       "stat.price": "价格",
       "stat.change": "24h 涨跌",
@@ -7917,6 +8168,12 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "dh.sparkNote": "{coin} 多头比例：最小 {min}% / 最大 {max}% / 最新 {last}%（{n} 条记录）",
       "dh.sparkEmptyN": "记录积累后，这里会显示走势图（本设备查看数据时记录，最多每 30 分钟 1 次）。当前记录：{n} 条",
       "dh.loadFail": "无法加载 summary.json",
+      "dh.cadence": "数据约每 30 分钟以快照方式更新（非实时推送）",
+      "dh.lastUpdate": "最后更新 {t}",
+      "dh.logHead": "与上一快照的差分事件",
+      "dh.topLong": "多头清算最密集：{from}% 至 {to}% · {usd}",
+      "dh.topShort": "空头清算最密集：{from}% 至 {to}% · {usd}",
+      "dh.orbitNodes": "观测地址：多头 {l} 个 / 空头 {s} 个",
       "mk.title": "市场 (Markets)",
       "mk.hint": "点击进入交易页面",
       "mk.fail": "市场获取失败（请检查网络连接）",
@@ -8009,8 +8266,18 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "net.testnet": "테스트넷",
       "net.mainnet": "메인넷",
       "theme.darkLabel": "🌙 다크",
+      "theme.navyLabel": "🌊 네이비",
       "theme.lightLabel": "☀️ 라이트",
-      "theme.title": "라이트/다크 전환",
+      "theme.title": "테마",
+      "theme.selectTitle": "테마 선택",
+      "theme.selectNote": "터미널의 외관을 선택하세요. 언제든 변경할 수 있습니다.",
+      "theme.dark": "다크",
+      "theme.navy": "네이비",
+      "theme.light": "라이트",
+      "theme.darkDesc": "순수한 블랙에 선명한 그린과 레드. 새벽 트레이딩에도 눈이 편합니다.",
+      "theme.navyDesc": "깊은 네이비 블루. Insilico 초기 모델 같은 차분한 색감.",
+      "theme.lightDesc": "밝고 깨끗하며 대비가 높습니다. 이런 걸 좋아하는 사람도 있습니다.",
+      "theme.apply": "테마 적용",
       "lang.label": "언어 전환",
       "stat.price": "가격",
       "stat.change": "24h 변동",
@@ -8354,6 +8621,12 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "dh.sparkNote": "{coin} 롱 비율: 최소 {min}% / 최대 {max}% / 최신 {last}%({n}건 기록)",
       "dh.sparkEmptyN": "기록이 쌓이면 여기에 추이 그래프가 표시됩니다(이 기기에서 데이터를 본 시점·최대 30분에 1회 기록). 현재 기록: {n}건",
       "dh.loadFail": "summary.json을 불러올 수 없습니다",
+      "dh.cadence": "데이터는 약 30분 간격의 스냅샷으로 갱신됩니다(실시간 피드 아님)",
+      "dh.lastUpdate": "최종 업데이트 {t}",
+      "dh.logHead": "이전 스냅샷과의 차이 이벤트",
+      "dh.topLong": "롱 청산 최대 밀집: {from}%~{to}% · {usd}",
+      "dh.topShort": "숏 청산 최대 밀집: {from}%~{to}% · {usd}",
+      "dh.orbitNodes": "관측 주소: 롱 {l}개 / 숏 {s}개",
       "mk.title": "종목 (Markets)",
       "mk.hint": "탭하면 거래 화면으로",
       "mk.fail": "종목을 불러오지 못했습니다(연결을 확인하세요)",
@@ -8465,12 +8738,16 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
     root.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
       el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria")));
     });
-    // テーマ切替ボタンはテーマ状態で文言が変わるため個別に扱う（terminal.html 側の
-    // インラインスクリプトも同じキーを使う）
-    var tb = document.getElementById("themeToggle");
-    if (tb) {
-      tb.textContent = document.documentElement.getAttribute("data-theme") === "dark"
-        ? t("theme.lightLabel") : t("theme.darkLabel");
+    // テーマボタンは現在のテーマ名を表示するため、terminal.html 側のインライン
+    // スクリプトが持つラベル更新に委ねる（辞書の theme.*Label キーを使う）
+    if (typeof window.__refreshThemeLabel === "function") {
+      window.__refreshThemeLabel();
+    } else {
+      var tb = document.getElementById("themeToggle");
+      if (tb) {
+        var cur = document.documentElement.getAttribute("data-theme") || "light";
+        tb.textContent = t("theme." + cur + "Label");
+      }
     }
     // 言語ボタンの現在言語名と、選択肢の active 状態
     root.querySelectorAll(".lang-cur").forEach(function (el) { el.textContent = NAMES[cur]; });
@@ -8902,9 +9179,10 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
     const CHART_THEMES = {
       light: { bg: "#ffffff", text: "#64707f", grid: "#e3e8ee", border: "#d9dee5" },
       dark: { bg: "#0b0d0b", text: "#9aa79d", grid: "#141716", border: "#1e2421" },
+      navy: { bg: "#0c1a33", text: "#8fa3c4", grid: "#122540", border: "#1e3355" },
     };
     function chartTheme() {
-      return document.documentElement.getAttribute("data-theme") === "dark" ? CHART_THEMES.dark : CHART_THEMES.light;
+      return CHART_THEMES[document.documentElement.getAttribute("data-theme")] || CHART_THEMES.light;
     }
     const ct0 = chartTheme();
     const chart = LightweightCharts.createChart(container, {
@@ -8914,7 +9192,7 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       rightPriceScale: { borderColor: ct0.border },
     });
     window.__setChartTheme = function (name) {
-      const ct = name === "dark" ? CHART_THEMES.dark : CHART_THEMES.light;
+      const ct = CHART_THEMES[name] || CHART_THEMES.light;
       chart.applyOptions({
         layout: { background: { color: ct.bg }, textColor: ct.text },
         grid: { vertLines: { color: ct.grid }, horzLines: { color: ct.grid } },
@@ -8939,7 +9217,10 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
      * （全帯の最大金額）を使うので数字も一致する。描画はオーバーレイ canvas（操作は妨げない）。 */
     const clusterCanvas = document.createElement("canvas");
     clusterCanvas.id = "clusterCanvas";
-    clusterCanvas.style.cssText = "position:absolute; inset:0; pointer-events:none; z-index:5;";
+    // width/height:100% が必須: canvas は置換要素で、CSS サイズ未指定だとビットマップの
+    // 固有幅（clientWidth × devicePixelRatio）が使われ、inset:0 の右制約が無視される。
+    // DPR≠1 の実機では帯がチャートの右に離れて描かれ、ページ全体の横スクロールも発生する。
+    clusterCanvas.style.cssText = "position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:5;";
     if (getComputedStyle(container).position === "static") container.style.position = "relative";
     container.appendChild(clusterCanvas);
     let clusterSummary = window.__SUMMARY_JSON__ || null;
@@ -8988,7 +9269,7 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       // 正規化はデータ画面と同じ: 全帯の long/short 最大値
       let max = 1;
       liq.buckets.forEach((b) => { max = Math.max(max, Number(b.long_usd) || 0, Number(b.short_usd) || 0); });
-      const dark = document.documentElement.getAttribute("data-theme") === "dark";
+      const onDark = document.documentElement.getAttribute("data-theme") !== "light";
       const bands = [];
       for (const b of liq.buckets) {
         const above = b.from_pct >= 0; // 上の帯＝ショート清算、下の帯＝ロング清算
@@ -9010,7 +9291,7 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
           : "rgba(255,77,103," + inten.toFixed(3) + ")";
         ctx.fillRect(x0, y, STRIP_W, h);
         if (topSet.has(bd) && h >= 11) {
-          ctx.fillStyle = dark ? "rgba(255,255,255,.92)" : "rgba(10,14,20,.85)";
+          ctx.fillStyle = onDark ? "rgba(255,255,255,.92)" : "rgba(10,14,20,.85)";
           ctx.font = "10px sans-serif";
           ctx.textAlign = "center";
           ctx.fillText(fmtUsd(bd.usd), x0 + STRIP_W / 2, y + h / 2 + 3.5, STRIP_W - 4);
@@ -9018,7 +9299,7 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       }
       const yMark = series.priceToCoordinate(mark);
       if (yMark !== null && yMark >= 0 && yMark <= H) {
-        ctx.fillStyle = dark ? "rgba(255,255,255,.55)" : "rgba(10,14,20,.45)";
+        ctx.fillStyle = onDark ? "rgba(255,255,255,.55)" : "rgba(10,14,20,.45)";
         ctx.fillRect(x0, yMark, STRIP_W, 1);
       }
     }
@@ -9149,10 +9430,10 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       const pnl = (mark - c.entry) * c.szi;
       const margin = Math.abs(c.szi) * c.entry / (c.lev || 1);
       const roe = margin > 0 ? (pnl / margin) * 100 : 0;
-      const dark = document.documentElement.getAttribute("data-theme") === "dark";
+      const onDark = document.documentElement.getAttribute("data-theme") !== "light";
       return {
         price: c.entry,
-        color: dark ? "#2dd4bf" : "#0d9488",
+        color: onDark ? "#2dd4bf" : "#0d9488",
         lineWidth: 1,
         lineStyle: LightweightCharts.LineStyle.Dashed,
         axisLabelVisible: true,
@@ -10782,7 +11063,7 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
     if ($("btnHotkeyX")) $("btnHotkeyX").addEventListener("click", closeHotkeyDialog);
     if (hkDialog) hkDialog.addEventListener("click", (ev) => { if (ev.target === hkDialog) closeHotkeyDialog(); });
     function closeAnyModal() {
-      for (const id of ["walletDialog", "closeDialog", "fundDialog", "hotkeyDialog", "drawer", "drawerBackdrop", "tfEditPanel", "langMenu"]) {
+      for (const id of ["walletDialog", "closeDialog", "fundDialog", "hotkeyDialog", "themeDialog", "drawer", "drawerBackdrop", "tfEditPanel", "langMenu"]) {
         const el = $(id);
         if (el) el.classList.remove("open");
       }
@@ -11161,9 +11442,10 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
     const PF_THEMES = {
       light: { bg: "#ffffff", text: "#64707f", grid: "#e3e8ee", border: "#d9dee5", line: "#00a86b" },
       dark: { bg: "#0b0d0b", text: "#9aa79d", grid: "#141716", border: "#1e2421", line: "#1ec86b" },
+      navy: { bg: "#0c1a33", text: "#8fa3c4", grid: "#122540", border: "#1e3355", line: "#1ec86b" },
     };
     function pfTheme() {
-      return document.documentElement.getAttribute("data-theme") === "dark" ? PF_THEMES.dark : PF_THEMES.light;
+      return PF_THEMES[document.documentElement.getAttribute("data-theme")] || PF_THEMES.light;
     }
     function applyPfTheme() {
       if (!chart) return;
@@ -11730,6 +12012,204 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
     let dhCoin = "BTC";
     const LS_KEY = "hiraki-ls-history";
     const fmtSigned = (v) => (Number(v) < 0 ? "−" : "+") + fmtUsd(Math.abs(Number(v) || 0));
+
+    /* ===== SF コマンドデッキ演出（データ画面専用） =====
+     * 数字はすべて summary.json の実測スナップショットが源泉。スイープ・発光・回転は演出のみで、
+     * ライブデータを装わない（更新が約30分間隔のスナップショットであることは画面上部に明示済み）。
+     * アニメーションはデータ画面が表示中かつタブが可視のときだけ回し、reduced-motion では静止画にする。 */
+    const RM = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    let deckC = null;        // テーマ色キャッシュ（CSS変数から取得）
+    let sonarData = null;    // {buckets, max, mark}
+    let orbitData = null;    // {lpct, longAcc, shortAcc}
+    let deckRaf = 0;
+    const cardVals = {};     // カード等の前回表示値（カウントアップの起点・変化検出用）
+    const prevVals = {};     // パネル単位の前回値（変化時のフラッシュ用）
+
+    function themeColors() {
+      const cs = getComputedStyle(document.documentElement);
+      const g = (n) => cs.getPropertyValue(n).trim();
+      deckC = {
+        bid: g("--bid") || "#1ec86b", ask: g("--ask") || "#ff4d67",
+        accent: g("--accent") || "#1ec86b", muted: g("--muted") || "#888888",
+        line: g("--line") || "#333333",
+        dark: (document.documentElement.getAttribute("data-theme") || "light") !== "light",
+      };
+      return deckC;
+    }
+    function hexA(hex, a) {
+      const m = /^#([0-9a-f]{6})$/i.exec(hex || "");
+      if (!m) return hex;
+      const n = parseInt(m[1], 16);
+      return "rgba(" + ((n >> 16) & 255) + "," + ((n >> 8) & 255) + "," + (n & 255) + "," + a + ")";
+    }
+    function fitCanvas(cv) {
+      const r = cv.getBoundingClientRect();
+      if (r.width < 4 || r.height < 4) return null;
+      const dpr = window.devicePixelRatio || 1;
+      const W = Math.round(r.width * dpr), H = Math.round(r.height * dpr);
+      if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+      const ctx = cv.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, w: r.width, h: r.height };
+    }
+    function countUp(el, key, to, fmt) {
+      if (!el) return;
+      const from = cardVals[key];
+      cardVals[key] = to;
+      if (RM || typeof from !== "number" || !isFinite(from) || from === to) { el.textContent = fmt(to); return; }
+      const t0 = performance.now(), dur = 650;
+      (function step(now) {
+        const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+        el.textContent = fmt(from + (to - from) * e);
+        if (p < 1) requestAnimationFrame(step);
+      })(t0);
+    }
+    function flashPanel(id, key, val) {
+      const had = key in prevVals, prev = prevVals[key];
+      prevVals[key] = val;
+      const el = $(id);
+      if (!el || RM || !had || prev === val) return;
+      el.classList.remove("sf-flash"); void el.offsetWidth; el.classList.add("sf-flash");
+    }
+
+    /* --- 清算ソナー: 価格帯バーをレーダースイープで走査し、通過点のバンドが光る --- */
+    function drawSonar(ts) {
+      const cv = $("dhSonar");
+      if (!cv || !sonarData) return;
+      const f = fitCanvas(cv); if (!f) return;
+      const ctx = f.ctx, w = f.w, h = f.h, C = deckC || themeColors();
+      const buckets = sonarData.buckets, max = sonarData.max, mark = sonarData.mark;
+      ctx.clearRect(0, 0, w, h);
+      const padL = 10, padR = 10, padT = 18, padB = 16;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const midY = padT + plotH / 2, maxBar = plotH / 2 - 4;
+      let minP = Infinity, maxP = -Infinity;
+      buckets.forEach((b) => { minP = Math.min(minP, b.from_pct); maxP = Math.max(maxP, b.to_pct); });
+      if (!isFinite(minP) || maxP <= minP) return;
+      const xOf = (p) => padL + ((p - minP) / (maxP - minP)) * plotW;
+      // グリッド: 5%刻みの縦線＋目盛、25/50/75% の横線
+      ctx.lineWidth = 1;
+      ctx.font = "9px ui-monospace, Menlo, monospace"; ctx.textAlign = "center";
+      for (let p = Math.ceil(minP / 5) * 5; p <= maxP; p += 5) {
+        const x = Math.round(xOf(p)) + 0.5;
+        ctx.strokeStyle = C.line; ctx.globalAlpha = p === 0 ? 0.9 : 0.35;
+        ctx.beginPath(); ctx.moveTo(x, padT - 6); ctx.lineTo(x, padT + plotH); ctx.stroke();
+        ctx.globalAlpha = 0.95; ctx.fillStyle = C.muted;
+        ctx.fillText((p > 0 ? "+" : "") + p + "%", x, h - 4);
+      }
+      [0.25, 0.5, 0.75].forEach((q) => {
+        ctx.strokeStyle = C.line; ctx.globalAlpha = 0.22;
+        [midY - maxBar * q, midY + maxBar * q].forEach((y) => {
+          ctx.beginPath(); ctx.moveTo(padL, Math.round(y) + 0.5); ctx.lineTo(padL + plotW, Math.round(y) + 0.5); ctx.stroke();
+        });
+      });
+      ctx.globalAlpha = 1;
+      // スイープ位置（静止画では画面外＝全バー均一表示）
+      const sweepX = (ts == null || RM) ? -1e6 : padL + ((ts % 4600) / 4600) * plotW;
+      if (sweepX > 0) {
+        const gr = ctx.createLinearGradient(sweepX - 52, 0, sweepX, 0);
+        gr.addColorStop(0, hexA(C.accent, 0));
+        gr.addColorStop(1, hexA(C.accent, C.dark ? 0.16 : 0.10));
+        ctx.fillStyle = gr; ctx.fillRect(sweepX - 52, padT - 6, 52, plotH + 6);
+      }
+      // バー: 上=ショート清算（緑）/ 下=ロング清算（赤）。帯グラフと同じ正規化（max）。
+      const bw = Math.max(2, (plotW / buckets.length) * 0.6);
+      for (const b of buckets) {
+        const cx = xOf((b.from_pct + b.to_pct) / 2);
+        const glow = Math.max(0, 1 - Math.abs(cx - sweepX) / 60);
+        const draw = (amt, up, col) => {
+          if (!amt) return;
+          const bh = Math.max(1.5, (amt / max) * maxBar);
+          ctx.globalAlpha = 0.5 + 0.5 * glow;
+          ctx.fillStyle = col;
+          if (C.dark && glow > 0.03) { ctx.shadowColor = col; ctx.shadowBlur = 14 * glow; }
+          ctx.fillRect(cx - bw / 2, up ? midY - bh : midY, bw, bh);
+          ctx.shadowBlur = 0; ctx.globalAlpha = 1;
+        };
+        draw(b.short_usd || 0, true, C.bid);
+        draw(b.long_usd || 0, false, C.ask);
+      }
+      // 最大密集バンドのマーカー
+      let mb = null, mv = 0;
+      buckets.forEach((b) => { const v = Math.max(b.long_usd || 0, b.short_usd || 0); if (v > mv) { mv = v; mb = b; } });
+      if (mb) {
+        const up = (mb.short_usd || 0) >= (mb.long_usd || 0);
+        const cx = xOf((mb.from_pct + mb.to_pct) / 2), bh = (mv / max) * maxBar;
+        const y = up ? midY - bh - 8 : midY + bh + 8;
+        ctx.fillStyle = C.accent;
+        ctx.beginPath();
+        ctx.moveTo(cx, y + (up ? 4.5 : -4.5)); ctx.lineTo(cx - 4, y); ctx.lineTo(cx + 4, y);
+        ctx.closePath(); ctx.fill();
+      }
+      // 中央軸（現在価格）とラベル
+      ctx.strokeStyle = C.accent; ctx.setLineDash([4, 3]);
+      ctx.beginPath(); ctx.moveTo(padL, midY + 0.5); ctx.lineTo(padL + plotW, midY + 0.5); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = C.accent; ctx.font = "700 10px ui-monospace, Menlo, monospace";
+      ctx.fillText("NOW " + fmtPx(mark), xOf(0), 11);
+      if (sweepX > 0) {
+        ctx.strokeStyle = hexA(C.accent, 0.75);
+        ctx.beginPath(); ctx.moveTo(sweepX + 0.5, padT - 6); ctx.lineTo(sweepX + 0.5, padT + plotH); ctx.stroke();
+      }
+    }
+
+    /* --- クジラ L/S オービット: 円環ゲージ＋アドレス数を比率配分したノード --- */
+    function drawOrbit(ts) {
+      const cv = $("dhOrbit");
+      if (!cv || !orbitData) return;
+      const f = fitCanvas(cv); if (!f) return;
+      const ctx = f.ctx, w = f.w, h = f.h, C = deckC || themeColors();
+      const lpct = orbitData.lpct, longAcc = orbitData.longAcc, shortAcc = orbitData.shortAcc;
+      ctx.clearRect(0, 0, w, h);
+      const cx = w / 2, cy = h / 2, R = Math.min(w, h) / 2 - 8;
+      const rot = 0.6 + (ts == null || RM ? 0 : ts * 0.00002);
+      // 軌道リングとノード（大口アドレスのロング/ショート件数比）
+      ctx.strokeStyle = C.line; ctx.globalAlpha = 0.85; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke(); ctx.globalAlpha = 1;
+      const totA = (longAcc + shortAcc) || 1;
+      const N = Math.max(6, Math.min(44, longAcc + shortAcc));
+      const nL = Math.round(N * (longAcc / totA));
+      for (let i = 0; i < N; i++) {
+        const a = rot + i * 2.39996;
+        ctx.fillStyle = i < nL ? C.bid : C.ask;
+        ctx.globalAlpha = 0.55 + 0.45 * (((i * 37) % 10) / 10);
+        ctx.beginPath();
+        ctx.arc(cx + Math.cos(a) * R, cy + Math.sin(a) * R, i % 7 === 0 ? 2.6 : 1.7, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      // L/S リングゲージ
+      const Rg = R - 15, a0 = -Math.PI / 2, span = (lpct / 100) * Math.PI * 2;
+      ctx.lineWidth = 9; ctx.lineCap = "butt";
+      ctx.strokeStyle = C.line;
+      ctx.beginPath(); ctx.arc(cx, cy, Rg, 0, Math.PI * 2); ctx.stroke();
+      if (C.dark) { ctx.shadowColor = C.bid; ctx.shadowBlur = 10; }
+      ctx.strokeStyle = C.bid;
+      ctx.beginPath(); ctx.arc(cx, cy, Rg, a0, a0 + span); ctx.stroke();
+      ctx.shadowBlur = 0;
+      ctx.strokeStyle = C.ask;
+      ctx.beginPath(); ctx.arc(cx, cy, Rg, a0 + span, a0 + Math.PI * 2); ctx.stroke();
+    }
+
+    function deckVisible() { return root.style.display !== "none" && !document.hidden; }
+    function deckLoop(ts) {
+      if (RM || !deckVisible()) { deckRaf = 0; return; }
+      drawSonar(ts); drawOrbit(ts);
+      deckRaf = requestAnimationFrame(deckLoop);
+    }
+    function syncDeck() {
+      themeColors();
+      if (RM) { drawSonar(null); drawOrbit(null); return; }
+      if (deckVisible() && !deckRaf) deckRaf = requestAnimationFrame(deckLoop);
+      else if (!deckVisible() && deckRaf) { cancelAnimationFrame(deckRaf); deckRaf = 0; }
+    }
+    Bus.on("viewChanged", syncDeck);
+    document.addEventListener("visibilitychange", syncDeck);
+    window.addEventListener("resize", () => { if (RM) { drawSonar(null); drawOrbit(null); } });
+    if (window.MutationObserver) {
+      new MutationObserver(() => { themeColors(); if (RM || !deckRaf) { drawSonar(null); drawOrbit(null); } })
+        .observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    }
     const coinList = () => (summary ? Object.keys(summary.coins || {}) : []);
 
     // L/S 比率の推移は端末内にだけ記録する（サーバー側の履歴は無いため、見た時点の記録）
@@ -11761,6 +12241,13 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       $("dhMeta").innerHTML =
         t("dh.metaWhale", { n: wm.sample_size || "—", t: fmtTaken(wm.taken_at_utc) }) + "<br>" +
         t("dh.metaLiq", { n: lm.addresses_polled || "—", m: lm.watchlist_count || "—", t: fmtTaken(lm.collected_at_utc) });
+      const up = $("dhUpdated");
+      if (up) {
+        const wt = wm.taken_at_utc
+          ? new Date(wm.taken_at_utc).toLocaleTimeString(loc(), { timeZone: "Asia/Tokyo", hour: "2-digit", minute: "2-digit", hour12: false })
+          : "—";
+        up.textContent = t("dh.lastUpdate", { t: wt + " JST" });
+      }
     }
     function renderCoins() {
       $("dhCoins").innerHTML = coinList().map((c) =>
@@ -11770,30 +12257,55 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
     }
     function renderCards() {
       const d = summary.coins[dhCoin];
-      if (!d) { $("dhCards").innerHTML = ""; return; }
+      const wrap = $("dhCards");
+      if (!d) { wrap.innerHTML = ""; return; }
       const w = d.whale || {}, liq = d.liq;
       const tot = (w.long_usd || 0) + (w.short_usd || 0);
       const lpct = tot ? (w.long_usd / tot) * 100 : 50;
-      let html =
-        '<div class="dh-card"><div class="k">' + t("dh.cardLongRatio", { coin: dhCoin }) + '</div><div class="v">' + lpct.toFixed(1) + '%</div></div>' +
-        '<div class="dh-card"><div class="k">' + t("dh.cardTotal") + '</div><div class="v">' + fmtUsd(tot) + '</div></div>';
+      const cards = [
+        { id: "lpct", k: t("dh.cardLongRatio", { coin: dhCoin }), v: lpct, fmt: (v) => v.toFixed(1) + "%" },
+        { id: "tot", k: t("dh.cardTotal"), v: tot, fmt: fmtUsd },
+      ];
       if (liq) {
-        html +=
-          '<div class="dh-card"><div class="k">' + t("dh.cardCluster") + '</div><div class="v">' + fmtUsd((liq.long_within_usd || 0) + (liq.short_within_usd || 0)) + '</div></div>' +
-          '<div class="dh-card"><div class="k">' + t("dh.cardMark") + '</div><div class="v">' + fmtPx(liq.mark_px) + '</div></div>';
+        cards.push({ id: "clu", k: t("dh.cardCluster"), v: (liq.long_within_usd || 0) + (liq.short_within_usd || 0), fmt: fmtUsd });
+        cards.push({ id: "mark", k: t("dh.cardMark"), v: Number(liq.mark_px) || 0, fmt: fmtPx });
       }
-      $("dhCards").innerHTML = html;
+      wrap.innerHTML = cards.map((c) =>
+        '<div class="dh-card" data-card="' + c.id + '"><div class="k">' + c.k + '</div><div class="v dh-num">—</div></div>').join("");
+      cards.forEach((c) => {
+        const cardEl = wrap.querySelector('[data-card="' + c.id + '"]');
+        const changed = (c.id in cardVals) && cardVals[c.id] !== c.v;
+        countUp(cardEl.querySelector(".v"), c.id, c.v, c.fmt);
+        if (changed && !RM) cardEl.classList.add("sf-flash");
+      });
+    }
+    function renderSonarTop() {
+      const el = $("dhSonarTop");
+      if (!el) return;
+      const d = summary.coins[dhCoin];
+      const liq = d && d.liq;
+      if (!liq) { el.innerHTML = ""; return; }
+      const pct = (v) => (v > 0 ? "+" : "") + v;
+      const tl = (liq.top_long_clusters || [])[0], ts = (liq.top_short_clusters || [])[0];
+      let html = "";
+      if (ts) html += '<div class="sf-top-line"><span class="sf-dot" style="background:var(--bid)"></span><span>' +
+        t("dh.topShort", { from: pct(ts.from_pct), to: pct(ts.to_pct), usd: fmtUsd(ts.usd) }) + "</span></div>";
+      if (tl) html += '<div class="sf-top-line"><span class="sf-dot" style="background:var(--ask)"></span><span>' +
+        t("dh.topLong", { from: pct(tl.from_pct), to: pct(tl.to_pct), usd: fmtUsd(tl.usd) }) + "</span></div>";
+      el.innerHTML = html;
     }
     function renderCluster() {
       const el = $("dhCluster");
       const d = summary.coins[dhCoin];
       if (!d || !d.liq || !Array.isArray(d.liq.buckets) || !d.liq.buckets.length) {
         el.innerHTML = '<p class="muted">' + t("dh.clusterNone") + "</p>";
+        sonarData = null;
         return;
       }
       const buckets = d.liq.buckets.slice().sort((a, b) => b.from_pct - a.from_pct);
       let max = 1;
       buckets.forEach((b) => { max = Math.max(max, b.long_usd || 0, b.short_usd || 0); });
+      sonarData = { buckets: d.liq.buckets, max, mark: d.liq.mark_px };
       const mark = d.liq.mark_px;
       let html = "", nowIn = false;
       for (const b of buckets) {
@@ -11822,21 +12334,55 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
           "<td>" + lpct.toFixed(1) + "%</td><td>" + (w.long_accounts || 0) + " / " + (w.short_accounts || 0) + "</td></tr>";
       }).join("");
       $("dhLsTable").innerHTML = "<table><tr><th>" + t("th.coin") + "</th><th>" + t("th.long") + "</th><th>" + t("th.short") + "</th><th>" + t("th.ratio") + "</th><th>L%</th><th>" + t("th.accountsLS") + "</th></tr>" + rows + "</table>";
+      // オービット（選択中銘柄の L/S 円環＋ノード）と凡例
+      const w0 = (summary.coins[dhCoin] || {}).whale || {};
+      const tot0 = (w0.long_usd || 0) + (w0.short_usd || 0);
+      orbitData = {
+        lpct: tot0 ? (w0.long_usd / tot0) * 100 : 50,
+        longAcc: w0.long_accounts || 0, shortAcc: w0.short_accounts || 0,
+      };
+      const lg = $("dhOrbitLegend");
+      if (lg) {
+        lg.innerHTML =
+          '<div class="sf-lg-row"><span class="sf-dot" style="background:var(--bid)"></span><span>' + t("th.long") + '</span>' +
+          '<span class="muted dh-num">' + orbitData.lpct.toFixed(1) + '%</span><b class="dh-num">' + fmtUsd(w0.long_usd) + "</b></div>" +
+          '<div class="sf-lg-row"><span class="sf-dot" style="background:var(--ask)"></span><span>' + t("th.short") + '</span>' +
+          '<span class="muted dh-num">' + (100 - orbitData.lpct).toFixed(1) + '%</span><b class="dh-num">' + fmtUsd(w0.short_usd) + "</b></div>" +
+          '<p class="muted" style="font-size:11px; margin-top:5px;">' + t("dh.orbitNodes", { l: orbitData.longAcc, s: orbitData.shortAcc }) + "</p>";
+      }
+      countUp($("dhOrbitPct"), "orbitpct", orbitData.lpct, (v) => v.toFixed(1) + "%");
     }
-    function renderMovers() {
-      const el = $("dhMovers");
+    /* ムーバーをターミナル風ログで表示する。流れるのは実測スナップショットの差分イベントのみで、
+     * 全行の時刻はクジラスナップショットの取得時刻（JST）。捏造のライブイベントは流さない。 */
+    function renderLog() {
+      const el = $("dhLog");
+      if (!el) return;
       const d = summary.coins[dhCoin];
+      const wm = summary.whale_meta || {};
+      const time = wm.taken_at_utc
+        ? new Date(wm.taken_at_utc).toLocaleTimeString(loc(), { timeZone: "Asia/Tokyo", hour: "2-digit", minute: "2-digit", hour12: false })
+        : "--:--";
       const mv = ((d && d.whale && d.whale.movers) || [])
         .filter((m) => Math.abs(m.delta_usd) >= 500000)
         .sort((a, b) => Math.abs(b.delta_usd) - Math.abs(a.delta_usd));
-      if (!mv.length) { el.innerHTML = '<p class="muted">' + t("dh.moversNone", { coin: dhCoin }) + "</p>"; return; }
-      el.innerHTML = "<table><tr><th>" + t("th.address") + "</th><th>" + t("th.posChange") + "</th><th>" + t("th.direction") + "</th><th>" + t("th.delta") + "</th></tr>" +
-        mv.map((m) =>
-          '<tr><td class="mono">' + m.address.slice(0, 6) + "…" + m.address.slice(-4) + "</td>" +
-          '<td class="dh-num">' + fmtUsd(m.from_usd) + " → " + fmtUsd(m.to_usd) + "</td>" +
-          "<td>" + (m.delta_usd >= 0 ? '<span class="pos">' + t("dh.moverLong") + "</span>" : '<span class="neg">' + t("dh.moverShort") + "</span>") + "</td>" +
-          '<td class="dh-num ' + (m.delta_usd >= 0 ? "pos" : "neg") + '">' + fmtSigned(m.delta_usd) + "</td></tr>").join("") + "</table>" +
-        '<p class="muted" style="font-size:11px; margin-top:4px;">' + t("dh.moversNote") + "</p>";
+      let html = '<div class="sf-log-line"><span class="sf-log-t">' + time + '</span><span class="muted">// ' +
+        t("dh.logHead") + " · " + dhCoin + "</span></div>";
+      if (!mv.length) {
+        html += '<div class="sf-log-line"><span class="sf-log-t">' + time + '</span><span class="muted">' +
+          t("dh.moversNone", { coin: dhCoin }) + "</span></div>";
+      } else {
+        html += mv.map((m, i) => {
+          const long = m.delta_usd >= 0;
+          return '<div class="sf-log-line" style="animation-delay:' + (i * 70) + 'ms">' +
+            '<span class="sf-log-t">' + time + "</span>" +
+            '<span class="mono">' + m.address.slice(0, 6) + "…" + m.address.slice(-4) + "</span>" +
+            '<span class="' + (long ? "pos" : "neg") + '">' + (long ? "▲ " : "▼ ") + t(long ? "dh.moverLong" : "dh.moverShort") + "</span>" +
+            '<span class="dh-num ' + (long ? "pos" : "neg") + '">' + fmtSigned(m.delta_usd) + "</span>" +
+            '<span class="muted dh-num">' + fmtUsd(m.from_usd) + " → " + fmtUsd(m.to_usd) + "</span></div>";
+        }).join("");
+      }
+      html += '<div class="sf-log-line"><span class="sf-cursor" aria-hidden="true">▊</span></div>';
+      el.innerHTML = html;
     }
     function renderSpark() {
       const el = $("dhSpark");
@@ -11860,7 +12406,16 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
     }
     function render() {
       if (!summary) return;
-      renderMeta(); renderCoins(); renderCards(); renderCluster(); renderLs(); renderMovers(); renderSpark();
+      renderMeta(); renderCoins(); renderCards(); renderCluster(); renderSonarTop(); renderLs(); renderLog(); renderSpark();
+      const d = summary.coins[dhCoin];
+      if (d) {
+        const w = d.whale || {};
+        const tot = (w.long_usd || 0) + (w.short_usd || 0);
+        flashPanel("dhOrbitPanel", "panel:lpct", tot ? (w.long_usd / tot) * 100 : 50);
+        if (d.liq) flashPanel("dhSonarPanel", "panel:clu", (d.liq.long_within_usd || 0) + (d.liq.short_within_usd || 0));
+        if ((d.whale && d.whale.movers || []).length) flashPanel("dhLogPanel", "panel:mv", (d.whale.movers || []).length);
+      }
+      syncDeck();
     }
     function load(s) { summary = s; recordHistory(); render(); }
     Bus.on("langChanged", render);
