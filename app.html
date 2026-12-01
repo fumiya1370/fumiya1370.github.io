@@ -817,6 +817,9 @@
           <button class="tf-btn" data-tf="1M" data-i18n="tf.mo1">月足</button>
           <button id="tfEditBtn" type="button" style="margin-left:6px;" data-i18n="tf.edit">編集</button>
         </span>
+        <label style="flex-direction:row; align-items:center; gap:4px; font-size:11.5px; color:var(--muted); margin-left:10px;">
+          <input id="clusterToggle" type="checkbox" checked style="width:auto;"> <span data-i18n="chart.cluster">清算クラスター</span>
+        </label>
       </h2>
       <div class="tf-edit-panel" id="tfEditPanel">
         <div class="muted" style="font-size:11.5px; margin-bottom:4px;" data-i18n="tf.editNote">表示する時間足（チェックを外すとボタンが隠れます）</div>
@@ -909,6 +912,8 @@
             <option value="limit" data-i18n="type.limit">指値</option>
             <option value="stopMarket" data-i18n="type.stopMarket">逆指値（ストップ成行）</option>
             <option value="stopLimit" data-i18n="type.stopLimit">逆指値（ストップ指値）</option>
+            <option value="maker" data-i18n="type.maker">メーカー指値（タッチ価格・Post Only）</option>
+            <option value="twap" data-i18n="type.twap">TWAP（時間分割）</option>
           </select>
         </label>
         <label id="limitPxWrap" style="display:none;"><span id="limitPxLabel" data-i18n="limitPx.label">指値価格</span>
@@ -964,6 +969,23 @@
             <span class="muted" id="tpGainHint" style="font-size:11px;" data-i18n="tpsl.gainHint">$ で指定すると、現在価格と数量から価格に換算して上の TP/SL 欄へ入ります。</span>
           </div>
         </div>
+        <div id="chaseWrap" style="display:none;">
+          <label style="flex-direction:row; align-items:center; gap:6px; color:var(--text); font-size:12px;">
+            <input id="inputChase" type="checkbox" style="width:auto;"> <span data-i18n="chase.label">チェイス（タッチに自動で追随する）</span>
+          </label>
+          <span class="muted" style="font-size:11px; display:block;" id="chaseNote">未約定の間、板のタッチ価格が動くたびに自動で付け替えます。このページを開いている間だけ動作します。</span>
+        </div>
+        <div id="twapWrap" style="display:none;">
+          <div class="row">
+            <label><span data-i18n="twap.slices">分割回数</span>
+              <input id="inputTwapSlices" type="number" step="1" min="2" max="50" value="5">
+            </label>
+            <label><span data-i18n="twap.interval">間隔（秒）</span>
+              <input id="inputTwapInterval" type="number" step="1" min="5" max="3600" value="30">
+            </label>
+          </div>
+          <span class="muted" style="font-size:11px;" data-i18n="twap.note">総数量を等分し、子注文を成行で順次発注します。このページを閉じると止まります（サーバー実行ではありません）。</span>
+        </div>
         <div class="m-inforows">
           <div><span data-i18n="info.liq">清算価格（現在の建玉）</span><b id="mInfoLiq">—</b></div>
           <div><span data-i18n="info.value">注文額（Order Value）</span><b id="mInfoValue">—</b></div>
@@ -975,6 +997,10 @@
         <span id="posExceedNote" class="warn" style="font-size:11.5px;"></span>
         <span id="orderEstimate" class="muted" style="font-size:11.5px;"></span>
         <span id="orderPanelNote" class="warn" style="font-size:11.5px;"></span>
+        <div id="execStatus" style="display:none; font-size:12px; line-height:1.6; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span id="execStatusText"></span>
+          <button id="btnExecStop" type="button" data-i18n="exec.stop">停止する</button>
+        </div>
         <div class="form-acct">
           <div id="accountSummary" class="muted" data-i18n="order.notConnected">未接続</div>
           <div id="posContext" data-i18n="pos.notConnected">現在の建玉: 未接続</div>
@@ -1283,6 +1309,22 @@
     <div style="display:flex; gap:8px; margin-top:10px;">
       <button id="btnWalletCancel" type="button" style="flex:1;" data-i18n="common.cancel">キャンセル</button>
     </div>
+  </div>
+</div>
+
+<!-- ================= モーダル: キーボードショートカット（PC・「?」で開く） ================= -->
+<div class="modal-overlay" id="hotkeyDialog">
+  <div class="modal-card">
+    <h3><span data-i18n="hk.title">キーボードショートカット</span><button class="x" id="btnHotkeyX" type="button" aria-label="閉じる" data-i18n-aria="common.close">✕</button></h3>
+    <table style="font-size:12.5px; line-height:2;">
+      <tr><td><b>B</b></td><td data-i18n="hk.rowBuy">買いタブに切り替える</td></tr>
+      <tr><td><b>S</b></td><td data-i18n="hk.rowSell">売りタブに切り替える</td></tr>
+      <tr><td><b>Q</b></td><td data-i18n="hk.rowFocus">数量（コイン）欄にフォーカス</td></tr>
+      <tr><td><b>1 / 2 / 3 / 4</b></td><td data-i18n="hk.rowPct">数量を出金可能額の 25% / 50% / 75% / 100% にする</td></tr>
+      <tr><td><b>Esc</b></td><td data-i18n="hk.rowEsc">開いているモーダルを閉じる</td></tr>
+      <tr><td><b>?</b></td><td data-i18n="hk.rowHelp">この一覧を開く</td></tr>
+    </table>
+    <p class="muted" style="font-size:11.5px; line-height:1.6; margin-top:8px;" data-i18n="hk.note">入力欄にフォーカスがある間は無効です（Esc は除く）。PC 表示のときだけ有効です。</p>
   </div>
 </div>
 
@@ -6797,6 +6839,8 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "type.limit": "指値",
       "type.stopMarket": "逆指値（ストップ成行）",
       "type.stopLimit": "逆指値（ストップ指値）",
+      "type.maker": "メーカー指値（タッチ価格・Post Only）",
+      "type.twap": "TWAP（時間分割）",
       "limitPx.label": "指値価格",
       "limitPx.afterTrigger": "発動後の指値価格",
       "triggerPx.label": "トリガー価格（この価格に達したら発動）",
@@ -7015,6 +7059,37 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "fund.historyTitle": "ファンディング履歴（直近）", "fund.note": "ファンディングは毎時発生します（Hyperliquid の仕様）。履歴は公開情報です。",
       "fund.fail": "ファンディング情報を取得できませんでした",
       "chart.liq": "清算",
+      "chart.cluster": "清算クラスター",
+      "chase.label": "チェイス（タッチに自動で追随する）",
+      "chase.note": "未約定の間、板のタッチ価格が動くたびに自動で付け替えます（上限 {max} 回）。このページを開いている間だけ動作します。",
+      "twap.slices": "分割回数",
+      "twap.interval": "間隔（秒）",
+      "twap.note": "総数量を等分し、子注文を成行で順次発注します。このページを閉じると止まります（サーバー実行ではありません）。",
+      "exec.stop": "停止する",
+      "exec.chaseActive": "チェイス中: {px} で発注中（付け替え {n}/{max} 回・残り {sz}）",
+      "exec.chaseMax": "付け替え上限（{max} 回）に達したため追随を停止しました。注文は板に残っています",
+      "exec.chaseFilled": "チェイス注文が全量約定しました",
+      "exec.chaseGone": "チェイス注文が見つからなくなりました（取消または約定済み）。追随を停止しました",
+      "exec.stopped": "自動発注を停止しました",
+      "exec.errBusy": "自動発注（チェイス／TWAP）の実行中は、通常の発注ボタンは使えません",
+      "exec.errBook": "板情報（タッチ価格）を取得できませんでした",
+      "exec.errAlo": "タッチ価格が動いたため Post Only 注文が拒否されました。もう一度お試しください",
+      "exec.errRemainMin": "残量が最小注文額（$10）を下回ったため追随を停止しました",
+      "exec.errSlices": "分割回数は 2〜50 で指定してください",
+      "exec.errInterval": "間隔は 5〜3600 秒で指定してください",
+      "exec.twapActive": "TWAP 実行中: {done}/{total} 回発注済み（次回まで約 {sec} 秒）",
+      "exec.twapDone": "TWAP が完了しました（{total} 回発注）",
+      "exec.twapChildFail": "TWAP の子注文が失敗したため停止しました: {msg}",
+      "exec.chaseFail": "チェイスを停止しました: {msg}",
+      "exec.errBracket": "メーカー指値／TWAP と TP/SL は同時に使えません（TP/SL を外してください）",
+      "hk.title": "キーボードショートカット",
+      "hk.rowBuy": "買いタブに切り替える",
+      "hk.rowSell": "売りタブに切り替える",
+      "hk.rowFocus": "数量（コイン）欄にフォーカス",
+      "hk.rowPct": "数量を出金可能額の 25% / 50% / 75% / 100% にする",
+      "hk.rowEsc": "開いているモーダルを閉じる",
+      "hk.rowHelp": "この一覧を開く",
+      "hk.note": "入力欄にフォーカスがある間は無効です（Esc は除く）。PC 表示のときだけ有効です。",
       "ma.title": "口座サマリ",
       "ma.ratio": "証拠金使用率",
       "ma.value": "ポートフォリオ価値",
@@ -7201,6 +7276,8 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "type.limit": "Limit",
       "type.stopMarket": "Stop Market",
       "type.stopLimit": "Stop Limit",
+      "type.maker": "Maker Limit (touch price, Post Only)",
+      "type.twap": "TWAP (time-sliced)",
       "limitPx.label": "Limit Price",
       "limitPx.afterTrigger": "Limit price after trigger",
       "triggerPx.label": "Trigger price (activates when reached)",
@@ -7419,6 +7496,37 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "fund.historyTitle": "Funding history (recent)", "fund.note": "Funding is charged hourly on Hyperliquid. History is public data.",
       "fund.fail": "Could not load funding data",
       "chart.liq": "Liq",
+      "chart.cluster": "Liq. clusters",
+      "chase.label": "Chase (auto-follow the touch)",
+      "chase.note": "While unfilled, the order is re-pegged whenever the touch moves (up to {max} times). Runs only while this page is open.",
+      "twap.slices": "Slices",
+      "twap.interval": "Interval (sec)",
+      "twap.note": "Splits the total size equally and sends child orders as market orders. Stops when this page is closed (not server-side execution).",
+      "exec.stop": "Stop",
+      "exec.chaseActive": "Chasing: order at {px} (re-pegs {n}/{max}, remaining {sz})",
+      "exec.chaseMax": "Re-peg limit ({max}) reached — chasing stopped. The order remains on the book.",
+      "exec.chaseFilled": "Chase order fully filled",
+      "exec.chaseGone": "Chase order no longer found (canceled or filled). Chasing stopped.",
+      "exec.stopped": "Automatic order stopped",
+      "exec.errBusy": "The regular order button is unavailable while an automatic order (chase / TWAP) is running",
+      "exec.errBook": "Could not fetch the order book (touch price)",
+      "exec.errAlo": "The touch moved and the Post Only order was rejected. Please try again.",
+      "exec.errRemainMin": "Remaining size fell below the $10 minimum — chasing stopped",
+      "exec.errSlices": "Slices must be between 2 and 50",
+      "exec.errInterval": "Interval must be between 5 and 3600 seconds",
+      "exec.twapActive": "TWAP running: {done}/{total} slices sent (next in ~{sec}s)",
+      "exec.twapDone": "TWAP completed ({total} slices sent)",
+      "exec.twapChildFail": "TWAP stopped because a child order failed: {msg}",
+      "exec.chaseFail": "Chase stopped: {msg}",
+      "exec.errBracket": "Maker / TWAP cannot be combined with TP/SL (remove TP/SL)",
+      "hk.title": "Keyboard Shortcuts",
+      "hk.rowBuy": "Switch to the Buy tab",
+      "hk.rowSell": "Switch to the Sell tab",
+      "hk.rowFocus": "Focus the size (coin) field",
+      "hk.rowPct": "Set size to 25% / 50% / 75% / 100% of available balance",
+      "hk.rowEsc": "Close the open modal",
+      "hk.rowHelp": "Open this list",
+      "hk.note": "Disabled while an input field is focused (except Esc). Desktop layout only.",
       "ma.title": "Account Summary",
       "ma.ratio": "Margin Usage",
       "ma.value": "Portfolio Value",
@@ -7605,6 +7713,8 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "type.limit": "限价",
       "type.stopMarket": "止损市价",
       "type.stopLimit": "止损限价",
+      "type.maker": "Maker 限价（触价 Post Only）",
+      "type.twap": "TWAP（时间分割）",
       "limitPx.label": "限价价格",
       "limitPx.afterTrigger": "触发后的限价价格",
       "triggerPx.label": "触发价格（达到该价格后触发）",
@@ -7823,6 +7933,37 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "fund.historyTitle": "资金费率历史（近期）", "fund.note": "资金费用每小时结算一次（Hyperliquid 规则）。历史为公开数据。",
       "fund.fail": "无法加载资金费率数据",
       "chart.liq": "强平",
+      "chart.cluster": "清算集群",
+      "chase.label": "追价（自动跟随盘口）",
+      "chase.note": "未成交期间，每当盘口触价变动时自动重新挂单（最多 {max} 次）。仅在页面打开时运行。",
+      "twap.slices": "分割次数",
+      "twap.interval": "间隔（秒）",
+      "twap.note": "将总数量等分，子订单以市价依次发送。关闭页面即停止（非服务器执行）。",
+      "exec.stop": "停止",
+      "exec.chaseActive": "追价中：挂单于 {px}（已重挂 {n}/{max} 次，剩余 {sz}）",
+      "exec.chaseMax": "已达重挂上限（{max} 次），追价停止。订单仍保留在盘口。",
+      "exec.chaseFilled": "追价订单已全部成交",
+      "exec.chaseGone": "未找到追价订单（已取消或已成交），追价停止",
+      "exec.stopped": "自动下单已停止",
+      "exec.errBusy": "自动下单（追价／TWAP）运行期间，普通下单按钮不可用",
+      "exec.errBook": "无法获取盘口（触价）",
+      "exec.errAlo": "触价已变动，Post Only 订单被拒绝。请重试。",
+      "exec.errRemainMin": "剩余数量低于最小订单金额（$10），追价停止",
+      "exec.errSlices": "分割次数须为 2〜50",
+      "exec.errInterval": "间隔须为 5〜3600 秒",
+      "exec.twapActive": "TWAP 执行中：已发送 {done}/{total} 次（下一次约 {sec} 秒后）",
+      "exec.twapDone": "TWAP 已完成（共发送 {total} 次）",
+      "exec.twapChildFail": "子订单失败，TWAP 已停止：{msg}",
+      "exec.chaseFail": "追价已停止：{msg}",
+      "exec.errBracket": "Maker／TWAP 不能与 TP/SL 同时使用（请取消 TP/SL）",
+      "hk.title": "键盘快捷键",
+      "hk.rowBuy": "切换到买入标签",
+      "hk.rowSell": "切换到卖出标签",
+      "hk.rowFocus": "聚焦数量（币）输入框",
+      "hk.rowPct": "将数量设为可用余额的 25% / 50% / 75% / 100%",
+      "hk.rowEsc": "关闭打开的弹窗",
+      "hk.rowHelp": "打开此列表",
+      "hk.note": "输入框聚焦时无效（Esc 除外）。仅桌面布局有效。",
       "ma.title": "账户摘要",
       "ma.ratio": "保证金使用率",
       "ma.value": "投资组合价值",
@@ -8009,6 +8150,8 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "type.limit": "지정가",
       "type.stopMarket": "스톱 시장가",
       "type.stopLimit": "스톱 지정가",
+      "type.maker": "메이커 지정가 (터치 가격, Post Only)",
+      "type.twap": "TWAP (시간 분할)",
       "limitPx.label": "지정 가격",
       "limitPx.afterTrigger": "발동 후 지정 가격",
       "triggerPx.label": "트리거 가격(이 가격에 도달하면 발동)",
@@ -8227,6 +8370,37 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "fund.historyTitle": "펀딩 내역(최근)", "fund.note": "펀딩은 매시간 발생합니다(Hyperliquid 사양). 내역은 공개 정보입니다.",
       "fund.fail": "펀딩 정보를 불러오지 못했습니다",
       "chart.liq": "청산",
+      "chart.cluster": "청산 클러스터",
+      "chase.label": "체이스 (터치 자동 추종)",
+      "chase.note": "미체결인 동안 호가 터치가 움직일 때마다 자동으로 다시 겁니다 (최대 {max}회). 이 페이지를 열어 둔 동안만 동작합니다.",
+      "twap.slices": "분할 횟수",
+      "twap.interval": "간격 (초)",
+      "twap.note": "총수량을 균등 분할해 자 주문을 시장가로 순차 발주합니다. 페이지를 닫으면 멈춥니다 (서버 실행 아님).",
+      "exec.stop": "정지",
+      "exec.chaseActive": "체이스 중: {px}에 주문 중 (재호가 {n}/{max}회, 잔량 {sz})",
+      "exec.chaseMax": "재호가 상한 ({max}회)에 도달해 추종을 멈췄습니다. 주문은 호가창에 남아 있습니다",
+      "exec.chaseFilled": "체이스 주문이 전량 체결되었습니다",
+      "exec.chaseGone": "체이스 주문을 찾을 수 없습니다 (취소 또는 체결됨). 추종을 멈췄습니다",
+      "exec.stopped": "자동 주문을 정지했습니다",
+      "exec.errBusy": "자동 주문 (체이스/TWAP) 실행 중에는 일반 주문 버튼을 사용할 수 없습니다",
+      "exec.errBook": "호가 (터치 가격)를 가져오지 못했습니다",
+      "exec.errAlo": "터치 가격이 움직여 Post Only 주문이 거부되었습니다. 다시 시도해 주세요",
+      "exec.errRemainMin": "잔량이 최소 주문 금액 ($10) 미만이라 추종을 멈췄습니다",
+      "exec.errSlices": "분할 횟수는 2~50으로 지정해 주세요",
+      "exec.errInterval": "간격은 5~3600초로 지정해 주세요",
+      "exec.twapActive": "TWAP 실행 중: {done}/{total}회 발주 완료 (다음까지 약 {sec}초)",
+      "exec.twapDone": "TWAP 완료 ({total}회 발주)",
+      "exec.twapChildFail": "자 주문이 실패해 TWAP를 멈췄습니다: {msg}",
+      "exec.chaseFail": "체이스를 멈췄습니다: {msg}",
+      "exec.errBracket": "메이커/TWAP와 TP/SL은 동시에 사용할 수 없습니다 (TP/SL을 해제해 주세요)",
+      "hk.title": "키보드 단축키",
+      "hk.rowBuy": "매수 탭으로 전환",
+      "hk.rowSell": "매도 탭으로 전환",
+      "hk.rowFocus": "수량 (코인) 입력란에 포커스",
+      "hk.rowPct": "수량을 출금 가능액의 25% / 50% / 75% / 100%로 설정",
+      "hk.rowEsc": "열린 모달 닫기",
+      "hk.rowHelp": "이 목록 열기",
+      "hk.note": "입력란에 포커스가 있는 동안은 무효입니다 (Esc 제외). PC 화면에서만 유효합니다.",
       "ma.title": "계정 요약",
       "ma.ratio": "증거금 사용률",
       "ma.value": "포트폴리오 가치",
@@ -8747,6 +8921,7 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
         rightPriceScale: { borderColor: ct.border },
       });
       if (window.__redrawPosLines) window.__redrawPosLines();
+      drawClusters();
     };
     const series = chart.addCandlestickSeries({
       upColor: "#1ec86b", downColor: "#ff4d67",
@@ -8754,7 +8929,103 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
     });
     new ResizeObserver(() => {
       chart.applyOptions({ width: container.clientWidth, height: container.clientHeight });
+      drawClusters();
     }).observe(container);
+
+    /* ---- 清算クラスター帯（自前データ summary.json の liq.buckets を価格軸側に重ねる） ----
+     * チャート右端（価格軸の内側）に横帯ヒートマップを描く: 現在価格より上＝ショート清算（緑系）、
+     * 下＝ロング清算（赤系）、濃さ＝金額。価格→座標変換は series.priceToCoordinate を使うため
+     * 価格スケールと正確に一致する。データ画面（renderCluster）と同一の buckets・同一の正規化
+     * （全帯の最大金額）を使うので数字も一致する。描画はオーバーレイ canvas（操作は妨げない）。 */
+    const clusterCanvas = document.createElement("canvas");
+    clusterCanvas.id = "clusterCanvas";
+    clusterCanvas.style.cssText = "position:absolute; inset:0; pointer-events:none; z-index:5;";
+    if (getComputedStyle(container).position === "static") container.style.position = "relative";
+    container.appendChild(clusterCanvas);
+    let clusterSummary = window.__SUMMARY_JSON__ || null;
+    if (!clusterSummary) {
+      fetch("summary.json").then((r) => (r.ok ? r.json() : null))
+        .then((s) => { clusterSummary = s; drawClusters(); })
+        .catch(() => { /* 自前データが無ければ帯は出さない */ });
+    }
+    let clusterOn = true;
+    try { clusterOn = localStorage.getItem("hiraki-cluster") !== "off"; } catch (e) { /* 既定 ON */ }
+    const clusterToggleEl = $("clusterToggle");
+    if (clusterToggleEl) {
+      clusterToggleEl.checked = clusterOn;
+      clusterToggleEl.addEventListener("change", () => {
+        clusterOn = clusterToggleEl.checked;
+        try { localStorage.setItem("hiraki-cluster", clusterOn ? "on" : "off"); } catch (e) { /* 保存失敗時は今回のみ反映 */ }
+        drawClusters();
+      });
+    }
+    function drawClusters() {
+      const ctx = clusterCanvas.getContext("2d");
+      if (!ctx) return;
+      const W = container.clientWidth, H = container.clientHeight;
+      if (!W || !H) return;
+      const dpr = window.devicePixelRatio || 1;
+      if (clusterCanvas.width !== Math.round(W * dpr) || clusterCanvas.height !== Math.round(H * dpr)) {
+        clusterCanvas.width = Math.round(W * dpr);
+        clusterCanvas.height = Math.round(H * dpr);
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      if (!clusterOn) return;
+      const m = S.market;
+      const sum = clusterSummary || window.__SUMMARY_JSON__;
+      if (!sum || !m || m.dex !== "") return;
+      const d = (sum.coins || {})[m.coin];
+      if (!d || !d.liq || !Array.isArray(d.liq.buckets) || !d.liq.buckets.length) return;
+      const liq = d.liq;
+      const mark = Number(liq.mark_px) || 0;
+      if (!(mark > 0)) return;
+      let axisW = 0;
+      try { axisW = chart.priceScale("right").width() || 0; } catch (e) { /* 取れなければ全面幅から引かない */ }
+      const paneW = Math.max(0, W - axisW);
+      const STRIP_W = 56;
+      const x0 = Math.max(0, paneW - STRIP_W);
+      // 正規化はデータ画面と同じ: 全帯の long/short 最大値
+      let max = 1;
+      liq.buckets.forEach((b) => { max = Math.max(max, Number(b.long_usd) || 0, Number(b.short_usd) || 0); });
+      const dark = document.documentElement.getAttribute("data-theme") === "dark";
+      const bands = [];
+      for (const b of liq.buckets) {
+        const above = b.from_pct >= 0; // 上の帯＝ショート清算、下の帯＝ロング清算
+        const usd = above ? (Number(b.short_usd) || 0) : (Number(b.long_usd) || 0);
+        if (!(usd > 0)) continue;
+        bands.push({ above, usd, pTop: mark * (1 + b.to_pct / 100), pBot: mark * (1 + b.from_pct / 100) });
+      }
+      const topSet = new Set(bands.slice().sort((a, b2) => b2.usd - a.usd).slice(0, 3));
+      for (const bd of bands) {
+        const yTop = series.priceToCoordinate(bd.pTop);
+        const yBot = series.priceToCoordinate(bd.pBot);
+        if (yTop === null || yBot === null) continue;
+        const y = Math.min(yTop, yBot);
+        const h = Math.max(2, Math.abs(yBot - yTop));
+        if (y > H || y + h < 0) continue;
+        const inten = 0.12 + 0.63 * (bd.usd / max);
+        ctx.fillStyle = bd.above
+          ? "rgba(30,200,107," + inten.toFixed(3) + ")"
+          : "rgba(255,77,103," + inten.toFixed(3) + ")";
+        ctx.fillRect(x0, y, STRIP_W, h);
+        if (topSet.has(bd) && h >= 11) {
+          ctx.fillStyle = dark ? "rgba(255,255,255,.92)" : "rgba(10,14,20,.85)";
+          ctx.font = "10px sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(fmtUsd(bd.usd), x0 + STRIP_W / 2, y + h / 2 + 3.5, STRIP_W - 4);
+        }
+      }
+      const yMark = series.priceToCoordinate(mark);
+      if (yMark !== null && yMark >= 0 && yMark <= H) {
+        ctx.fillStyle = dark ? "rgba(255,255,255,.55)" : "rgba(10,14,20,.45)";
+        ctx.fillRect(x0, yMark, STRIP_W, 1);
+      }
+    }
+    window.__drawClusters = drawClusters;
+    chart.timeScale().subscribeVisibleLogicalRangeChange(() => drawClusters());
+    setInterval(drawClusters, 2000); // WS 更新でスケールが動いた場合の追随（軽量な再描画のみ）
+    Bus.on("coinChanged", () => setTimeout(drawClusters, 350));
 
     let currentSubKey = null;
     const tfSec = { "1m": 60, "3m": 180, "5m": 300, "15m": 900, "30m": 1800, "1h": 3600, "2h": 7200, "4h": 14400, "12h": 43200, "1d": 86400, "1w": 604800, "1M": 2592000 };
@@ -8802,6 +9073,7 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
         chartData = toBars(candles);
         series.setData(chartData);
         chart.timeScale().fitContent();
+        drawClusters();
       } catch (e) {
         log("ローソク足の取得に失敗: " + e.message);
       }
@@ -9819,6 +10091,254 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       updateExceedNote(); // 数量が変わるたびに建玉超過の注記を再判定する
     }
 
+    /* ================================================================
+     * 自動発注エンジン（リミットチェイス / TWAP）
+     * Insilico Terminal の limit chase・TWAP 相当を、フロント側（このページ内）で実行する。
+     * 署名・送信は通常発注と完全に同じ経路（submitOrderAction）を使い、新しい署名コードは書かない。
+     * ページを閉じる／銘柄を切り替える／停止ボタンで確実に止まる（サーバー実行ではない）。
+     * ================================================================ */
+    const CHASE_MAX = 20;          // チェイスの付け替え上限回数
+    const CHASE_POLL_MS = 1200;    // チェイスの状態確認間隔
+    const exec = { kind: null, state: null, timer: null, stopRequested: false };
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    window.__execState = () => {
+      if (!exec.kind) return { kind: null };
+      const st = exec.state || {};
+      return { kind: exec.kind, oid: st.oid || null, px: st.px || null, repegs: st.repegs || 0, remaining: st.remaining || null, done: st.done || 0, total: st.slices || 0 };
+    };
+
+    function setExecStatus(text) {
+      const wrap = $("execStatus"), tx = $("execStatusText");
+      if (!wrap || !tx) return;
+      if (text) { wrap.style.display = "flex"; tx.textContent = text; }
+      else { wrap.style.display = "none"; tx.textContent = ""; }
+    }
+    // 実行中エンジンを止める。チェイス中の注文自体は板に残す（取消は口座タブから行える）。
+    function stopExec(showMsg) {
+      if (!exec.kind) return;
+      exec.stopRequested = true;
+      if (exec.timer) { clearTimeout(exec.timer); exec.timer = null; }
+      exec.kind = null;
+      exec.state = null;
+      if (showMsg) setExecStatus(t("exec.stopped"));
+    }
+
+    /* 署名→送信の共通経路（通常発注・チェイス・TWAP が共用。通常発注の従来処理と同一） */
+    async function submitOrderAction(wires, grouping) {
+      const action = HLSigning.buildOrderAction(wires, grouping, {
+        b: cfg.builderAddress, f: cfg.builderFeeTenthsBp,
+      });
+      const nonce = Date.now();
+      const sig = await HLSigning.signL1Action(S.agentWallet, action, null, nonce, null, HLClient.net().isMainnet);
+      return HLClient.exchange(action, nonce, sig);
+    }
+    function firstStatus(res) {
+      const ss = res && res.response && res.response.data && res.response.data.statuses;
+      return Array.isArray(ss) ? (ss[0] || {}) : {};
+    }
+    /* 板のタッチ価格（買い=最良bid／売り=最良ask）を REST スナップショットで取る */
+    async function fetchTouch(coin) {
+      const book = await HLClient.info({ type: "l2Book", coin });
+      const bids = (book && book.levels && book.levels[0]) || [];
+      const asks = (book && book.levels && book.levels[1]) || [];
+      if (!bids.length || !asks.length) return null;
+      const bid = Number(bids[0].px), ask = Number(asks[0].px);
+      if (!(bid > 0) || !(ask > 0)) return null;
+      return { bid, ask };
+    }
+    /* 取消を送り、未約定一覧から消えるまで確認する（付け替え前の二重露出防止） */
+    async function cancelOrderAndConfirm(coin, oid, timeoutMs) {
+      const m = S.markets.find((x) => x.coin === coin && x.tradable);
+      if (!m || !S.agentWallet) throw new Error("cancel unavailable");
+      const action = { type: "cancel", cancels: [{ a: m.asset, o: oid }] };
+      const nonce = Date.now();
+      const sig = await HLSigning.signL1Action(S.agentWallet, action, null, nonce, null, HLClient.net().isMainnet);
+      await HLClient.exchange(action, nonce, sig);
+      const until = Date.now() + (timeoutMs || 6000);
+      while (Date.now() < until) {
+        const orders = await HLClient.Info.openOrders(S.mainAddress).catch(() => null);
+        if (orders && !orders.some((o) => Number(o.oid) === Number(oid))) return true;
+        await sleep(500);
+      }
+      return false;
+    }
+
+    /* ---- メーカー指値（タッチ価格への Post Only / ALO）＋任意でチェイス開始 ---- */
+    async function startMakerOrder(c) {
+      const book = await fetchTouch(c.m.coin).catch(() => null);
+      if (!book) { setOrderResult(t("exec.errBook"), false); return; }
+      const px = HLSigning.roundPrice(c.isBuy ? book.bid : book.ask, c.meta.szDecimals);
+      if (!(px > 0) || px * c.sz < 10) {
+        setOrderResult(t("order.errMinNotional", { amt: (px * c.sz).toFixed(2) }), false);
+        return;
+      }
+      const wire = HLSigning.buildOrderWire({
+        asset: c.meta.index, isBuy: c.isBuy, limitPx: px, sz: c.sz, reduceOnly: c.reduceOnly,
+        orderType: { limit: { tif: "Alo" } },
+      });
+      log("メーカー指値: " + c.m.coin + " " + (c.isBuy ? "買い" : "売り") + " " + c.sz + " @ " + px + " (Post Only)");
+      const res = await submitOrderAction([wire], "na");
+      log("メーカー指値結果: " + JSON.stringify(res));
+      const s0 = firstStatus(res);
+      if (s0.error) {
+        setOrderResult(/post only/i.test(s0.error) ? t("exec.errAlo") : t("order.errOrder", { err: s0.error }), false);
+        return;
+      }
+      if (s0.filled) {
+        setOrderResult(t("order.filled", { coin: c.m.coin, side: t(c.isBuy ? "sideWord.buy" : "sideWord.sell"), sz: s0.filled.totalSz, px: s0.filled.avgPx }), true);
+        Bus.emit("accountChanged");
+        return;
+      }
+      if (!s0.resting) { setOrderResult(t("order.sent"), true); Bus.emit("accountChanged"); return; }
+      setOrderResult(t("order.limitPlaced"), true);
+      Bus.emit("accountChanged");
+      if ($("inputChase") && $("inputChase").checked) {
+        startChase({ m: c.m, meta: c.meta, isBuy: c.isBuy, reduceOnly: c.reduceOnly, oid: s0.resting.oid, px, remaining: c.sz, repegs: 0 });
+      }
+    }
+
+    /* ---- リミットチェイス: 未約定の間、タッチが動いたら取消→再発注で追随する ---- */
+    function startChase(st) {
+      exec.kind = "chase";
+      exec.state = st;
+      exec.stopRequested = false;
+      setExecStatus(t("exec.chaseActive", { px: st.px, n: 0, max: CHASE_MAX, sz: st.remaining }));
+      log("チェイス開始: " + st.m.coin + " @ " + st.px + " (oid " + st.oid + ")");
+      const tick = async () => {
+        if (exec.stopRequested || exec.kind !== "chase") return;
+        try { await chaseStep(st); }
+        catch (e) {
+          log("チェイス失敗: " + e.message);
+          if (exec.kind === "chase") { exec.kind = null; exec.state = null; setExecStatus(t("exec.chaseFail", { msg: e.message })); }
+          return;
+        }
+        if (exec.kind === "chase" && !exec.stopRequested) exec.timer = setTimeout(tick, CHASE_POLL_MS);
+      };
+      exec.timer = setTimeout(tick, CHASE_POLL_MS);
+    }
+    async function chaseStep(st) {
+      if (!S.market || S.market.coin !== st.m.coin) { stopExec(true); return; } // 銘柄が変わっていたら停止
+      const orders = await HLClient.Info.openOrders(S.mainAddress);
+      const o = (orders || []).find((x) => Number(x.oid) === Number(st.oid));
+      if (!o) {
+        // 板から消えた = 全量約定か、ユーザー取消・失効。フィールに oid があれば約定として扱う
+        let filled = false;
+        try {
+          const fills = await HLClient.Info.userFills(S.mainAddress);
+          filled = (fills || []).some((f) => Number(f.oid) === Number(st.oid));
+        } catch (e) { /* 判定できなければ「見つからない」側で表示する */ }
+        exec.kind = null; exec.state = null;
+        setExecStatus(filled ? t("exec.chaseFilled") : t("exec.chaseGone"));
+        Bus.emit("accountChanged");
+        return;
+      }
+      const remaining = Number(o.sz);
+      if (!(remaining > 0)) {
+        exec.kind = null; exec.state = null;
+        setExecStatus(t("exec.chaseFilled"));
+        Bus.emit("accountChanged");
+        return;
+      }
+      st.remaining = remaining; // 部分約定していたら残量で継続する
+      const book = await fetchTouch(st.m.coin).catch(() => null);
+      if (!book) return; // 板が取れない回は付け替えず、次の確認で再試行
+      const newPx = HLSigning.roundPrice(st.isBuy ? book.bid : book.ask, st.meta.szDecimals);
+      if (!(newPx > 0) || newPx === st.px || newPx === Number(o.limitPx)) {
+        setExecStatus(t("exec.chaseActive", { px: st.px, n: st.repegs, max: CHASE_MAX, sz: st.remaining }));
+        return; // 価格が実際に動いた時だけ付け替える
+      }
+      if (st.repegs >= CHASE_MAX) {
+        exec.kind = null; exec.state = null;
+        setExecStatus(t("exec.chaseMax", { max: CHASE_MAX }));
+        return;
+      }
+      if (newPx * remaining < 10) {
+        exec.kind = null; exec.state = null;
+        setExecStatus(t("exec.errRemainMin"));
+        return;
+      }
+      const gone = await cancelOrderAndConfirm(st.m.coin, st.oid);
+      if (exec.stopRequested || exec.kind !== "chase") return;
+      if (!gone) { log("チェイス: 取消を確認できませんでした（次回確認で再判定）"); return; }
+      const szR = HLSigning.roundSize(remaining, st.meta.szDecimals);
+      if (!(szR > 0)) {
+        exec.kind = null; exec.state = null;
+        setExecStatus(t("exec.errRemainMin"));
+        return;
+      }
+      const wire = HLSigning.buildOrderWire({
+        asset: st.meta.index, isBuy: st.isBuy, limitPx: newPx, sz: szR, reduceOnly: st.reduceOnly,
+        orderType: { limit: { tif: "Alo" } },
+      });
+      const res = await submitOrderAction([wire], "na");
+      const s0 = firstStatus(res);
+      if (!s0.resting) {
+        exec.kind = null; exec.state = null;
+        setExecStatus(s0.error
+          ? (/post only/i.test(s0.error) ? t("exec.errAlo") : t("exec.chaseFail", { msg: s0.error }))
+          : t("exec.chaseGone"));
+        Bus.emit("accountChanged");
+        return;
+      }
+      st.oid = s0.resting.oid;
+      st.px = newPx;
+      st.repegs += 1;
+      log("チェイス付け替え " + st.repegs + "/" + CHASE_MAX + ": " + st.m.coin + " @ " + newPx + " (oid " + st.oid + ")");
+      setExecStatus(t("exec.chaseActive", { px: st.px, n: st.repegs, max: CHASE_MAX, sz: szR }));
+      Bus.emit("accountChanged");
+    }
+
+    /* ---- TWAP: 総数量を等分し、子注文（成行IOC）を間隔を空けて順次発注する ---- */
+    async function startTwap(c) {
+      const slices = Math.floor(Number(($("inputTwapSlices") || {}).value));
+      const interval = Math.floor(Number(($("inputTwapInterval") || {}).value));
+      if (!(slices >= 2 && slices <= 50)) { setOrderResult(t("exec.errSlices"), false); return; }
+      if (!(interval >= 5 && interval <= 3600)) { setOrderResult(t("exec.errInterval"), false); return; }
+      const childSz = HLSigning.roundSize(c.sz / slices, c.meta.szDecimals);
+      if (!(childSz > 0)) { setOrderResult(t("order.errSizeTooSmall"), false); return; }
+      exec.kind = "twap";
+      exec.stopRequested = false;
+      const st = { m: c.m, meta: c.meta, isBuy: c.isBuy, reduceOnly: c.reduceOnly, slices, interval, childSz, done: 0 };
+      exec.state = st;
+      setExecStatus(t("exec.twapActive", { done: 0, total: slices, sec: 0 }));
+      log("TWAP開始: " + c.m.coin + " 総量 " + c.sz + " を " + slices + " 回 × " + childSz + "（間隔 " + interval + " 秒・子注文は成行）");
+      const runChild = async () => {
+        if (exec.stopRequested || exec.kind !== "twap") return;
+        try {
+          const mids = await HLClient.Info.allMids();
+          const mid = Number(mids[st.m.coin]);
+          if (!mid) throw new Error(t("order.errNoPrice"));
+          const limitPx = HLSigning.roundPrice(mid * (st.isBuy ? 1.05 : 0.95), st.meta.szDecimals);
+          if (limitPx * st.childSz < 10) throw new Error(t("order.errMinNotional", { amt: (limitPx * st.childSz).toFixed(2) }));
+          const wire = HLSigning.buildOrderWire({
+            asset: st.meta.index, isBuy: st.isBuy, limitPx, sz: st.childSz, reduceOnly: st.reduceOnly,
+            orderType: { limit: { tif: "Ioc" } },
+          });
+          const res = await submitOrderAction([wire], "na");
+          const s0 = firstStatus(res);
+          if (s0.error) throw new Error(s0.error);
+          st.done += 1;
+          log("TWAP 子注文 " + st.done + "/" + st.slices + ": " + st.m.coin + " " + st.childSz + " @ " + limitPx);
+          Bus.emit("accountChanged");
+        } catch (e) {
+          exec.kind = null; exec.state = null;
+          setExecStatus(t("exec.twapChildFail", { msg: e.message }));
+          log("TWAP停止: " + e.message);
+          return;
+        }
+        if (exec.stopRequested || exec.kind !== "twap") return;
+        if (st.done >= st.slices) {
+          exec.kind = null; exec.state = null;
+          setExecStatus(t("exec.twapDone", { total: st.slices }));
+          setOrderResult(t("exec.twapDone", { total: st.slices }), true);
+          return;
+        }
+        setExecStatus(t("exec.twapActive", { done: st.done, total: st.slices, sec: st.interval }));
+        exec.timer = setTimeout(runChild, st.interval * 1000);
+      };
+      runChild();
+    }
+
     // 二重送信防止ラッパー: 処理中は発注ボタンを無効化し「送信中…」にする（try/finally で必ず復帰）
     let orderBusy = false;
     async function placeOrder() {
@@ -9840,6 +10360,7 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
     }
 
     async function placeOrderInner() {
+      if (exec.kind) { setOrderResult(t("exec.errBusy"), false); return; } // 自動発注の実行中は通常発注を受けない
       const m = S.market;
       if (!m || !m.tradable) { log("この銘柄は v1 では発注未対応です"); setOrderResult(t("order.errUnsupported"), false); return; }
       const meta = { index: m.asset, szDecimals: m.szDecimals };
@@ -9881,6 +10402,14 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
         if (reduceOnly && hasBracket) {
           log("Reduce Only と TP/SL は同時に使えません");
           setOrderResult(t("order.errRoBracket"), false);
+          return;
+        }
+
+        // メーカー指値／TWAP は自動発注エンジン側で処理する（価格計算の分岐には入れない）
+        if (type === "maker" || type === "twap") {
+          if (hasBracket) { setOrderResult(t("exec.errBracket"), false); return; }
+          if (type === "maker") await startMakerOrder({ m, meta, isBuy, sz, reduceOnly });
+          else await startTwap({ m, meta, isBuy, sz, reduceOnly });
           return;
         }
 
@@ -9936,15 +10465,10 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
         }
 
         const grouping = hasBracket ? "normalTpsl" : "na";
-        const action = HLSigning.buildOrderAction(wires, grouping, {
-          b: cfg.builderAddress, f: cfg.builderFeeTenthsBp,
-        });
-        const nonce = Date.now();
         log("発注: " + m.coin + " " + (isBuy ? "買い" : "売り") + " " + sz + " @ " + limitPx +
             " (" + type + (hasBracket ? ", TP/SL付き" : "") + (reduceOnly ? ", reduceOnly" : "") +
             ", builder f=" + cfg.builderFeeTenthsBp + ")");
-        const sig = await HLSigning.signL1Action(S.agentWallet, action, null, nonce, null, HLClient.net().isMainnet);
-        const res = await HLClient.exchange(action, nonce, sig);
+        const res = await submitOrderAction(wires, grouping);
         log("発注結果: " + JSON.stringify(res));
 
         const statuses = res && res.response && res.response.data && res.response.data.statuses;
@@ -10156,6 +10680,16 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       if ($("limitPxLabel")) $("limitPxLabel").textContent = t === "stopLimit" ? window.t("limitPx.afterTrigger") : window.t("limitPx.label");
       syncEstimate(true);
     });
+    // メーカー指値／TWAP 選択時だけ、それぞれの設定欄を出す（既存の種別ハンドラとは別に配線）
+    $("inputType").addEventListener("change", () => {
+      const ty = $("inputType").value;
+      if ($("chaseWrap")) $("chaseWrap").style.display = ty === "maker" ? "" : "none";
+      if ($("twapWrap")) $("twapWrap").style.display = ty === "twap" ? "" : "none";
+      const cn = $("chaseNote");
+      if (cn) cn.textContent = t("chase.note", { max: CHASE_MAX });
+    });
+    { const cn0 = $("chaseNote"); if (cn0) cn0.textContent = t("chase.note", { max: CHASE_MAX }); }
+    if ($("btnExecStop")) $("btnExecStop").addEventListener("click", () => stopExec(true));
     $("inputLimitPx").addEventListener("input", () => syncEstimate(true));
     if ($("inputTriggerPx")) $("inputTriggerPx").addEventListener("input", () => syncEstimate(true));
     // レバレッジ設定 UI の配線（スライダー⇔数値入力の同期と、編集中フラグ）
@@ -10215,7 +10749,7 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       if (closeCtx) $("closeSize").value = String(Math.abs(closeCtx.szi));
     });
 
-    Bus.on("coinChanged", () => { lev.dirty = false; setLevStatus("", null); updateLeverageLabel(); updateTradeReady(!!(S.agentWallet)); syncEstimate(true); refreshPosContext(); });
+    Bus.on("coinChanged", () => { stopExec(true); lev.dirty = false; setLevStatus("", null); updateLeverageLabel(); updateTradeReady(!!(S.agentWallet)); syncEstimate(true); refreshPosContext(); });
     Bus.on("accountChanged", () => { refreshPosContext(); });
     Bus.on("priceTick", () => { if (document.activeElement !== $("inputSizeCoin")) syncEstimate(true); });
     Bus.on("langChanged", async () => {
@@ -10232,9 +10766,65 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       updateLeverageLabel();
       refreshPosContext();
       syncEstimate(true);
+      const cn2 = $("chaseNote");
+      if (cn2) cn2.textContent = t("chase.note", { max: CHASE_MAX });
       const tt = $("inputType").value;
       if ($("limitPxLabel")) $("limitPxLabel").textContent = tt === "stopLimit" ? t("limitPx.afterTrigger") : t("limitPx.label");
     });
+    /* ================================================================
+     * PC ホットキー（Insilico 相当の最小セット）
+     * B=買いタブ / S=売りタブ / Q=数量欄フォーカス / 1〜4=25・50・75・100% /
+     * Esc=モーダルを閉じる / ?=一覧モーダル。
+     * 入力欄にフォーカスがある間は無効（Esc は除く）。モバイル幅（<=900px）では無効。
+     * ================================================================ */
+    const hkDialog = $("hotkeyDialog");
+    function closeHotkeyDialog() { if (hkDialog) hkDialog.classList.remove("open"); }
+    if ($("btnHotkeyX")) $("btnHotkeyX").addEventListener("click", closeHotkeyDialog);
+    if (hkDialog) hkDialog.addEventListener("click", (ev) => { if (ev.target === hkDialog) closeHotkeyDialog(); });
+    function closeAnyModal() {
+      for (const id of ["walletDialog", "closeDialog", "fundDialog", "hotkeyDialog", "drawer", "drawerBackdrop", "tfEditPanel", "langMenu"]) {
+        const el = $(id);
+        if (el) el.classList.remove("open");
+      }
+    }
+    function setSizePctQuick(pct) {
+      const slider = $("sizePct");
+      if (slider) slider.value = String(pct);
+      const l = $("sizePctLabel");
+      if (l) l.textContent = pct + "%";
+      const pi = $("sizePctInput");
+      if (pi) pi.value = String(pct);
+      if (availUsd > 0) {
+        $("inputSizeUsd").value = String(Math.round(availUsd * pct) / 100);
+        syncEstimate(true);
+      }
+    }
+    document.addEventListener("keydown", (ev) => {
+      if (ev.key === "Escape") { closeAnyModal(); return; }
+      if (window.innerWidth <= 900) return; // モバイルには影響させない
+      if (ev.ctrlKey || ev.metaKey || ev.altKey || ev.isComposing) return;
+      const ae = document.activeElement;
+      const tag = ae && ae.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (ae && ae.isContentEditable)) return;
+      const k = ev.key;
+      if (k === "?") { if (hkDialog) hkDialog.classList.add("open"); ev.preventDefault(); return; }
+      if (k === "b" || k === "B") S.isBuy = true;
+      else if (k === "s" || k === "S") S.isBuy = false;
+      else if (k === "q" || k === "Q") {
+        const el = $("inputSizeCoin");
+        if (el) { el.focus(); if (el.select) el.select(); }
+        ev.preventDefault();
+        return;
+      }
+      else if (k === "1") setSizePctQuick(25);
+      else if (k === "2") setSizePctQuick(50);
+      else if (k === "3") setSizePctQuick(75);
+      else if (k === "4") setSizePctQuick(100);
+      else return;
+      if (k === "b" || k === "B" || k === "s" || k === "S") syncSide();
+      ev.preventDefault();
+    });
+
     syncSide();
     refreshPosContext();
     // ウォレット検出を先行開始し、ガイドは「未接続」状態で初期表示する
