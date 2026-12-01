@@ -11,7 +11,7 @@
  */
 "use strict";
 
-var VERSION = "hiraki-pwa-v1";
+var VERSION = "hiraki-pwa-v2";
 var SHELL_URL = new URL("app.html", self.registration.scope).href;
 
 self.addEventListener("install", function (event) {

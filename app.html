@@ -221,6 +221,9 @@
   /* ===== 板 ===== */
   .book{font-family:ui-monospace,Menlo,monospace; font-size:11.5px;}
   .book .row{display:grid; grid-template-columns:1fr 1fr 1fr; position:relative; padding:1.5px 4px;}
+  /* 板の価格タップで指値欄へ反映する（公式HLと同じ挙動） */
+  .book .row[data-book-px]{cursor:pointer;}
+  #bookMid{cursor:pointer;}
   .book .row span{position:relative; z-index:1; text-align:right; font-variant-numeric:tabular-nums;}
   .book .row span:first-child{text-align:left;}
   .book .depth{position:absolute; top:0; bottom:0; right:0; opacity:.24;}
@@ -271,11 +274,20 @@
   .side-badge{display:inline-block; padding:0 6px; border-radius:5px; font-size:10.5px;
               font-weight:700; line-height:1.7; vertical-align:1px;}
   /* 建玉カード（モバイル専用。PC では従来テーブルを使う） */
-  .pos-cards, .pos-listhead{display:none;}
+  .pos-cards{display:none;}
   .side-badge.long{background:color-mix(in srgb, var(--bid) 16%, transparent); color:var(--bid);}
   .side-badge.short{background:color-mix(in srgb, var(--ask) 16%, transparent); color:var(--ask);}
   .pnl-pos{color:var(--bid);} .pnl-neg{color:var(--ask);}
   .fee-note{background:var(--fee-bg); border:1px solid var(--fee-line); border-radius:6px; padding:6px 8px; font-size:11.5px; line-height:1.6;}
+  /* モーダル内の要約行（トレーリング設定など） */
+  .sumrows{display:flex; flex-direction:column; gap:3px; font-size:12.5px; margin-bottom:10px;}
+  .sumrows > div{display:flex; justify-content:space-between;}
+  .sumrows span{color:var(--muted);}
+  .preset-row{display:flex; gap:6px;}
+  .preset-row button{flex:1;}
+  #shareCanvas{width:100%; height:auto; border-radius:10px; border:1px solid var(--line); display:block;}
+  .pos-share{background:none !important; border:none !important; box-shadow:none !important; color:var(--muted);
+    padding:2px 4px; min-height:0; vertical-align:middle; cursor:pointer;}
 
   /* ===== 口座タブ ===== */
   .tabs{display:flex; gap:4px; margin-bottom:8px;}
@@ -627,13 +639,12 @@
     [data-panel="order"].nc .connect-in-panel{display:block; width:100%; min-height:54px; font-size:15px;}
     [data-panel="order"] button, [data-panel="order"] select{min-height:40px;}
     [data-panel="order"] input{min-height:40px;}
-    .m-toprow{display:flex; gap:5px; align-items:stretch;}
-    #orderFormBody .m-toprow > label{flex:1.05; font-size:0; gap:0;}
-    .m-toprow > label select{font-size:13.5px; height:100%;}
-    .m-toprow .row{flex:2; display:flex; gap:5px; margin:0 !important;}
-    .m-toprow .row > select{flex:1.25; min-width:74px;}
-    .m-toprow .row > span{flex:.85; display:flex; align-items:center; gap:2px;}
-    .m-toprow #btnSetLeverage{display:none;} /* モバイルは変更時に自動適用（agent承認済みの時だけ発火） */
+    /* 上段コントロールの文字切れ防止: 種別セレクトはラベル全幅で自然に広く、
+       レバレッジ行はマージンモードを絞り、数値入力側を広く取る（実要素への指定） */
+    #levMode{flex:0.8 1 0% !important; min-width:0; font-size:14px;}
+    .lev-val-wrap{flex:1.35 1 0% !important; min-width:0;}
+    #levValue{flex:1; min-width:54px; width:100%;}
+    #btnSetLeverage{display:none;} /* モバイルは変更時に自動適用（agent承認済みの時だけ発火） */
     .side-toggle button{min-height:44px; font-size:11.5px; padding:6px 2px; white-space:nowrap;}
     .m-avail{display:flex; justify-content:space-between; align-items:center; font-size:11.5px; color:var(--muted);}
     .m-avail b{color:var(--text); font-size:12.5px;}
@@ -650,6 +661,12 @@
     #btnPlaceOrder{min-height:48px; font-size:13.5px;}
     #levStatus:empty{display:none;}
     .guide-box{font-size:11.5px;}
+    /* フォーム下の冗長テキスト群はモバイルでは畳む/隠す（口座情報は Account 画面と建玉カード、
+       手数料開示は「接続の詳細」内、手順ガイドは承認ステップ中だけ表示） */
+    .guide-box.is-done{display:none;}
+    [data-panel="order"] .form-acct{display:none;}
+    [data-panel="order"] #accountLabel{display:none;}
+    [data-panel="order"] .fee-note{margin-top:6px;}
 
     /* --- 板（公式型: Price/Size のみ・中央に現在値大きく） --- */
     [data-panel="book"]{padding:7px;}
@@ -684,8 +701,6 @@
     #tabPositions{overflow-x:visible;}
     /* モバイルでは PC 用テーブルを隠し、公式形のラベル付きカード（.pos-cards）を使う */
     #tabPositions table{display:none;}
-    .pos-listhead{display:flex; gap:8px; margin-bottom:8px;}
-    .pos-listhead button{flex:1; min-height:34px; font-size:12px;}
     .pos-cards{display:flex; flex-direction:column; gap:8px;}
     .pos-card{border:1px solid var(--line); border-radius:10px; padding:10px;
       background:var(--card2); box-shadow:var(--inset-hi), var(--shadow-btn);}
@@ -1102,11 +1117,11 @@
               <option value="cross" data-i18n="lev.cross">クロス</option>
               <option value="isolated" data-i18n="lev.isolated">分離</option>
             </select>
-            <span style="display:flex; gap:4px; align-items:center; flex:1;">
+            <span class="lev-val-wrap" style="display:flex; gap:4px; align-items:center; flex:1;">
               <input id="levValue" type="number" min="1" step="1" value="20" aria-label="レバレッジ倍率" data-i18n-aria="lev.valueAria">
               <span class="muted">x</span>
             </span>
-            <button id="btnSetLeverage" type="button" disabled style="flex:1;" data-i18n="lev.setBtn">レバレッジを設定する（agent署名）</button>
+            <button id="btnSetLeverage" type="button" disabled style="flex:1;" data-i18n="lev.setBtn">レバレッジを設定する</button>
           </div>
           <input id="levSlider" type="range" min="1" max="40" step="1" value="20" style="margin-top:6px; width:100%;" aria-label="レバレッジ（スライダー）" data-i18n-aria="lev.sliderAria">
           <span id="levStatus" style="font-size:11.5px; line-height:1.6;"></span>
@@ -1197,7 +1212,7 @@
           <div><span data-i18n="info.margin">必要証拠金（Margin Required）</span><b id="mInfoMargin">—</b></div>
           <div><span data-i18n="info.slippage">スリッページ</span><b data-i18n="info.slippageVal">成行は最大 5% まで許容</b></div>
         </div>
-        <button id="btnPlaceOrder" class="primary" disabled>発注する（agent署名）</button>
+        <button id="btnPlaceOrder" class="primary" disabled>発注する</button>
         <span id="orderResult" style="font-size:12px; line-height:1.6;"></span>
         <span id="posExceedNote" class="warn" style="font-size:11.5px;"></span>
         <span id="orderEstimate" class="muted" style="font-size:11.5px;"></span>
@@ -1484,6 +1499,76 @@
   </div>
 </div>
 
+<!-- ================= モーダル: チャートのライン・ドラッグ価格変更の確認 ================= -->
+  <div class="modal-overlay" id="dragDialog">
+    <div class="modal-card">
+      <h3><span data-i18n="drag.title">ラインの価格変更</span><button class="x" id="btnDragX" aria-label="close">✕</button></h3>
+      <p id="dragBody" style="margin:4px 0;"></p>
+      <span id="dragStatus" class="status"></span>
+      <div class="row" style="margin-top:10px;">
+        <button id="btnDragCancel" type="button" data-i18n="common.cancel">キャンセル</button>
+        <button id="btnDragConfirm" type="button" class="primary" data-i18n="drag.confirm">変更する</button>
+      </div>
+    </div>
+  </div>
+
+<!-- ================= モーダル: 建玉 TP/SL 編集（公式の TP/SL for Position 準拠） ================= -->
+  <div class="modal-overlay" id="tpslDialog">
+    <div class="modal-card">
+      <h3><span id="tpslEditTitle">建玉の TP/SL</span><button class="x" id="btnTpslX" aria-label="close">✕</button></h3>
+      <div class="sumrows" id="tpslSum"></div>
+      <div class="order-grid">
+        <div>
+          <b data-i18n="tpsledit.tp">利確（Take Profit）</b>
+          <div id="tpCurRow" style="display:none; font-size:12.5px; margin:4px 0;">
+            <span id="tpCurText"></span>
+            <button type="button" id="btnTpCancel" class="pos-share" style="color:var(--ask); margin-left:8px;"></button>
+            <div class="muted" id="tpExpected"></div>
+          </div>
+          <div class="row" style="margin-top:4px;">
+            <label><span data-i18n="th.price">価格</span><input id="tpPxInput" type="number" step="any" min="0"></label>
+            <label><span data-i18n="tpsledit.gain">利益（$）</span><input id="tpGainInput" type="number" step="any"></label>
+            <label><span data-i18n="tpsledit.pct">変化率（%）</span><input id="tpPctInput" type="number" step="any"></label>
+          </div>
+        </div>
+        <div>
+          <b data-i18n="tpsledit.sl">損切（Stop Loss）</b>
+          <div id="slCurRow" style="display:none; font-size:12.5px; margin:4px 0;">
+            <span id="slCurText"></span>
+            <button type="button" id="btnSlCancel" class="pos-share" style="color:var(--ask); margin-left:8px;"></button>
+            <div class="muted" id="slExpected"></div>
+          </div>
+          <div class="row" style="margin-top:4px;">
+            <label><span data-i18n="th.price">価格</span><input id="slPxInput" type="number" step="any" min="0"></label>
+            <label><span data-i18n="tpsledit.loss">損失（$）</span><input id="slLossInput" type="number" step="any"></label>
+            <label><span data-i18n="tpsledit.pct">変化率（%）</span><input id="slPctInput" type="number" step="any"></label>
+          </div>
+        </div>
+        <label style="flex-direction:row; align-items:center; gap:6px;">
+          <input id="tpslAmtToggle" type="checkbox" style="width:auto;">
+          <span data-i18n="tpsledit.amountToggle">数量を指定する（Configure Amount）</span>
+        </label>
+        <label id="tpslAmtWrap" style="display:none;"><span data-i18n="tpsledit.amount">数量（コイン）</span>
+          <input id="tpslAmtInput" type="number" step="any" min="0">
+        </label>
+        <label style="flex-direction:row; align-items:center; gap:6px;">
+          <input id="tpslLimitToggle" type="checkbox" style="width:auto;">
+          <span data-i18n="tpsledit.limitToggle">発動後に指値で出す（Limit Price）</span>
+        </label>
+        <div id="tpslLimitWrap" class="row" style="display:none;">
+          <label><span data-i18n="tpsledit.limitTp">指値（TP）</span><input id="tpLimitInput" type="number" step="any" min="0"></label>
+          <label><span data-i18n="tpsledit.limitSl">指値（SL）</span><input id="slLimitInput" type="number" step="any" min="0"></label>
+        </div>
+        <p class="muted" style="font-size:12px; margin:0;" data-i18n="tpsledit.note">デフォルトでは建玉全体に適用されます。建玉を閉じると TP/SL は自動でキャンセルされます。価格が空欄の側は設定されません（既存があれば取り消されます）。</p>
+        <span id="tpslStatus" class="status"></span>
+        <div class="row">
+          <button id="btnTpslCancel" type="button" data-i18n="common.cancel">キャンセル</button>
+          <button id="btnTpslConfirm" type="button" class="primary" data-i18n="tpsledit.confirm">設定する</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
 <!-- ================= モーダル: 建玉決済（公式HLの Close と同じ形） ================= -->
 <div class="modal-overlay" id="closeDialog">
   <div class="modal-card">
@@ -1508,6 +1593,71 @@
         <button id="btnCloseCancel" type="button" data-i18n="common.cancel">キャンセル</button>
         <button id="btnDoClose" type="button" class="primary" data-i18n="close.do">決済する</button>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= モーダル: トレーリングストップ設定（公式HLの Set Trailing Stop と同じ形・クライアントサイド実行） ================= -->
+<div class="modal-overlay" id="trailDialog">
+  <div class="modal-card">
+    <h3><span id="trailTitle" data-i18n="trail.title">トレーリングストップ設定</span><button class="x" id="btnTrailX" type="button" aria-label="閉じる" data-i18n-aria="common.close">✕</button></h3>
+    <div class="sumrows" id="trailSum"><div><span>—</span><b>—</b></div></div>
+    <div class="order-grid">
+      <label><span data-i18n="trail.retracement">押し戻し幅（Retracement）</span>
+        <span style="display:flex; gap:6px;">
+          <input id="trailValue" type="number" step="any" min="0" value="5" style="flex:1;">
+          <select id="trailUnit" style="flex:1;">
+            <option value="pct">%</option>
+            <option value="usd" data-i18n="trail.unitUsd">$（価格幅）</option>
+          </select>
+        </span>
+      </label>
+      <div class="preset-row" id="trailPresets">
+        <button type="button" data-trail-preset="5">5%</button>
+        <button type="button" data-trail-preset="10">10%</button>
+      </div>
+      <label><span><span data-i18n="trail.size">サイズ</span> <b id="trailSizeLabel" class="mono"></b></span>
+        <input id="trailSizePct" type="range" min="1" max="100" step="1" value="100" style="width:100%;">
+      </label>
+      <label style="flex-direction:row; align-items:center; gap:6px; color:var(--text); font-size:12px;">
+        <input id="trailActToggle" type="checkbox" style="width:auto;"> <span data-i18n="trail.activation">アクティベーション価格（任意）</span>
+      </label>
+      <label id="trailActWrap" style="display:none;">
+        <input id="trailActPx" type="number" step="any" min="0" placeholder="価格" data-i18n-ph="ph.price">
+      </label>
+      <p class="muted" style="font-size:11.5px; line-height:1.6;" data-i18n="trail.note">最良価格から設定した幅だけ押し戻したら成行で決済します。このページを開いている間だけ動作し、ページを閉じる／銘柄を切り替えると止まります（サーバー実行ではありません）。</p>
+      <span id="trailStatus" style="font-size:12px; line-height:1.6;"></span>
+      <div class="row">
+        <button id="btnTrailCancel" type="button" data-i18n="common.cancel">キャンセル</button>
+        <button id="btnTrailConfirm" type="button" class="primary" data-i18n="trail.confirm">設定する</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= モーダル: リバース確認（成行全量決済＋反対側を同サイズで成行） ================= -->
+<div class="modal-overlay" id="revDialog">
+  <div class="modal-card">
+    <h3><span data-i18n="rev.title">リバース確認</span><button class="x" id="btnRevX" type="button" aria-label="閉じる" data-i18n-aria="common.close">✕</button></h3>
+    <div class="posctx" id="revPosInfo">—</div>
+    <p id="revBody" style="font-size:12.5px; line-height:1.7;"></p>
+    <span id="revStatus" style="font-size:12px; line-height:1.6;"></span>
+    <div class="row" style="margin-top:10px;">
+      <button id="btnRevCancel" type="button" data-i18n="common.cancel">キャンセル</button>
+      <button id="btnDoReverse" type="button" class="primary" data-i18n="rev.confirm">リバースする</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= モーダル: PnLシェアカード（canvas生成・公式HLのシェア画像と同じ形） ================= -->
+<div class="modal-overlay" id="shareDialog">
+  <div class="modal-card" style="max-width:560px;">
+    <h3><span data-i18n="share.title">PnL シェア</span><button class="x" id="btnShareX" type="button" aria-label="閉じる" data-i18n-aria="common.close">✕</button></h3>
+    <canvas id="shareCanvas" width="1200" height="630"></canvas>
+    <p class="muted" style="font-size:11.5px; line-height:1.6; margin-top:8px;" data-i18n="share.note">「画像を保存」してから、X の投稿に添付してください。</p>
+    <div class="row" style="margin-top:10px;">
+      <button id="btnShareSave" type="button" data-i18n="share.save">画像を保存</button>
+      <button id="btnSharePost" type="button" class="primary" data-i18n="share.postX">X でシェア</button>
     </div>
   </div>
 </div>
@@ -7067,9 +7217,9 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "guide.allDone": "承認がすべて完了しました。取引できます。",
       "order.notConnected": "未接続",
       "order.avail": "取引可能額（Avail. to Trade）",
-      "order.placeDefault": "発注する（agent署名）",
+      "order.placeDefault": "発注する",
       "builder.label": "ビルダー承認: ",
-      "tech.summary": "接続の詳細（承認・agent・アドレス）", "wallet.disconnect": "切断する", "agent.expired": "有効期限切れ（再承認が必要です）", "pos2.market": "マーケット", "pos2.size": "サイズ", "pos2.pnlRoe": "PNL (ROE %)", "pos2.entry": "建値", "pos2.mark": "現在価格", "pos2.margin": "証拠金", "pos2.tpsl": "TP/SL", "pos2.funding": "ファンディング", "pos2.limitClose": "指値決済", "pos2.marketClose": "成行決済", "pos2.expandAll": "すべて展開", "pos2.collapseAll": "すべて折りたたむ",
+      "tech.summary": "接続の詳細（承認・agent・アドレス）", "wallet.disconnect": "切断する", "agent.expired": "有効期限切れ（再承認が必要です）", "pos2.market": "マーケット", "pos2.size": "サイズ", "pos2.pnlRoe": "PNL (ROE %)", "pos2.entry": "建値", "pos2.mark": "現在価格", "pos2.margin": "証拠金", "pos2.tpsl": "TP/SL", "pos2.funding": "ファンディング", "pos2.limitClose": "指値決済", "pos2.marketClose": "成行決済", "pos2.trailing": "トレーリング", "drag.title": "ラインの価格変更", "drag.body": "{label} を {old} → {new} に変更しますか？", "drag.limit": "指値", "drag.confirm": "変更する", "drag.done": "変更しました", "drag.failed": "変更に失敗しました。元の注文はそのままです（{err}）", "drag.bothNote": "新しい注文は発注しましたが、元の注文の取消を確認できませんでした（二重に存在する可能性があります）", "tpsledit.title": "建玉の TP/SL", "tpsledit.tp": "利確（Take Profit）", "tpsledit.sl": "損切（Stop Loss）", "tpsledit.priceAbove": "{px} より上", "tpsledit.priceBelow": "{px} より下", "tpsledit.expectedProfit": "想定利益", "tpsledit.expectedLoss": "想定損失", "tpsledit.gain": "利益（$）", "tpsledit.loss": "損失（$）", "tpsledit.pct": "変化率（%）", "tpsledit.amountToggle": "数量を指定する（Configure Amount）", "tpsledit.amount": "数量（コイン）", "tpsledit.limitToggle": "発動後に指値で出す（Limit Price）", "tpsledit.limitTp": "指値（TP）", "tpsledit.limitSl": "指値（SL）", "tpsledit.confirm": "設定する", "tpsledit.note": "デフォルトでは建玉全体に適用されます。建玉を閉じると TP/SL は自動でキャンセルされます。価格が空欄の側は設定されません（既存があれば取り消されます）。", "tpsledit.done": "TP/SL を設定しました", "tpsledit.errPx": "価格を正しく入力してください", "pos2.reverse": "リバース", "pos2.share": "シェア", "pos2.position": "建玉", "trail.title": "トレーリングストップ設定", "trail.retracement": "押し戻し幅（Retracement）", "trail.unitUsd": "$（価格幅）", "trail.size": "サイズ", "trail.activation": "アクティベーション価格（任意）", "trail.note": "最良価格から設定した幅だけ押し戻したら成行で決済します。このページを開いている間だけ動作し、ページを閉じる／銘柄を切り替えると止まります（サーバー実行ではありません）。", "trail.confirm": "設定する", "trail.errValue": "押し戻し幅を入力してください", "trail.errAct": "アクティベーション価格を入力してください", "trail.active": "{coin} トレーリング作動中： 最良 {best} / 決済ライン {trig}", "trail.waitAct": "{coin} トレーリング待機中： {act} で有効化", "trail.done": "{coin} をトレーリングで決済しました", "trail.gone": "建玉が無くなったためトレーリングを停止しました", "exec.errBusy": "別の自動実行（チェイス／TWAP／トレーリング）が動作中です", "rev.title": "リバース確認", "rev.body": "{coin} の建玉 {size} を成行で全量決済し、同じ数量で反対側を成行で建てます。", "rev.confirm": "リバースする", "rev.done": "リバースしました", "rev.errClose": "決済に失敗したためリバースを中止しました（{err}）", "rev.errOpen": "決済は完了しましたが、反対側の発注に失敗しました（{err}）", "share.title": "PnL シェア", "share.save": "画像を保存", "share.postX": "X でシェア", "share.note": "「画像を保存」してから、X の投稿に添付してください。", "share.pnl": "含み損益",
       "builder.approveBtn": "メインウォレットで承認する",
       "builder.approved": "承認済み（上限 {pct}%）",
       "builder.notApproved": "未承認（現在 {cur}% / 必要 0.01%）",
@@ -7091,7 +7241,7 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "lev.label": "マージン／レバレッジ",
       "lev.cross": "クロス",
       "lev.isolated": "分離",
-      "lev.setBtn": "レバレッジを設定する（agent署名）",
+      "lev.setBtn": "レバレッジを設定する",
       "lev.modeAria": "マージンモード（クロス／分離）",
       "lev.valueAria": "レバレッジ倍率",
       "lev.sliderAria": "レバレッジ（スライダー）",
@@ -7137,8 +7287,8 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "info.margin": "必要証拠金（Margin Required）",
       "info.slippage": "スリッページ",
       "info.slippageVal": "成行は最大 5% まで許容",
-      "order.placeBuy": "買いを発注する（agent署名）",
-      "order.placeSell": "売りを発注する（agent署名）",
+      "order.placeBuy": "買いを発注する",
+      "order.placeSell": "売りを発注する",
       "order.estimate": "想定額 約 {usd} ／ ビルダー手数料（0.01%）約 ${fee}",
       "pos.label": "現在の建玉: ",
       "pos.notConnected": "現在の建玉: 未接続",
@@ -7521,9 +7671,9 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "guide.allDone": "All approvals are complete. You can trade.",
       "order.notConnected": "Not connected",
       "order.avail": "Available to Trade",
-      "order.placeDefault": "Place Order (agent)",
+      "order.placeDefault": "Place Order",
       "builder.label": "Builder approval: ",
-      "tech.summary": "Connection details (approvals, agent, address)", "wallet.disconnect": "Disconnect", "agent.expired": "Expired (re-approval required)", "pos2.market": "Market", "pos2.size": "Size", "pos2.pnlRoe": "PNL (ROE %)", "pos2.entry": "Entry Price", "pos2.mark": "Mark Price", "pos2.margin": "Margin", "pos2.tpsl": "TP/SL", "pos2.funding": "Funding", "pos2.limitClose": "Limit Close", "pos2.marketClose": "Market Close", "pos2.expandAll": "Expand All", "pos2.collapseAll": "Collapse All",
+      "tech.summary": "Connection details (approvals, agent, address)", "wallet.disconnect": "Disconnect", "agent.expired": "Expired (re-approval required)", "pos2.market": "Market", "pos2.size": "Size", "pos2.pnlRoe": "PNL (ROE %)", "pos2.entry": "Entry Price", "pos2.mark": "Mark Price", "pos2.margin": "Margin", "pos2.tpsl": "TP/SL", "pos2.funding": "Funding", "pos2.limitClose": "Limit Close", "pos2.marketClose": "Market Close", "pos2.trailing": "Trailing", "drag.title": "Change Line Price", "drag.body": "Change {label} from {old} to {new}?", "drag.limit": "Limit", "drag.confirm": "Change", "drag.done": "Updated", "drag.failed": "Failed to change. The original order is unchanged ({err})", "drag.bothNote": "New order placed, but cancelling the original could not be confirmed (both may exist)", "tpsledit.title": "TP/SL for Position", "tpsledit.tp": "Take Profit", "tpsledit.sl": "Stop Loss", "tpsledit.priceAbove": "Price above {px}", "tpsledit.priceBelow": "Price below {px}", "tpsledit.expectedProfit": "Expected profit", "tpsledit.expectedLoss": "Expected loss", "tpsledit.gain": "Gain ($)", "tpsledit.loss": "Loss ($)", "tpsledit.pct": "Change (%)", "tpsledit.amountToggle": "Configure Amount", "tpsledit.amount": "Amount (coin)", "tpsledit.limitToggle": "Limit Price (post-trigger limit)", "tpsledit.limitTp": "Limit (TP)", "tpsledit.limitSl": "Limit (SL)", "tpsledit.confirm": "Confirm", "tpsledit.note": "By default this applies to the entire position. TP/SL orders are automatically cancelled when the position is closed. A side left blank is not set (any existing order on that side is cancelled).", "tpsledit.done": "TP/SL updated", "tpsledit.errPx": "Enter a valid price", "pos2.reverse": "Reverse", "pos2.share": "Share", "pos2.position": "Position", "trail.title": "Set Trailing Stop", "trail.retracement": "Retracement", "trail.unitUsd": "$ (price width)", "trail.size": "Size", "trail.activation": "Activation Price (optional)", "trail.note": "When the price retraces by the set amount from the best price, the position is closed at market. Runs only while this page is open; it stops if you close the page or switch coins (not server-side).", "trail.confirm": "Set Trailing Stop", "trail.errValue": "Enter a retracement amount", "trail.errAct": "Enter an activation price", "trail.active": "Trailing {coin}: best {best} / trigger {trig}", "trail.waitAct": "Trailing {coin}: activates at {act}", "trail.done": "Closed {coin} by trailing stop", "trail.gone": "Position is gone; trailing stopped", "exec.errBusy": "Another automated execution (chase / TWAP / trailing) is running", "rev.title": "Reverse Position", "rev.body": "Close the full {coin} position ({size}) at market and open the same size on the opposite side at market.", "rev.confirm": "Reverse", "rev.done": "Reversed", "rev.errClose": "Close failed; reverse aborted ({err})", "rev.errOpen": "Closed, but the opposite order failed ({err})", "share.title": "Share PnL", "share.save": "Save Image", "share.postX": "Share on X", "share.note": "Save the image first, then attach it to your X post.", "share.pnl": "Unrealized PnL",
       "builder.approveBtn": "Approve with main wallet",
       "builder.approved": "Approved (max {pct}%)",
       "builder.notApproved": "Not approved (current {cur}% / required 0.01%)",
@@ -7545,7 +7695,7 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "lev.label": "Margin / Leverage",
       "lev.cross": "Cross",
       "lev.isolated": "Isolated",
-      "lev.setBtn": "Set leverage (agent signature)",
+      "lev.setBtn": "Set leverage",
       "lev.modeAria": "Margin mode (cross / isolated)",
       "lev.valueAria": "Leverage",
       "lev.sliderAria": "Leverage (slider)",
@@ -7591,8 +7741,8 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "info.margin": "Margin Required",
       "info.slippage": "Slippage",
       "info.slippageVal": "Market orders allow up to 5%",
-      "order.placeBuy": "Place Buy Order (agent)",
-      "order.placeSell": "Place Sell Order (agent)",
+      "order.placeBuy": "Place Buy Order",
+      "order.placeSell": "Place Sell Order",
       "order.estimate": "Est. {usd} / Builder fee (0.01%) ≈ ${fee}",
       "pos.label": "Current position: ",
       "pos.notConnected": "Current position: Not connected",
@@ -7975,9 +8125,9 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "guide.allDone": "所有批准已完成。可以交易了。",
       "order.notConnected": "未连接",
       "order.avail": "可交易金额",
-      "order.placeDefault": "下单（Agent 签名）",
+      "order.placeDefault": "下单",
       "builder.label": "构建者批准：",
-      "tech.summary": "连接详情（授权、agent、地址）", "wallet.disconnect": "断开连接", "agent.expired": "已过期（需要重新批准）", "pos2.market": "市场", "pos2.size": "数量", "pos2.pnlRoe": "PNL (ROE %)", "pos2.entry": "开仓价", "pos2.mark": "标记价格", "pos2.margin": "保证金", "pos2.tpsl": "TP/SL", "pos2.funding": "资金费", "pos2.limitClose": "限价平仓", "pos2.marketClose": "市价平仓", "pos2.expandAll": "全部展开", "pos2.collapseAll": "全部折叠",
+      "tech.summary": "连接详情（授权、agent、地址）", "wallet.disconnect": "断开连接", "agent.expired": "已过期（需要重新批准）", "pos2.market": "市场", "pos2.size": "数量", "pos2.pnlRoe": "PNL (ROE %)", "pos2.entry": "开仓价", "pos2.mark": "标记价格", "pos2.margin": "保证金", "pos2.tpsl": "TP/SL", "pos2.funding": "资金费", "pos2.limitClose": "限价平仓", "pos2.marketClose": "市价平仓", "pos2.trailing": "追踪", "drag.title": "修改线条价格", "drag.body": "将 {label} 从 {old} 改为 {new}？", "drag.limit": "限价", "drag.confirm": "修改", "drag.done": "已修改", "drag.failed": "修改失败，原订单保持不变（{err}）", "drag.bothNote": "新订单已下，但无法确认原订单已取消（可能同时存在）", "tpsledit.title": "持仓 TP/SL", "tpsledit.tp": "止盈", "tpsledit.sl": "止损", "tpsledit.priceAbove": "高于 {px}", "tpsledit.priceBelow": "低于 {px}", "tpsledit.expectedProfit": "预期利润", "tpsledit.expectedLoss": "预期亏损", "tpsledit.gain": "收益（$）", "tpsledit.loss": "亏损（$）", "tpsledit.pct": "涨跌幅（%）", "tpsledit.amountToggle": "指定数量", "tpsledit.amount": "数量（币）", "tpsledit.limitToggle": "触发后限价", "tpsledit.limitTp": "限价（止盈）", "tpsledit.limitSl": "限价（止损）", "tpsledit.confirm": "确认", "tpsledit.note": "默认适用于整个持仓。持仓平仓时 TP/SL 会自动取消。留空的一侧不会设置（已有的会被取消）。", "tpsledit.done": "TP/SL 已设置", "tpsledit.errPx": "请输入有效价格", "pos2.reverse": "反向", "pos2.share": "分享", "pos2.position": "持仓", "trail.title": "设置追踪止损", "trail.retracement": "回撤幅度", "trail.unitUsd": "$（价格幅）", "trail.size": "数量", "trail.activation": "激活价格（可选）", "trail.note": "当价格从最优价格回撤设定幅度时，以市价平仓。仅在页面打开时运行，关闭页面或切换币种即停止（非服务器执行）。", "trail.confirm": "确认设置", "trail.errValue": "请输入回撤幅度", "trail.errAct": "请输入激活价格", "trail.active": "{coin} 追踪中：最优 {best} / 触发 {trig}", "trail.waitAct": "{coin} 追踪待激活：{act} 激活", "trail.done": "已通过追踪止损平仓 {coin}", "trail.gone": "持仓已消失，追踪已停止", "exec.errBusy": "另一个自动执行（追单／TWAP／追踪）正在运行", "rev.title": "反向开仓确认", "rev.body": "以市价全量平仓 {coin} 持仓（{size}），并以相同数量市价反向开仓。", "rev.confirm": "反向", "rev.done": "已反向", "rev.errClose": "平仓失败，已中止反向（{err}）", "rev.errOpen": "已平仓，但反向订单失败（{err}）", "share.title": "分享盈亏", "share.save": "保存图片", "share.postX": "分享到 X", "share.note": "请先保存图片，再附加到 X 帖子中。", "share.pnl": "未实现盈亏",
       "builder.approveBtn": "使用主钱包批准",
       "builder.approved": "已批准（上限 {pct}%）",
       "builder.notApproved": "未批准（当前 {cur}% / 需要 0.01%）",
@@ -7999,7 +8149,7 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "lev.label": "保证金/杠杆",
       "lev.cross": "全仓",
       "lev.isolated": "逐仓",
-      "lev.setBtn": "设置杠杆（Agent 签名）",
+      "lev.setBtn": "设置杠杆",
       "lev.modeAria": "保证金模式（全仓/逐仓）",
       "lev.valueAria": "杠杆倍数",
       "lev.sliderAria": "杠杆（滑杆）",
@@ -8045,8 +8195,8 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "info.margin": "所需保证金 (Margin Required)",
       "info.slippage": "滑点",
       "info.slippageVal": "市价单最多允许 5%",
-      "order.placeBuy": "下买单（Agent 签名）",
-      "order.placeSell": "下卖单（Agent 签名）",
+      "order.placeBuy": "下买单",
+      "order.placeSell": "下卖单",
       "order.estimate": "预计约 {usd} / 构建者费用 (0.01%) 约 ${fee}",
       "pos.label": "当前持仓：",
       "pos.notConnected": "当前持仓：未连接",
@@ -8429,9 +8579,9 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "guide.allDone": "모든 승인이 완료됐습니다. 거래할 수 있습니다.",
       "order.notConnected": "미연결",
       "order.avail": "거래 가능 금액",
-      "order.placeDefault": "주문하기(Agent 서명)",
+      "order.placeDefault": "주문하기",
       "builder.label": "빌더 승인: ",
-      "tech.summary": "연결 세부 정보 (승인, agent, 주소)", "wallet.disconnect": "연결 해제", "agent.expired": "만료됨 (재승인 필요)", "pos2.market": "마켓", "pos2.size": "사이즈", "pos2.pnlRoe": "PNL (ROE %)", "pos2.entry": "진입가", "pos2.mark": "현재가", "pos2.margin": "증거금", "pos2.tpsl": "TP/SL", "pos2.funding": "펀딩", "pos2.limitClose": "지정가 청산", "pos2.marketClose": "시장가 청산", "pos2.expandAll": "모두 펼치기", "pos2.collapseAll": "모두 접기",
+      "tech.summary": "연결 세부 정보 (승인, agent, 주소)", "wallet.disconnect": "연결 해제", "agent.expired": "만료됨 (재승인 필요)", "pos2.market": "마켓", "pos2.size": "사이즈", "pos2.pnlRoe": "PNL (ROE %)", "pos2.entry": "진입가", "pos2.mark": "현재가", "pos2.margin": "증거금", "pos2.tpsl": "TP/SL", "pos2.funding": "펀딩", "pos2.limitClose": "지정가 청산", "pos2.marketClose": "시장가 청산", "pos2.trailing": "트레일링", "drag.title": "라인 가격 변경", "drag.body": "{label}을(를) {old} → {new}로 변경할까요?", "drag.limit": "지정가", "drag.confirm": "변경", "drag.done": "변경했습니다", "drag.failed": "변경에 실패했습니다. 원래 주문은 그대로입니다({err})", "drag.bothNote": "새 주문은 접수됐지만 원래 주문 취소를 확인하지 못했습니다(둘 다 존재할 수 있습니다)", "tpsledit.title": "포지션 TP/SL", "tpsledit.tp": "익절", "tpsledit.sl": "손절", "tpsledit.priceAbove": "{px} 이상", "tpsledit.priceBelow": "{px} 이하", "tpsledit.expectedProfit": "예상 이익", "tpsledit.expectedLoss": "예상 손실", "tpsledit.gain": "이익 ($)", "tpsledit.loss": "손실 ($)", "tpsledit.pct": "변동률 (%)", "tpsledit.amountToggle": "수량 지정", "tpsledit.amount": "수량 (코인)", "tpsledit.limitToggle": "트리거 후 지정가", "tpsledit.limitTp": "지정가 (익절)", "tpsledit.limitSl": "지정가 (손절)", "tpsledit.confirm": "설정하기", "tpsledit.note": "기본적으로 포지션 전체에 적용됩니다. 포지션을 닫으면 TP/SL은 자동으로 취소됩니다. 비워 둔 쪽은 설정되지 않습니다(기존 주문이 있으면 취소됩니다).", "tpsledit.done": "TP/SL 설정 완료", "tpsledit.errPx": "올바른 가격을 입력하세요", "pos2.reverse": "리버스", "pos2.share": "공유", "pos2.position": "포지션", "trail.title": "트레일링 스톱 설정", "trail.retracement": "되돌림 폭", "trail.unitUsd": "$ (가격 폭)", "trail.size": "사이즈", "trail.activation": "활성화 가격 (선택)", "trail.note": "최적 가격에서 설정한 폭만큼 되돌리면 시장가로 청산합니다. 이 페이지를 열어 둔 동안만 동작하며, 페이지를 닫거나 종목을 바꾸면 멈춥니다(서버 실행 아님).", "trail.confirm": "설정하기", "trail.errValue": "되돌림 폭을 입력하세요", "trail.errAct": "활성화 가격을 입력하세요", "trail.active": "{coin} 트레일링 동작 중: 최적 {best} / 청산 라인 {trig}", "trail.waitAct": "{coin} 트레일링 대기 중: {act}에서 활성화", "trail.done": "{coin} 트레일링으로 청산했습니다", "trail.gone": "포지션이 없어져 트레일링을 중지했습니다", "exec.errBusy": "다른 자동 실행(체이스/TWAP/트레일링)이 동작 중입니다", "rev.title": "리버스 확인", "rev.body": "{coin} 포지션 {size}를 시장가로 전량 청산하고, 같은 수량으로 반대 방향을 시장가로 엽니다.", "rev.confirm": "리버스하기", "rev.done": "리버스 완료", "rev.errClose": "청산 실패로 리버스를 중단했습니다({err})", "rev.errOpen": "청산은 완료됐지만 반대 주문이 실패했습니다({err})", "share.title": "PnL 공유", "share.save": "이미지 저장", "share.postX": "X에 공유", "share.note": "이미지를 저장한 뒤 X 게시물에 첨부하세요.", "share.pnl": "미실현 손익",
       "builder.approveBtn": "메인 지갑으로 승인",
       "builder.approved": "승인됨(상한 {pct}%)",
       "builder.notApproved": "미승인(현재 {cur}% / 필요 0.01%)",
@@ -8453,7 +8603,7 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "lev.label": "마진/레버리지",
       "lev.cross": "크로스",
       "lev.isolated": "격리",
-      "lev.setBtn": "레버리지 설정(Agent 서명)",
+      "lev.setBtn": "레버리지 설정",
       "lev.modeAria": "마진 모드(크로스/격리)",
       "lev.valueAria": "레버리지 배율",
       "lev.sliderAria": "레버리지(슬라이더)",
@@ -8499,8 +8649,8 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "info.margin": "필요 증거금(Margin Required)",
       "info.slippage": "슬리피지",
       "info.slippageVal": "시장가는 최대 5%까지 허용",
-      "order.placeBuy": "매수 주문(Agent 서명)",
-      "order.placeSell": "매도 주문(Agent 서명)",
+      "order.placeBuy": "매수 주문",
+      "order.placeSell": "매도 주문",
       "order.estimate": "예상 약 {usd} / 빌더 수수료(0.01%) 약 ${fee}",
       "pos.label": "현재 포지션: ",
       "pos.notConnected": "현재 포지션: 미연결",
@@ -9602,12 +9752,15 @@ window.COIN_LOGOS = {
      * 読み取り専用。接続中アカウントの建玉とトリガー注文を価格ラインで描く。
      * 銘柄切替・口座変化・価格ティック（PNL 再計算）に追随する。 */
     let posLines = [];
-    let posCache = null; // {coin, entry, szi, liq, lev, tpsl:[{px, kind}]}
+    let posLineObjs = []; // ドラッグ可能なライン: { line, drag:{kind, oid, px, order} }
+    let dragState = null; // ドラッグ中: { rec, startPx, curPx }
+    let posCache = null; // {coin, entry, szi, liq, lev, tpsl:[{px, kind}], drag:[{kind, oid, px, order}]}
     let posLastTitle = "";
     let posLastDraw = 0;
     function clearPosLines() {
       posLines.forEach((l) => { try { series.removePriceLine(l); } catch (e) {} });
       posLines = [];
+      posLineObjs = [];
     }
     function entryLineOpts(mark) {
       const c = posCache;
@@ -9625,21 +9778,38 @@ window.COIN_LOGOS = {
       };
     }
     function drawPosLines() {
+      if (dragState) return; // ドラッグ中は再描画で掴んでいるラインを壊さない
       clearPosLines();
       const c = posCache;
       if (!c || !S.market || c.coin !== S.market.coin) { posLastTitle = ""; return; }
       const eOpts = entryLineOpts(S.lastPrice || c.entry);
       posLines.push(series.createPriceLine(eOpts));
       posLastTitle = eOpts.title;
-      for (const o of c.tpsl) {
-        posLines.push(series.createPriceLine({
-          price: o.px,
-          color: o.kind === "tp" ? "#1ec86b" : "#ff4d67",
-          lineWidth: 1,
-          lineStyle: LightweightCharts.LineStyle.Dotted,
-          axisLabelVisible: true,
-          title: o.kind === "tp" ? "TP" : "SL",
-        }));
+      const dragList = (c.drag && c.drag.length) ? c.drag : (c.tpsl || []).map((o) => ({ kind: o.kind, px: o.px, order: null }));
+      for (const d of dragList) {
+        if (d.kind === "limit") {
+          const line = series.createPriceLine({
+            price: d.px,
+            color: "#5b8def",
+            lineWidth: 1,
+            lineStyle: LightweightCharts.LineStyle.Dotted,
+            axisLabelVisible: true,
+            title: t("drag.limit"),
+          });
+          posLines.push(line);
+          if (d.order) posLineObjs.push({ line, drag: d });
+        } else {
+          const line = series.createPriceLine({
+            price: d.px,
+            color: d.kind === "tp" ? "#1ec86b" : "#ff4d67",
+            lineWidth: 1,
+            lineStyle: LightweightCharts.LineStyle.Dotted,
+            axisLabelVisible: true,
+            title: d.kind === "tp" ? "TP" : "SL",
+          });
+          posLines.push(line);
+          if (d.order) posLineObjs.push({ line, drag: d });
+        }
       }
       if (c.liq > 0) {
         posLines.push(series.createPriceLine({
@@ -9666,11 +9836,24 @@ window.COIN_LOGOS = {
         if (!ap) { posCache = null; drawPosLines(); return; }
         const p = ap.position;
         const tpsl = [];
+        const drag = [];
         (orders || []).forEach((o) => {
-          if (!o || o.coin !== coin || !o.isTrigger) return;
-          const px = Number(o.triggerPx) || 0;
-          if (!(px > 0)) return;
-          tpsl.push({ px, kind: /take profit/i.test(String(o.orderType || "")) ? "tp" : "sl" });
+          if (!o || o.coin !== coin) return;
+          if (o.isTrigger) {
+            const px = Number(o.triggerPx) || 0;
+            if (!(px > 0)) return;
+            const ot = String(o.orderType || "");
+            let kind = /take profit/i.test(ot) ? "tp" : /stop/i.test(ot) ? "sl" : null;
+            if (!kind) { // 種別不明なトリガーは建玉との位置関係で推定する
+              kind = (Number(p.szi) > 0 ? px > Number(p.entryPx) : px < Number(p.entryPx)) ? "tp" : "sl";
+            }
+            tpsl.push({ px, kind });
+            drag.push({ kind, oid: o.oid, px, order: o });
+          } else if (/limit/i.test(String(o.orderType || ""))) {
+            const px = Number(o.limitPx) || 0;
+            if (!(px > 0)) return;
+            drag.push({ kind: "limit", oid: o.oid, px, order: o });
+          }
         });
         posCache = {
           coin,
@@ -9679,6 +9862,7 @@ window.COIN_LOGOS = {
           liq: Number(p.liquidationPx) || 0,
           lev: (p.leverage && Number(p.leverage.value)) || 1,
           tpsl,
+          drag,
         };
         if (!(posCache.entry > 0) || !posCache.szi) posCache = null;
         drawPosLines();
@@ -9699,6 +9883,119 @@ window.COIN_LOGOS = {
     // 検証用フック（描画中のライン本数とタイトルを返すだけ・操作には使わない）
     window.__chartLineCount = () => posLines.length;
     window.__chartLineTitles = () => posLines.map((l) => { try { const o = l.options(); return o.title + "@" + o.price; } catch (e) { return ""; } });
+
+    /* ---- ライン・ドラッグ（TP/SL・指値ラインを掴んで価格変更。公式の TradingView 操作感）
+     * ライン付近の pointerdown を capture で先取りし、チャートのパン/ズームを止めて
+     * ドラッグする。離した時点で確認モーダルを挟み、確定したら TermTrade 側の
+     * ブリッジ（指値=modify／トリガー=新規発注→旧取消）で変更する。 */
+    let dragPending = null;
+    const dragLabel = document.createElement("div");
+    dragLabel.style.cssText = "position:absolute; z-index:30; display:none; pointer-events:none; background:#141816; color:#e8ece9; border:1px solid #2a2f2c; border-radius:6px; padding:2px 8px; font-size:12px; font-weight:700;";
+    if (getComputedStyle(container).position === "static") container.style.position = "relative";
+    container.appendChild(dragLabel);
+    function moveDragLabel(ev) {
+      if (!dragState) return;
+      const rect = container.getBoundingClientRect();
+      const y = series.priceToCoordinate(dragState.curPx);
+      dragLabel.textContent = fmtPx(dragState.curPx);
+      dragLabel.style.left = Math.max(4, Math.min(rect.width - 96, ev.clientX - rect.left + 14)) + "px";
+      dragLabel.style.top = Math.max(2, (y == null ? 40 : y) - 30) + "px";
+    }
+    container.addEventListener("pointerdown", (ev) => {
+      if (dragState || !posLineObjs.length) return;
+      if (ev.button !== undefined && ev.button > 0) return;
+      const rect = container.getBoundingClientRect();
+      const y = ev.clientY - rect.top;
+      let best = null, bestDist = Infinity;
+      for (const rec of posLineObjs) {
+        const ly = series.priceToCoordinate(rec.drag.px);
+        if (ly == null) continue;
+        const d = Math.abs(ly - y);
+        if (d < bestDist) { bestDist = d; best = rec; }
+      }
+      if (!best || bestDist > (ev.pointerType === "touch" ? 24 : 14)) return;
+      ev.stopPropagation();
+      ev.preventDefault();
+      dragState = { rec: best, startPx: best.drag.px, curPx: best.drag.px };
+      try { chart.applyOptions({ handleScroll: false, handleScale: false }); } catch (e) {}
+      dragLabel.style.display = "";
+      moveDragLabel(ev);
+    }, true);
+    window.addEventListener("pointermove", (ev) => {
+      if (!dragState) return;
+      ev.preventDefault();
+      const rect = container.getBoundingClientRect();
+      const px = series.coordinateToPrice(ev.clientY - rect.top);
+      if (px == null || !(px > 0)) return;
+      dragState.curPx = px;
+      try { dragState.rec.line.applyOptions({ price: px }); } catch (e) {}
+      moveDragLabel(ev);
+    }, { passive: false });
+    function endDrag(commit) {
+      if (!dragState) return;
+      const st = dragState;
+      dragState = null;
+      dragLabel.style.display = "none";
+      try { chart.applyOptions({ handleScroll: true, handleScale: true }); } catch (e) {}
+      const changed = Math.abs(st.curPx - st.startPx) / st.startPx > 0.0001;
+      if (!commit || !changed) { drawPosLines(); return; }
+      dragPending = st;
+      const d = st.rec.drag;
+      const label = d.kind === "tp" ? "TP" : d.kind === "sl" ? "SL" : t("drag.limit");
+      $("dragBody").textContent = t("drag.body", { label, old: fmtPx(st.startPx), new: fmtPx(st.curPx) });
+      setDragStatus("", null);
+      $("dragDialog").classList.add("open");
+    }
+    window.addEventListener("pointerup", () => endDrag(true));
+    window.addEventListener("pointercancel", () => endDrag(false));
+    function setDragStatus(text, ok) {
+      const el = $("dragStatus");
+      if (!el) return;
+      el.textContent = text || "";
+      el.className = ok === true ? "ok" : ok === false ? "ng" : "";
+    }
+    function hideDragDialog() {
+      const d = $("dragDialog");
+      if (d) d.classList.remove("open");
+      if (dragPending) { dragPending = null; drawPosLines(); }
+    }
+    async function executeDragMove() {
+      const st = dragPending;
+      if (!st || !posCache) return;
+      const d = st.rec.drag;
+      if (!window.TermTrade || (!window.TermTrade.moveLimitOrder && !window.TermTrade.moveTriggerOrder)) {
+        setDragStatus(t("drag.failed", { err: "unavailable" }), false);
+        dragPending = null;
+        drawPosLines();
+        return;
+      }
+      const btn = $("btnDragConfirm");
+      btn.disabled = true;
+      setDragStatus(t("common.sending"), null);
+      let r;
+      if (d.kind === "limit") r = await window.TermTrade.moveLimitOrder(posCache.coin, d.order, st.curPx);
+      else r = await window.TermTrade.moveTriggerOrder(posCache.coin, d.order, d.kind, st.curPx);
+      btn.disabled = false;
+      dragPending = null;
+      if (r && r.ok) {
+        setDragStatus(r.cancelFailed ? t("drag.bothNote") : t("drag.done"), true);
+        Bus.emit("accountChanged");
+        setTimeout(() => { $("dragDialog").classList.remove("open"); refreshPosLines(); }, 900);
+      } else {
+        setDragStatus(t("drag.failed", { err: (r && r.msg) || "" }), false);
+        drawPosLines(); // 元のライン表示に戻す（注文自体は元のまま）
+      }
+    }
+    if ($("btnDragConfirm")) $("btnDragConfirm").addEventListener("click", executeDragMove);
+    if ($("btnDragCancel")) $("btnDragCancel").addEventListener("click", hideDragDialog);
+    if ($("btnDragX")) $("btnDragX").addEventListener("click", hideDragDialog);
+    if ($("dragDialog")) $("dragDialog").addEventListener("click", (ev) => {
+      if (ev.target === $("dragDialog")) hideDragDialog();
+    });
+    // 検証用フック（ドラッグ可能なライン数）
+    window.__dragLineCount = () => posLineObjs.length;
+    window.__priceToCoord = (px) => series.priceToCoordinate(px);
+    window.__coordToPrice = (y) => series.coordinateToPrice(y);
 
     /* ---- 時間足ボタンの表示カスタマイズ（localStorage: hiraki-tfs） ---- */
     const ALL_TFS = [
@@ -9817,6 +10114,38 @@ window.COIN_LOGOS = {
       if (lastBookData) render(lastBookData);
     });
 
+    /* ---- 板タップ → 発注フォームへ価格反映（公式HLと同じ挙動。買い・売り両側／中央値も可） ---- */
+    let lastMid = 0;
+    function applyBookPrice(px) {
+      const v = Number(px);
+      if (!isFinite(v) || v <= 0) return;
+      const clean = Number(v.toFixed(8));
+      const typeEl = $("inputType"), limitEl = $("inputLimitPx"), trigEl = $("inputTriggerPx");
+      if (!typeEl || !limitEl) return;
+      const ty = typeEl.value;
+      if (ty === "market" || ty === "twap") {
+        // 成行/TWAP のままでは価格が無意味になるので、指値に切り替えてから入れる
+        typeEl.value = "limit";
+        typeEl.dispatchEvent(new Event("change", { bubbles: true }));
+        limitEl.value = String(clean);
+        limitEl.dispatchEvent(new Event("input", { bubbles: true }));
+      } else if (ty === "limit" || ty === "stopLimit") {
+        limitEl.value = String(clean);
+        limitEl.dispatchEvent(new Event("input", { bubbles: true }));
+      } else if (ty === "stopMarket" && trigEl) {
+        trigEl.value = String(clean);
+        trigEl.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+      // maker はタッチ価格で自動発注する方式のため価格欄は使わない（何もしない）
+    }
+    function onBookClick(ev) {
+      const row = ev.target.closest("[data-book-px]");
+      if (row) applyBookPrice(row.getAttribute("data-book-px"));
+    }
+    asksEl.addEventListener("click", onBookClick);
+    bidsEl.addEventListener("click", onBookClick);
+    if (midEl) midEl.addEventListener("click", () => { if (lastMid > 0) applyBookPrice(lastMid); });
+
     function rows(levels, isAsk) {
       let cum = 0;
       const arr = levels.map((lv) => {
@@ -9826,7 +10155,7 @@ window.COIN_LOGOS = {
       const maxCum = arr.length ? arr[arr.length - 1].cum : 1;
       return arr.map((r) => {
         const w = Math.max(2, (r.cum / maxCum) * 100);
-        return '<div class="row"><div class="depth" style="width:' + w + '%"></div>' +
+        return '<div class="row" data-book-px="' + String(Number(r.px.toFixed(8))) + '"><div class="depth" style="width:' + w + '%"></div>' +
           '<span class="' + (isAsk ? "px-a" : "px-b") + '">' + fmtPx(r.px) + "</span>" +
           "<span>" + r.sz.toLocaleString("en-US", { maximumFractionDigits: 4 }) + "</span>" +
           "<span>" + r.cum.toLocaleString("en-US", { maximumFractionDigits: 2 }) + "</span></div>";
@@ -9848,7 +10177,7 @@ window.COIN_LOGOS = {
         const mid = (Number(rawAsks[0].px) + Number(rawBids[0].px)) / 2;
         // 中央値の主表示は直近の変動方向の色（上がれば緑・下がれば赤、同値は前の色を維持）
         if (prevMid > 0 && mid !== prevMid) midColor = mid > prevMid ? "var(--bid)" : "var(--ask)";
-        if (mid > 0) prevMid = mid;
+        if (mid > 0) { prevMid = mid; lastMid = mid; }
         const spTxt = t("book.spread", { v: fmtPx(sp) + (mid > 0 ? " (" + ((sp / mid) * 100).toFixed(3) + "%)" : "") });
         if (spreadEl) spreadEl.textContent = spTxt;
         if (midEl) midEl.innerHTML = '<span class="bm-px"' + (midColor ? ' style="color:' + midColor + '"' : "") + ">" + fmtPx(mid) + '</span><br><span class="bm-sp">' + spTxt + "</span>";
@@ -9934,7 +10263,7 @@ window.COIN_LOGOS = {
    * 取消は口座パネルからも使うため TermTrade.cancelOrder として公開する
    * （口座パネル側は存在チェックをしてから呼ぶので、本パネルを外しても壊れない）。
    * ================================================================ */
-  const TermTrade = { cancelOrder: null, openCloseDialog: null };
+  const TermTrade = { cancelOrder: null, openCloseDialog: null, openReverse: null, openTrailing: null, openShare: null, openTpslEdit: null };
   window.TermTrade = TermTrade;
 
   function initOrderPanel() {
@@ -10176,6 +10505,20 @@ window.COIN_LOGOS = {
       } catch (e) { return false; }
     }
 
+    // WalletConnect v2 のセッションが端末内に残っているかの痕跡確認（enable() を安全に呼ぶための判定）
+    function wcHasStoredSession() {
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i) || "";
+          if (/^wc@2:/.test(k) && /session/i.test(k)) {
+            const v = localStorage.getItem(k) || "";
+            if (/0x[0-9a-fA-F]{40}/.test(v)) return true;
+          }
+        }
+      } catch (e) { /* 読めなければ痕跡なしとして扱う */ }
+      return false;
+    }
+
     // 署名を一切求めずに接続状態だけを復元する（connectWith の後半に相当する処理）
     async function applyRestoredConnection(w, addr) {
       S.rawProvider = w.provider;
@@ -10201,38 +10544,71 @@ window.COIN_LOGOS = {
       if (!rec || !rec.address || rec.network !== cfg.network || S.mainAddress) return;
       if (rec.method === "walletconnect") {
         try {
-          const p = await getWcProvider();
-          const accts = (p.accounts || []).map((a) => String(a).toLowerCase());
-          // 既存セッションがある時だけ復帰する（無ければ QR を勝手に開かない）
-          if (p.session && accts.indexOf(String(rec.address).toLowerCase()) >= 0) {
+          const p = await getWcProvider(); // init 完了を待ってから判定する（レース回避）
+          const wantLc = String(rec.address).toLowerCase();
+          const readAccts = () => (p.accounts || []).map((a) => String(a).toLowerCase());
+          // init 直後はセッション復元が遅れて届くことがあるため、短時間ポーリングで出現を待つ
+          for (let i = 0; i < 16 && !p.session && readAccts().indexOf(wantLc) < 0; i++) {
+            await new Promise((r) => setTimeout(r, 300));
+          }
+          let accts = readAccts();
+          if (accts.indexOf(wantLc) < 0) {
+            try {
+              const viaReq = await p.request({ method: "eth_accounts" });
+              if (Array.isArray(viaReq) && viaReq.length) accts = viaReq.map((a) => String(a).toLowerCase());
+            } catch (e) { /* 取れなければ次の手段へ */ }
+          }
+          // セッションの痕跡がある場合に限って enable() でサイレントに再有効化する。
+          // 手動接続フローでもセッション復元は enable() が担っている（復帰の本命経路）。
+          // 痕跡が無い状態で enable() を呼ぶと QR モーダルが出てしまうため、その場合は呼ばない。
+          if (accts.indexOf(wantLc) < 0 && (p.session || wcHasStoredSession())) {
+            try {
+              const en = await p.enable();
+              if (Array.isArray(en) && en.length) accts = en.map((a) => String(a).toLowerCase());
+            } catch (e) { /* 再有効化できなければ未接続のままにする */ }
+            if (accts.indexOf(wantLc) < 0) accts = readAccts();
+            if (accts.indexOf(wantLc) < 0) {
+              try {
+                const viaReq2 = await p.request({ method: "eth_accounts" });
+                if (Array.isArray(viaReq2) && viaReq2.length) accts = viaReq2.map((a) => String(a).toLowerCase());
+              } catch (e) { /* 諦める */ }
+            }
+          }
+          if (accts.indexOf(wantLc) >= 0) {
             await applyRestoredConnection({ name: "WalletConnect", provider: p }, rec.address);
           }
         } catch (e) { log("WalletConnect セッションの復帰に失敗: " + e.message); }
         return;
       }
-      // injected: ウォレット側で接続許可済みの時だけ、ポップアップなしで復帰できる
-      requestWalletAnnouncements();
-      detectLegacyWallets();
-      for (let i = 0; i < 12 && !detectedWallets.length; i++) {
-        await new Promise((r) => setTimeout(r, 150));
+      // injected: ウォレット側で接続許可済みの時だけ、ポップアップなしで復帰できる。
+      // モバイルウォレットは provider の注入がページ読み込みより遅れることがあるため、
+      // EIP-6963 の告知を繰り返し要求しながら数秒間ポーリングし、eth_accounts も複数回試す
+      // （初期化直後は空配列が返るウォレットがあるため）。アカウント一覧のどこかに
+      // 保存アドレスがあれば復帰する。復帰できなくても保存は消さない
+      // （ウォレットがロック中などの可能性があるため）。ポップアップは一切出さない。
+      const want = String(rec.address).toLowerCase();
+      const deadline = Date.now() + 6000;
+      while (Date.now() < deadline && !S.mainAddress) {
+        requestWalletAnnouncements();
+        detectLegacyWallets();
+        const ordered = detectedWallets.slice().sort((a, b) => {
+          const am = (rec.uuid && a.uuid === rec.uuid) || a.name === rec.walletName ? 0 : 1;
+          const bm = (rec.uuid && b.uuid === rec.uuid) || b.name === rec.walletName ? 0 : 1;
+          return am - bm;
+        });
+        for (const w of ordered) {
+          try {
+            const accts = await w.provider.request({ method: "eth_accounts" });
+            const hit = (Array.isArray(accts) ? accts : []).map((a) => String(a))
+              .find((a) => a.toLowerCase() === want);
+            if (hit) {
+              await applyRestoredConnection(w, hit);
+              return;
+            }
+          } catch (e) { /* このウォレットでは復帰できない。次を試す */ }
+        }
+        await new Promise((r) => setTimeout(r, 400));
       }
-      // 保存したウォレットを優先しつつ、検出済みの全ウォレットで許可済みアカウントを確認する
-      const ordered = detectedWallets.slice().sort((a, b) => {
-        const am = (rec.uuid && a.uuid === rec.uuid) || a.name === rec.walletName ? 0 : 1;
-        const bm = (rec.uuid && b.uuid === rec.uuid) || b.name === rec.walletName ? 0 : 1;
-        return am - bm;
-      });
-      for (const w of ordered) {
-        try {
-          const accts = await w.provider.request({ method: "eth_accounts" });
-          const a0 = Array.isArray(accts) && accts[0] ? String(accts[0]) : "";
-          if (a0 && a0.toLowerCase() === String(rec.address).toLowerCase()) {
-            await applyRestoredConnection(w, a0);
-            return;
-          }
-        } catch (e) { /* このウォレットでは復帰できない。次を試す */ }
-      }
-      // 復帰できなくても保存は消さない（ウォレットがロック中などの可能性があるため）
     }
 
     // 明示的な切断: 保存情報を消してから、既存の流儀どおりリロードで初期化する
@@ -10358,6 +10734,8 @@ window.COIN_LOGOS = {
     function updateGuide(agentOk) {
       const title = $("guideTitle"), text = $("guideText");
       if (!title || !text) return;
+      const gb = $("guideBox");
+      if (gb) gb.classList.remove("is-done"); // 完了状態の時だけ付け直す（モバイルでは完了ガイドを隠す）
       // 未接続なら発注パネルを畳む（モバイルCSSが .nc を見てフォーム本体を隠す。PCでは無効）
       const op = document.querySelector('[data-panel="order"]');
       if (op) op.classList.toggle("nc", !S.mainAddress);
@@ -10386,6 +10764,7 @@ window.COIN_LOGOS = {
         return;
       }
       setTechDetails(false); // 完了後は技術詳細を畳んでサマリだけにする
+      if (gb) gb.classList.add("is-done");
       title.textContent = t("guide.doneTitle");
       text.textContent = t("guide.doneText");
     }
@@ -10715,7 +11094,7 @@ window.COIN_LOGOS = {
     window.__execState = () => {
       if (!exec.kind) return { kind: null };
       const st = exec.state || {};
-      return { kind: exec.kind, oid: st.oid || null, px: st.px || null, repegs: st.repegs || 0, remaining: st.remaining || null, done: st.done || 0, total: st.slices || 0 };
+      return { kind: exec.kind, oid: st.oid || null, px: st.px || null, repegs: st.repegs || 0, remaining: st.remaining || null, done: st.done || 0, total: st.slices || 0, best: st.best || null, activated: !!st.activated, coin: st.coin || null };
     };
 
     function setExecStatus(text) {
@@ -10804,6 +11183,7 @@ window.COIN_LOGOS = {
       setOrderResult(t("order.limitPlaced"), true);
       Bus.emit("accountChanged");
       if ($("inputChase") && $("inputChase").checked) {
+        if (exec.kind) { setOrderResult(t("exec.errBusy"), false); return; }
         startChase({ m: c.m, meta: c.meta, isBuy: c.isBuy, reduceOnly: c.reduceOnly, oid: s0.resting.oid, px, remaining: c.sz, repegs: 0 });
       }
     }
@@ -10901,6 +11281,7 @@ window.COIN_LOGOS = {
 
     /* ---- TWAP: 総数量を等分し、子注文（成行IOC）を間隔を空けて順次発注する ---- */
     async function startTwap(c) {
+      if (exec.kind) { setOrderResult(t("exec.errBusy"), false); return; }
       const slices = Math.floor(Number(($("inputTwapSlices") || {}).value));
       const interval = Math.floor(Number(($("inputTwapInterval") || {}).value));
       if (!(slices >= 2 && slices <= 50)) { setOrderResult(t("exec.errSlices"), false); return; }
@@ -11136,6 +11517,61 @@ window.COIN_LOGOS = {
     };
 
     /* ================================================================
+     * チャートのライン・ドラッグからの価格変更ブリッジ
+     * - 指値注文: HL の modify アクションで oid を保ったまま価格を差し替える
+     * - トリガー（TP/SL）: 先に新しいトリガーを発注し、成功したら古いものを
+     *   取り消す（失敗しても元の注文が残る安全な順序。SL が消えたままにしない）
+     * ================================================================ */
+    TermTrade.moveLimitOrder = async function (coin, o, newPx) {
+      const m = S.markets.find((x) => x.coin === coin && x.tradable);
+      if (!m || !S.agentWallet) return { ok: false, msg: t("order.errAgentMissing") };
+      try {
+        const wire = HLSigning.buildOrderWire({
+          asset: m.asset, isBuy: o.side === "B",
+          limitPx: HLSigning.roundPrice(newPx, m.szDecimals),
+          sz: HLSigning.roundSize(Number(o.sz), m.szDecimals),
+          reduceOnly: !!o.reduceOnly,
+          orderType: { limit: { tif: o.tif || "Gtc" } },
+        });
+        const action = { type: "modify", oid: Number(o.oid), order: wire };
+        const nonce = Date.now();
+        const sig = await HLSigning.signL1Action(S.agentWallet, action, null, nonce, null, HLClient.net().isMainnet);
+        const res = await HLClient.exchange(action, nonce, sig);
+        const s0 = firstStatus(res);
+        if (s0.error) return { ok: false, msg: s0.error };
+        return { ok: true };
+      } catch (e) { return { ok: false, msg: friendlyError(e, "modify") }; }
+    };
+    TermTrade.moveTriggerOrder = async function (coin, o, kind, newPx) {
+      const m = S.markets.find((x) => x.coin === coin && x.tradable);
+      if (!m || !S.agentWallet) return { ok: false, msg: t("order.errAgentMissing") };
+      try {
+        const isBuy = o.side === "B";
+        const isMarket = /market/i.test(String(o.orderType || ""));
+        const triggerPx = HLSigning.roundPrice(newPx, m.szDecimals);
+        let limitPx;
+        if (isMarket) {
+          limitPx = HLSigning.roundPrice(triggerPx * (isBuy ? 1.05 : 0.95), m.szDecimals);
+        } else {
+          const oldTrig = Number(o.triggerPx), oldLim = Number(o.limitPx);
+          const ratio = oldTrig > 0 && oldLim > 0 ? oldLim / oldTrig : 1;
+          limitPx = HLSigning.roundPrice(triggerPx * ratio, m.szDecimals);
+        }
+        const wire = HLSigning.buildOrderWire({
+          asset: m.asset, isBuy, limitPx,
+          sz: HLSigning.roundSize(Number(o.sz), m.szDecimals),
+          reduceOnly: true,
+          orderType: { trigger: { isMarket, triggerPx, tpsl: kind } },
+        });
+        const res = await submitOrderAction([wire], o.isPositionTpsl ? "positionTpsl" : "na");
+        const s0 = firstStatus(res);
+        if (s0.error) return { ok: false, msg: s0.error }; // 古い注文はそのまま残る
+        const cancelled = await cancelOrderAndConfirm(coin, o.oid, 6000).catch(() => false);
+        return { ok: true, cancelFailed: !cancelled };
+      } catch (e) { return { ok: false, msg: friendlyError(e, "trigger") }; }
+    };
+
+    /* ================================================================
      * 決済モーダル（公式HLの Close と同じ形: 成行/指値タブ + 数量指定で部分決済可）
      * 口座パネルからは window.TermTrade.openCloseDialog(coin) 経由で開く。
      * ================================================================ */
@@ -11265,6 +11701,597 @@ window.COIN_LOGOS = {
       }
     }
 
+    /* ================================================================
+     * 建玉ユーティリティ（リバース／トレーリング／シェアで共用）
+     * ================================================================ */
+    async function fetchPosition(coin) {
+      const st = await HLClient.Info.clearinghouseState(S.mainAddress);
+      return (st.assetPositions || []).map((p) => p.position)
+        .find((p) => p.coin === coin && Number(p.szi) !== 0) || null;
+    }
+    async function fetchMark(coin, pos) {
+      let mark = pos && Math.abs(Number(pos.szi)) > 0 && Number(pos.positionValue) > 0
+        ? Number(pos.positionValue) / Math.abs(Number(pos.szi)) : 0;
+      try {
+        const mids = await HLClient.Info.allMids();
+        const md = Number(mids[coin]);
+        if (md > 0) mark = md;
+      } catch (e) { /* mid が取れなければ建玉価値からの概算を使う */ }
+      return mark;
+    }
+
+    /* ================================================================
+     * リバース（同サイズで成行決済＋反対側を成行で新規建て。確認モーダル付き）
+     * 建玉カード／PCテーブルから TermTrade.openReverse(coin) で開く。
+     * ================================================================ */
+    let revCtx = null;
+    let revBusy = false;
+    function setRevStatus(text, ok) {
+      const el = $("revStatus");
+      if (!el) return;
+      el.textContent = text || "";
+      el.className = ok === true ? "ok" : ok === false ? "ng" : "";
+    }
+    function hideReverseDialog() {
+      const d = $("revDialog");
+      if (d) d.classList.remove("open");
+      revCtx = null;
+    }
+    TermTrade.openReverse = async function (coin) {
+      const dlg = $("revDialog");
+      if (!dlg || !S.mainAddress) return;
+      const m = S.markets.find((x) => x.coin === coin && x.tradable);
+      if (!m) { log("リバース未対応の銘柄です: " + coin); return; }
+      try {
+        const pos = await fetchPosition(coin);
+        if (!pos) { log(coin + " の建玉がありません"); Bus.emit("accountChanged"); return; }
+        revCtx = { coin, market: m };
+        $("revPosInfo").innerHTML = t("pos.label") + ": <b>" + (Number(pos.szi) > 0 ? "LONG" : "SHORT") +
+          " " + fmtSize(Math.abs(Number(pos.szi))) + "</b> @ " + pos.entryPx;
+        $("revBody").textContent = t("rev.body", { coin, size: fmtSize(Math.abs(Number(pos.szi))) + " " + coin });
+        setRevStatus("", null);
+        dlg.classList.add("open");
+      } catch (e) { log("建玉の取得に失敗: " + e.message); }
+    };
+    async function executeReverse() {
+      if (revBusy || !revCtx) return;
+      const { coin, market: m } = revCtx;
+      if (S.builderFeeApproved < cfg.builderFeeTenthsBp) { setRevStatus(t("order.errBuilderShort"), false); return; }
+      if (!(await findRegisteredAgent().catch(() => null))) { setRevStatus(t("order.errAgentMissing"), false); return; }
+      revBusy = true;
+      const btn = $("btnDoReverse");
+      const prevText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = t("common.sending");
+      setRevStatus("", null);
+      try {
+        const pos = await fetchPosition(coin);
+        if (!pos) { setRevStatus(t("trail.gone"), false); return; }
+        const szi = Number(pos.szi);
+        const sz = HLSigning.roundSize(Math.abs(szi), m.szDecimals);
+        if (!(sz > 0)) { setRevStatus(t("close.errTooSmall"), false); return; }
+        const isBuy = szi < 0; // 決済方向と反対側への新規建て方向は同じ（ロング→ショートは売り、ショート→ロングは買い）
+        const mids1 = await HLClient.Info.allMids();
+        const mid1 = Number(mids1[coin]);
+        if (!mid1) { setRevStatus(t("close.errNoPrice"), false); return; }
+        const closePx = HLSigning.roundPrice(mid1 * (isBuy ? 1.05 : 0.95), m.szDecimals);
+        const closeWire = HLSigning.buildOrderWire({
+          asset: m.asset, isBuy, limitPx: closePx, sz, reduceOnly: true,
+          orderType: { limit: { tif: "Ioc" } },
+        });
+        log("リバース決済: " + coin + " " + (isBuy ? "買い" : "売り") + " " + sz + " @ " + closePx + " (IOC, reduceOnly)");
+        const res1 = await submitOrderAction([closeWire], "na");
+        const s1 = firstStatus(res1);
+        if (s1.error) { setRevStatus(t("rev.errClose", { err: s1.error }), false); return; }
+        const filledSz = s1.filled ? Number(s1.filled.totalSz) : sz;
+        const openSz = HLSigning.roundSize(Math.min(filledSz, sz), m.szDecimals);
+        if (!(openSz > 0)) { setRevStatus(t("rev.errClose", { err: "no fill" }), false); return; }
+        const mids2 = await HLClient.Info.allMids();
+        const mid2 = Number(mids2[coin]) || mid1;
+        const openPx = HLSigning.roundPrice(mid2 * (isBuy ? 1.05 : 0.95), m.szDecimals);
+        const openWire = HLSigning.buildOrderWire({
+          asset: m.asset, isBuy, limitPx: openPx, sz: openSz, reduceOnly: false,
+          orderType: { limit: { tif: "Ioc" } },
+        });
+        log("リバース新規: " + coin + " " + (isBuy ? "買い" : "売り") + " " + openSz + " @ " + openPx + " (IOC)");
+        const res2 = await submitOrderAction([openWire], "na");
+        const s2 = firstStatus(res2);
+        if (s2.error) {
+          setRevStatus(t("rev.errOpen", { err: s2.error }), false);
+          Bus.emit("accountChanged");
+          return;
+        }
+        log("リバース完了: " + coin + " " + openSz);
+        hideReverseDialog();
+        setOrderResult(t("rev.done"), true);
+        Bus.emit("accountChanged");
+        refreshPosContext();
+      } catch (e) {
+        setRevStatus(e.message, false);
+        log("リバース失敗: " + e.message);
+      } finally {
+        revBusy = false;
+        btn.disabled = false;
+        btn.textContent = prevText;
+      }
+    }
+
+    /* ================================================================
+     * トレーリングストップ（クライアントサイド実行。HL にネイティブのトレーリング種別は無い）
+     * 最良価格から設定幅（% または価格幅）だけ押し戻したら成行（IOC・reduceOnly）で決済する。
+     * exec エンジン共用のため、ページを閉じる／銘柄切替（coinChanged の stopExec）／
+     * 停止ボタンで確実に止まる。サーバー実行ではない（モーダルにも明記）。
+     * ================================================================ */
+    const TRAIL_POLL_MS = 2500;
+    let trailCtx = null;
+    function setTrailStatus(text, ok) {
+      const el = $("trailStatus");
+      if (!el) return;
+      el.textContent = text || "";
+      el.className = ok === true ? "ok" : ok === false ? "ng" : "";
+    }
+    function hideTrailDialog() {
+      const d = $("trailDialog");
+      if (d) d.classList.remove("open");
+      trailCtx = null;
+    }
+    function syncTrailSizeLabel() {
+      if (!trailCtx) return;
+      const pct = Number(($("trailSizePct") || {}).value) || 100;
+      const sz = Math.abs(trailCtx.szi) * pct / 100;
+      const el = $("trailSizeLabel");
+      if (el) el.textContent = pct + "% (" + fmtSize(sz) + " " + trailCtx.coin + ")";
+    }
+    TermTrade.openTrailing = async function (coin) {
+      const dlg = $("trailDialog");
+      if (!dlg || !S.mainAddress) return;
+      const m = S.markets.find((x) => x.coin === coin && x.tradable);
+      if (!m) { log("トレーリング未対応の銘柄です: " + coin); return; }
+      try {
+        const pos = await fetchPosition(coin);
+        if (!pos) { log(coin + " の建玉がありません"); Bus.emit("accountChanged"); return; }
+        const szi = Number(pos.szi);
+        const mark = await fetchMark(coin, pos);
+        trailCtx = { coin, market: m, szi };
+        $("trailTitle").textContent = t("trail.title") + " — " + coin;
+        const row = (k, v) => '<div><span>' + k + '</span><b>' + v + "</b></div>";
+        $("trailSum").innerHTML =
+          row(t("pos2.market"), coin) +
+          row(t("pos2.position"), (szi > 0 ? "LONG" : "SHORT") + " " + fmtSize(Math.abs(szi)) + " " + coin) +
+          row(t("pos2.entry"), fmtSigPx(pos.entryPx)) +
+          row(t("pos2.mark"), mark > 0 ? fmtSigPx(mark) : "—") +
+          row(t("th.liqPx"), pos.liquidationPx ? fmtSigPx(pos.liquidationPx) : "—");
+        $("trailValue").value = "5";
+        $("trailUnit").value = "pct";
+        $("trailSizePct").value = "100";
+        syncTrailSizeLabel();
+        $("trailActToggle").checked = false;
+        $("trailActWrap").style.display = "none";
+        $("trailActPx").value = mark > 0 ? String(HLSigning.roundPrice(mark, m.szDecimals)) : "";
+        setTrailStatus("", null);
+        dlg.classList.add("open");
+      } catch (e) { log("建玉の取得に失敗: " + e.message); }
+    };
+    function confirmTrailing() {
+      if (!trailCtx) return;
+      if (exec.kind) { setTrailStatus(t("exec.errBusy"), false); return; }
+      if (S.builderFeeApproved < cfg.builderFeeTenthsBp) { setTrailStatus(t("order.errBuilderShort"), false); return; }
+      const value = Number($("trailValue").value);
+      if (!(value > 0)) { setTrailStatus(t("trail.errValue"), false); return; }
+      const unit = $("trailUnit").value === "usd" ? "usd" : "pct";
+      if (unit === "pct" && value >= 100) { setTrailStatus(t("trail.errValue"), false); return; }
+      let activation = 0;
+      if ($("trailActToggle").checked) {
+        activation = Number($("trailActPx").value);
+        if (!(activation > 0)) { setTrailStatus(t("trail.errAct"), false); return; }
+      }
+      const sizePct = Number($("trailSizePct").value) || 100;
+      const st = {
+        coin: trailCtx.coin, market: trailCtx.market, isLong: trailCtx.szi > 0,
+        sizeCoin: Math.abs(trailCtx.szi) * sizePct / 100,
+        unit, value, activation,
+        activated: !(activation > 0), best: 0, ticks: 0,
+      };
+      hideTrailDialog();
+      startTrailing(st);
+    }
+    function startTrailing(st) {
+      exec.kind = "trailing";
+      exec.state = st;
+      exec.stopRequested = false;
+      log("トレーリング開始: " + st.coin + " " + (st.isLong ? "LONG" : "SHORT") +
+        " 幅 " + st.value + (st.unit === "pct" ? "%" : "$") + " サイズ " + st.sizeCoin +
+        (st.activation ? " 有効化価格 " + st.activation : ""));
+      setExecStatus(st.activated
+        ? t("trail.active", { coin: st.coin, best: "—", trig: "—" })
+        : t("trail.waitAct", { coin: st.coin, act: st.activation }));
+      const tick = async () => {
+        if (exec.stopRequested || exec.kind !== "trailing") return;
+        try { await trailStep(st); }
+        catch (e) {
+          log("トレーリング失敗: " + e.message);
+          if (exec.kind === "trailing") { exec.kind = null; exec.state = null; setExecStatus(e.message); }
+          return;
+        }
+        if (exec.kind === "trailing" && !exec.stopRequested) exec.timer = setTimeout(tick, TRAIL_POLL_MS);
+      };
+      exec.timer = setTimeout(tick, TRAIL_POLL_MS);
+    }
+    async function trailStep(st) {
+      const mids = await HLClient.Info.allMids();
+      const mark = Number(mids[st.coin]);
+      if (!(mark > 0)) return;
+      st.ticks += 1;
+      if (!st.activated) {
+        if ((st.isLong && mark >= st.activation) || (!st.isLong && mark <= st.activation)) {
+          st.activated = true;
+          st.best = mark;
+          log("トレーリング有効化: " + st.coin + " @ " + mark);
+        } else {
+          setExecStatus(t("trail.waitAct", { coin: st.coin, act: st.activation }));
+          return;
+        }
+      }
+      st.best = st.best <= 0 ? mark : (st.isLong ? Math.max(st.best, mark) : Math.min(st.best, mark));
+      const trig = st.unit === "pct"
+        ? st.best * (st.isLong ? 1 - st.value / 100 : 1 + st.value / 100)
+        : st.best + (st.isLong ? -st.value : st.value);
+      // 建玉が消えていたら停止する（約10秒に1回だけ確認する）
+      if (st.ticks % 4 === 1) {
+        const pos = await fetchPosition(st.coin).catch(() => null);
+        if (!pos) {
+          exec.kind = null; exec.state = null;
+          setExecStatus(t("trail.gone"));
+          log("トレーリング停止: 建玉なし " + st.coin);
+          return;
+        }
+      }
+      const hit = st.isLong ? mark <= trig : mark >= trig;
+      if (!hit) {
+        setExecStatus(t("trail.active", { coin: st.coin, best: fmtSigPx(st.best), trig: fmtSigPx(trig) }));
+        return;
+      }
+      // トリガー到達: 現在の建玉の範囲内で成行決済する
+      const pos = await fetchPosition(st.coin);
+      exec.kind = null; exec.state = null;
+      if (!pos) { setExecStatus(t("trail.gone")); return; }
+      const sz = HLSigning.roundSize(Math.min(st.sizeCoin, Math.abs(Number(pos.szi))), st.market.szDecimals);
+      if (!(sz > 0) || sz * mark < 10) { setExecStatus(t("trail.gone")); return; }
+      const isBuy = !st.isLong;
+      const px = HLSigning.roundPrice(mark * (isBuy ? 1.05 : 0.95), st.market.szDecimals);
+      const wire = HLSigning.buildOrderWire({
+        asset: st.market.asset, isBuy, limitPx: px, sz, reduceOnly: true,
+        orderType: { limit: { tif: "Ioc" } },
+      });
+      log("トレーリング決済: " + st.coin + " " + sz + " @ " + px + "（最良 " + st.best + " / ライン " + trig + "）");
+      const res = await submitOrderAction([wire], "na");
+      const s0 = firstStatus(res);
+      if (s0.error) { setExecStatus(s0.error); log("トレーリング決済エラー: " + s0.error); return; }
+      setExecStatus(t("trail.done", { coin: st.coin }));
+      setOrderResult(t("trail.done", { coin: st.coin }), true);
+      Bus.emit("accountChanged");
+    }
+
+    /* ================================================================
+     * PnLシェアカード（canvas 生成。公式HLのシェア画像と同じ形）
+     * 投稿先 URL とリファラルコードは SHARE_CFG に集約し、コード作成後は
+     * refCode を入れるだけでフッター表記が差し替わる設計にする。
+     * 公式の猫ステッカー等の HL の IP は使わず、自社ロゴ（尾びれ）で代替する。
+     * ================================================================ */
+    /* ================================================================
+     * 建玉 TP/SL 編集（公式の TP/SL for Position モーダル準拠）
+     * 既存の建玉 TP/SL（isPositionTpsl のトリガー注文）を表示し、
+     * Confirm で「既存をキャンセル → 新規を positionTpsl で発注」する。
+     * 価格・利益$・変化率% は建値と数量から相互換算する。
+     * ================================================================ */
+    let tpslCtx = null; // { coin, isLong, szi, entry, mark, tpOrder, slOrder }
+    function setTpslStatus(text, ok) {
+      const el = $("tpslStatus");
+      if (!el) return;
+      el.textContent = text || "";
+      el.className = "status" + (ok === true ? " ok" : ok === false ? " ng" : "");
+    }
+    function tpslAmt() {
+      if (!tpslCtx) return 0;
+      if ($("tpslAmtToggle") && $("tpslAmtToggle").checked) {
+        const v = parseFloat($("tpslAmtInput").value);
+        if (isFinite(v) && v > 0) return Math.min(v, Math.abs(tpslCtx.szi));
+      }
+      return Math.abs(tpslCtx.szi);
+    }
+    // side: "tp" | "sl"。3つの入力欄（価格・$・%）を from の起点で相互換算する
+    function tpslSync(side, from) {
+      if (!tpslCtx) return;
+      const s = tpslCtx.isLong ? 1 : -1;
+      const entry = tpslCtx.entry, amt = tpslAmt();
+      const pxEl = $(side + "PxInput"), usdEl = $(side === "tp" ? "tpGainInput" : "slLossInput"), pctEl = $(side + "PctInput");
+      let px = NaN;
+      if (from === "px") px = parseFloat(pxEl.value);
+      else if (from === "usd") { const v = parseFloat(usdEl.value); if (isFinite(v) && amt > 0) px = entry + (s * v) / amt; }
+      else if (from === "pct") { const v = parseFloat(pctEl.value); if (isFinite(v)) px = entry * (1 + (s * v) / 100); }
+      if (!isFinite(px) || px <= 0 || !(amt > 0) || !(entry > 0)) {
+        if (from !== "usd") usdEl.value = "";
+        if (from !== "pct") pctEl.value = "";
+        return;
+      }
+      if (from !== "px") pxEl.value = String(Math.round(px * 1e6) / 1e6);
+      const pnl = s * (px - entry) * amt;
+      if (from !== "usd") usdEl.value = pnl.toFixed(2);
+      if (from !== "pct") pctEl.value = (s * (px / entry - 1) * 100).toFixed(2);
+    }
+    function tpslExpectedText(side, order) {
+      if (!tpslCtx || !order) return "";
+      const px = parseFloat(order.triggerPx);
+      if (!isFinite(px)) return "";
+      const s = tpslCtx.isLong ? 1 : -1;
+      const pnl = s * (px - tpslCtx.entry) * Math.abs(tpslCtx.szi);
+      const label = side === "tp" ? t("tpsledit.expectedProfit") : t("tpsledit.expectedLoss");
+      return label + ": " + (pnl >= 0 ? "+$" : "-$") + fmtNum(Math.abs(pnl)) + " USDC";
+    }
+    async function refreshTpslModal(coin) {
+      const pos = await fetchPosition(coin);
+      if (!pos) { $("tpslDialog").classList.remove("open"); return; }
+      const mark = await fetchMark(coin, pos);
+      let orders = [];
+      try { orders = await HLClient.Info.openOrders(S.mainAddress) || []; } catch (e) { /* 既存TP/SLが取れなくても編集は開く */ }
+      const isLong = Number(pos.szi) > 0;
+      let tpOrder = null, slOrder = null;
+      for (const o of orders) {
+        if (!o || o.coin !== coin || !o.isTrigger || !o.isPositionTpsl) continue;
+        const ot = String(o.orderType || "");
+        if (/take profit/i.test(ot)) tpOrder = tpOrder || o;
+        else if (/stop/i.test(ot)) slOrder = slOrder || o;
+      }
+      if (!tpOrder || !slOrder) {
+        for (const o of orders) {
+          if (!o || o.coin !== coin || !o.isTrigger || !o.isPositionTpsl || o === tpOrder || o === slOrder) continue;
+          const px = parseFloat(o.triggerPx);
+          if (!isFinite(px)) continue;
+          const isTpSide = isLong ? px > Number(pos.entryPx) : px < Number(pos.entryPx);
+          if (isTpSide && !tpOrder) tpOrder = o;
+          if (!isTpSide && !slOrder) slOrder = o;
+        }
+      }
+      tpslCtx = { coin, isLong, szi: Number(pos.szi), entry: Number(pos.entryPx), mark, tpOrder, slOrder };
+      $("tpslSum").innerHTML =
+        '<div class="sumrow"><span>' + t("close.market") + "</span><b>" + coin + "-PERP</b></div>" +
+        '<div class="sumrow"><span>' + t("pos2.position") + "</span><b>" + fmtNum(Math.abs(Number(pos.szi))) + " " + coin + "</b></div>" +
+        '<div class="sumrow"><span>' + t("close.entry") + "</span><b>" + fmtPx(Number(pos.entryPx)) + "</b></div>" +
+        '<div class="sumrow"><span>' + t("close.mark") + "</span><b>" + fmtPx(mark) + "</b></div>";
+      const fillSide = (side, order) => {
+        const row = $(side + "CurRow");
+        if (order) {
+          row.style.display = "";
+          const px = parseFloat(order.triggerPx);
+          const above = isLong ? side === "tp" : side === "sl";
+          $(side + "CurText").textContent = t(above ? "tpsledit.priceAbove" : "tpsledit.priceBelow", { px: fmtPx(px) });
+          $(side + "Expected").textContent = tpslExpectedText(side, order);
+          $(side + "PxInput").value = String(px);
+        } else {
+          row.style.display = "none";
+          $(side + "PxInput").value = "";
+        }
+        tpslSync(side, "px");
+      };
+      fillSide("tp", tpOrder);
+      fillSide("sl", slOrder);
+      $("tpslAmtToggle").checked = false;
+      $("tpslAmtWrap").style.display = "none";
+      $("tpslAmtInput").value = String(Math.abs(Number(pos.szi)));
+      $("tpslLimitToggle").checked = false;
+      $("tpslLimitWrap").style.display = "none";
+      $("tpLimitInput").value = "";
+      $("slLimitInput").value = "";
+      setTpslStatus("", true);
+    }
+    TermTrade.openTpslEdit = async function (coin) {
+      if (!S.mainAddress) return;
+      $("tpslEditTitle").textContent = t("tpsledit.title");
+      $("btnTpCancel").textContent = t("common.cancel");
+      $("btnSlCancel").textContent = t("common.cancel");
+      $("tpslDialog").classList.add("open");
+      await refreshTpslModal(coin);
+    };
+    async function cancelTpslSide(side) {
+      if (!tpslCtx) return;
+      const order = side === "tp" ? tpslCtx.tpOrder : tpslCtx.slOrder;
+      if (!order) return;
+      await TermTrade.cancelOrder(tpslCtx.coin, order.oid);
+      setTpslStatus(t("tpsledit.done"), true);
+      await sleep(600);
+      await refreshTpslModal(tpslCtx.coin);
+    }
+    async function confirmTpslEdit() {
+      if (!tpslCtx) return;
+      if (!S.mainAddress) { setTpslStatus(t("order.notConnected"), false); return; }
+      if (!(await findRegisteredAgent().catch(() => null))) { setTpslStatus(t("order.errAgentMissing"), false); return; }
+      const coin = tpslCtx.coin, isLong = tpslCtx.isLong;
+      const m = S.markets.find((x) => x.coin === coin && x.tradable);
+      if (!m) { setTpslStatus(t("order.errUnsupported"), false); return; }
+      const amt = tpslAmt();
+      if (!(amt > 0)) { setTpslStatus(t("tpsledit.errPx"), false); return; }
+      const sides = [
+        { kind: "tp", raw: $("tpPxInput").value, px: parseFloat($("tpPxInput").value), old: tpslCtx.tpOrder, limitPx: parseFloat($("tpLimitInput").value) },
+        { kind: "sl", raw: $("slPxInput").value, px: parseFloat($("slPxInput").value), old: tpslCtx.slOrder, limitPx: parseFloat($("slLimitInput").value) },
+      ];
+      for (const sd of sides) {
+        if (sd.raw !== "" && (!isFinite(sd.px) || sd.px <= 0)) { setTpslStatus(t("tpsledit.errPx"), false); return; }
+      }
+      const btn = $("btnTpslConfirm");
+      btn.disabled = true;
+      try {
+        // 1) 既存の建玉 TP/SL をまとめてキャンセルする
+        const olds = sides.filter((sd) => sd.old);
+        if (olds.length) {
+          const action = { type: "cancel", cancels: olds.map((sd) => ({ a: m.asset, o: Number(sd.old.oid) })) };
+          const nonce = Date.now();
+          const sig = await HLSigning.signL1Action(S.agentWallet, action, null, nonce, null, HLClient.net().isMainnet);
+          await HLClient.exchange(action, nonce, sig);
+        }
+        // 2) 入力がある側だけ positionTpsl で新規発注する
+        const useLimit = $("tpslLimitToggle").checked;
+        const wires = [];
+        for (const sd of sides) {
+          if (!isFinite(sd.px)) continue;
+          const isBuy = !isLong;
+          const exitAbove = (isLong && sd.kind === "tp") || (!isLong && sd.kind === "sl");
+          const triggerPx = HLSigning.roundPrice(nudgeTrigger(sd.px, exitAbove), m.szDecimals);
+          let limitPx, isMarket;
+          if (useLimit && isFinite(sd.limitPx) && sd.limitPx > 0) { limitPx = HLSigning.roundPrice(sd.limitPx, m.szDecimals); isMarket = false; }
+          else { limitPx = HLSigning.roundPrice(triggerPx * (isBuy ? 1.05 : 0.95), m.szDecimals); isMarket = true; }
+          wires.push(HLSigning.buildOrderWire({
+            asset: m.asset, isBuy, limitPx, sz: HLSigning.roundSize(amt, m.szDecimals),
+            reduceOnly: true, orderType: { trigger: { isMarket, triggerPx, tpsl: sd.kind } },
+          }));
+        }
+        if (wires.length) {
+          const res = await submitOrderAction(wires, "positionTpsl");
+          const s0 = firstStatus(res);
+          if (s0.error) throw new Error(s0.error);
+        }
+        setTpslStatus(t("tpsledit.done"), true);
+        Bus.emit("accountChanged");
+        await refreshTpslModal(coin);
+      } catch (e) {
+        setTpslStatus(friendlyError(e, t("tpsledit.title")), false);
+        await refreshTpslModal(coin);
+      } finally { btn.disabled = false; }
+    }
+
+    const SHARE_CFG = { appUrl: "https://fumiya1370.github.io/app.html", refCode: "" };
+    let shareCtx = null;
+    function hideShareDialog() {
+      const d = $("shareDialog");
+      if (d) d.classList.remove("open");
+      shareCtx = null;
+    }
+    TermTrade.openShare = async function (coin) {
+      const dlg = $("shareDialog");
+      if (!dlg || !S.mainAddress) return;
+      try {
+        const pos = await fetchPosition(coin);
+        if (!pos) { log(coin + " の建玉がありません"); return; }
+        const mark = await fetchMark(coin, pos);
+        shareCtx = {
+          coin, isLong: Number(pos.szi) > 0,
+          lev: pos.leverage ? pos.leverage.value : 0,
+          roe: Number(pos.returnOnEquity), pnl: Number(pos.unrealizedPnl),
+          entry: Number(pos.entryPx), mark,
+        };
+        drawShareCard(shareCtx);
+        dlg.classList.add("open");
+      } catch (e) { log("シェアカードの生成に失敗: " + e.message); }
+    };
+    function drawShareCard(d) {
+      const cv = $("shareCanvas");
+      if (!cv) return;
+      const ctx = cv.getContext("2d");
+      const W = cv.width, H = cv.height; // 1200 x 630
+      const FONT = "'Segoe UI', Roboto, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', sans-serif";
+      const rr = (x, y, w, h, r) => {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      };
+      // 背景（近黒グラデーション＋ティールのグロー＋左端のサイド色バー）
+      const g = ctx.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, "#070b0a");
+      g.addColorStop(1, "#0a1210");
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+      const glow = ctx.createRadialGradient(W - 140, 90, 10, W - 140, 90, 430);
+      glow.addColorStop(0, "rgba(45,212,191,0.20)");
+      glow.addColorStop(1, "rgba(45,212,191,0)");
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, W, H);
+      const sideCol = d.isLong ? "#1ec86b" : "#ff4d67";
+      const pnlCol = d.roe >= 0 ? "#1ec86b" : "#ff4d67";
+      ctx.fillStyle = sideCol;
+      ctx.fillRect(0, 0, 10, H);
+      // ロゴ（尾びれ: ヘッダーのロゴと同じパス）＋製品名
+      ctx.save();
+      ctx.translate(56, 44);
+      ctx.scale(0.30, 0.30);
+      rr(8, 8, 224, 224, 52);
+      ctx.fillStyle = "#111111";
+      ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.fill(new Path2D("M38 82 C74 74 100 86 120 100 C140 86 166 74 202 82 C188 116 160 132 134 130 L134 178 L106 178 L106 130 C80 132 52 116 38 82 Z"));
+      ctx.restore();
+      ctx.fillStyle = "#f2f5f3";
+      ctx.font = "700 40px " + FONT;
+      ctx.fillText("ひらきボード", 148, 86);
+      ctx.fillStyle = "rgba(242,245,243,0.55)";
+      ctx.font = "500 21px " + FONT;
+      ctx.fillText("Hyperliquid Data Terminal", 148, 118);
+      // 銘柄＋方向バッジ
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "800 96px " + FONT;
+      ctx.fillText(d.coin, 56, 252);
+      const coinW = ctx.measureText(d.coin).width;
+      const badge = (d.isLong ? "LONG" : "SHORT") + (d.lev ? " " + d.lev + "x" : "");
+      ctx.font = "700 34px " + FONT;
+      const bw = ctx.measureText(badge).width + 36;
+      rr(56 + coinW + 24, 186, bw, 56, 12);
+      ctx.fillStyle = d.isLong ? "rgba(30,200,107,0.18)" : "rgba(255,77,103,0.18)";
+      ctx.fill();
+      ctx.fillStyle = sideCol;
+      ctx.fillText(badge, 56 + coinW + 24 + 18, 226);
+      // ROE（主役）＋含み損益
+      const roeTxt = (d.roe >= 0 ? "+" : "-") + Math.abs(d.roe * 100).toFixed(1) + "%";
+      ctx.font = "800 148px " + FONT;
+      ctx.fillStyle = pnlCol;
+      ctx.fillText(roeTxt, 56, 408);
+      ctx.font = "600 38px " + FONT;
+      ctx.fillText((d.pnl >= 0 ? "+$" : "-$") + fmtMoney(Math.abs(d.pnl)), 58, 470);
+      // Entry / Mark
+      ctx.strokeStyle = "rgba(242,245,243,0.16)";
+      ctx.beginPath();
+      ctx.moveTo(56, 502);
+      ctx.lineTo(W - 56, 502);
+      ctx.stroke();
+      ctx.font = "500 24px " + FONT;
+      ctx.fillStyle = "rgba(242,245,243,0.55)";
+      ctx.fillText("Entry Price", 56, 544);
+      ctx.fillText("Mark Price", 380, 544);
+      ctx.font = "700 38px " + FONT;
+      ctx.fillStyle = "#f2f5f3";
+      ctx.fillText(fmtSigPx(d.entry), 56, 590);
+      ctx.fillText(d.mark > 0 ? fmtSigPx(d.mark) : "—", 380, 590);
+      // フッター（アプリURL。リファラルコードができたら併記される）
+      ctx.font = "500 22px " + FONT;
+      ctx.fillStyle = "rgba(45,212,191,0.85)";
+      ctx.textAlign = "right";
+      const foot = SHARE_CFG.appUrl + (SHARE_CFG.refCode ? "  ·  Code: " + SHARE_CFG.refCode : "");
+      ctx.fillText(foot, W - 56, 590);
+      ctx.textAlign = "left";
+    }
+    function saveShareImage() {
+      const cv = $("shareCanvas");
+      if (!cv || !shareCtx) return;
+      cv.toBlob((b) => {
+        if (!b) return;
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(b);
+        a.download = "pnl-" + shareCtx.coin + ".png";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      });
+    }
+    function postShareOnX() {
+      if (!shareCtx) return;
+      const d = shareCtx;
+      const roeTxt = (d.roe >= 0 ? "+" : "-") + Math.abs(d.roe * 100).toFixed(1) + "%";
+      const text = d.coin + " " + (d.isLong ? "LONG" : "SHORT") + (d.lev ? " " + d.lev + "x" : "") +
+        "  ROE " + roeTxt + "\nEntry " + fmtSigPx(d.entry) + " → Mark " + (d.mark > 0 ? fmtSigPx(d.mark) : "—") +
+        "\n" + SHARE_CFG.appUrl;
+      window.open("https://twitter.com/intent/tweet?text=" + encodeURIComponent(text), "_blank");
+    }
+
     function syncSide() {
       $("btnSideBuy").classList.toggle("active-buy", S.isBuy);
       $("btnSideSell").classList.toggle("active-sell", !S.isBuy);
@@ -11361,6 +12388,61 @@ window.COIN_LOGOS = {
     });
     if ($("closeSizeAll")) $("closeSizeAll").addEventListener("click", () => {
       if (closeCtx) $("closeSize").value = String(Math.abs(closeCtx.szi));
+    });
+    // トレーリング設定モーダルの配線
+    if ($("btnTrailCancel")) $("btnTrailCancel").addEventListener("click", hideTrailDialog);
+    if ($("btnTrailX")) $("btnTrailX").addEventListener("click", hideTrailDialog);
+    if ($("trailDialog")) $("trailDialog").addEventListener("click", (ev) => {
+      if (ev.target === $("trailDialog")) hideTrailDialog();
+    });
+    if ($("btnTrailConfirm")) $("btnTrailConfirm").addEventListener("click", confirmTrailing);
+    if ($("trailSizePct")) $("trailSizePct").addEventListener("input", syncTrailSizeLabel);
+    if ($("trailActToggle")) $("trailActToggle").addEventListener("change", () => {
+      $("trailActWrap").style.display = $("trailActToggle").checked ? "" : "none";
+    });
+    document.querySelectorAll("[data-trail-preset]").forEach((b) => {
+      b.addEventListener("click", () => {
+        $("trailUnit").value = "pct";
+        $("trailValue").value = b.getAttribute("data-trail-preset");
+      });
+    });
+    // リバース確認モーダルの配線
+    if ($("btnRevCancel")) $("btnRevCancel").addEventListener("click", hideReverseDialog);
+    if ($("btnRevX")) $("btnRevX").addEventListener("click", hideReverseDialog);
+    if ($("revDialog")) $("revDialog").addEventListener("click", (ev) => {
+      if (ev.target === $("revDialog")) hideReverseDialog();
+    });
+    if ($("btnDoReverse")) $("btnDoReverse").addEventListener("click", executeReverse);
+    // PnLシェアモーダルの配線
+    if ($("btnShareX")) $("btnShareX").addEventListener("click", hideShareDialog);
+    if ($("shareDialog")) $("shareDialog").addEventListener("click", (ev) => {
+      if (ev.target === $("shareDialog")) hideShareDialog();
+    });
+    if ($("btnShareSave")) $("btnShareSave").addEventListener("click", saveShareImage);
+    if ($("btnSharePost")) $("btnSharePost").addEventListener("click", postShareOnX);
+    // 建玉 TP/SL 編集モーダルの配線
+    const hideTpslDialog = () => { const d = $("tpslDialog"); if (d) d.classList.remove("open"); };
+    if ($("btnTpslCancel")) $("btnTpslCancel").addEventListener("click", hideTpslDialog);
+    if ($("btnTpslX")) $("btnTpslX").addEventListener("click", hideTpslDialog);
+    if ($("tpslDialog")) $("tpslDialog").addEventListener("click", (ev) => {
+      if (ev.target === $("tpslDialog")) hideTpslDialog();
+    });
+    if ($("btnTpslConfirm")) $("btnTpslConfirm").addEventListener("click", confirmTpslEdit);
+    if ($("btnTpCancel")) $("btnTpCancel").addEventListener("click", () => cancelTpslSide("tp"));
+    if ($("btnSlCancel")) $("btnSlCancel").addEventListener("click", () => cancelTpslSide("sl"));
+    if ($("tpPxInput")) $("tpPxInput").addEventListener("input", () => tpslSync("tp", "px"));
+    if ($("tpGainInput")) $("tpGainInput").addEventListener("input", () => tpslSync("tp", "usd"));
+    if ($("tpPctInput")) $("tpPctInput").addEventListener("input", () => tpslSync("tp", "pct"));
+    if ($("slPxInput")) $("slPxInput").addEventListener("input", () => tpslSync("sl", "px"));
+    if ($("slLossInput")) $("slLossInput").addEventListener("input", () => tpslSync("sl", "usd"));
+    if ($("slPctInput")) $("slPctInput").addEventListener("input", () => tpslSync("sl", "pct"));
+    if ($("tpslAmtToggle")) $("tpslAmtToggle").addEventListener("change", () => {
+      $("tpslAmtWrap").style.display = $("tpslAmtToggle").checked ? "" : "none";
+      tpslSync("tp", "px"); tpslSync("sl", "px");
+    });
+    if ($("tpslAmtInput")) $("tpslAmtInput").addEventListener("input", () => { tpslSync("tp", "px"); tpslSync("sl", "px"); });
+    if ($("tpslLimitToggle")) $("tpslLimitToggle").addEventListener("change", () => {
+      $("tpslLimitWrap").style.display = $("tpslLimitToggle").checked ? "" : "none";
     });
 
     Bus.on("coinChanged", () => { stopExec(true); lev.dirty = false; setLevStatus("", null); updateLeverageLabel(); refreshAgentStatus().then((ok) => updateTradeReady(ok)); syncEstimate(true); refreshPosContext(); });
@@ -11632,8 +12714,7 @@ window.COIN_LOGOS = {
             posEl.innerHTML = '<p class="muted">' + t("acct.noPositions") + "</p>";
           } else {
             // --- モバイル用: 公式HLと同じラベル付き3列グリッドの建玉カード ---
-            let cards = '<div class="pos-listhead"><button data-expand-all>' + t("pos2.expandAll") +
-              '</button><button data-collapse-all>' + t("pos2.collapseAll") + '</button></div><div class="pos-cards">';
+            let cards = '<div class="pos-cards">';
             for (const p of positions) {
               const szi = Number(p.szi);
               const isLong = szi > 0;
@@ -11659,18 +12740,26 @@ window.COIN_LOGOS = {
                 '<div class="pos-body"><div class="pos-grid">' +
                 cell(t("pos2.market"), '<b style="color:var(--' + (isLong ? "bid" : "ask") + ')">' + p.coin + '</b> <span class="pos-levbadge">' + (levVal ? levVal + "x" : "—") + "</span>") +
                 cell(t("pos2.size"), fmtSize(Math.abs(szi)) + " " + p.coin) +
-                cell(t("pos2.pnlRoe"), pnlTxt, pnl >= 0 ? "pnl-pos" : "pnl-neg") +
+                '<div class="pos-cell"><span class="pos-k">' + t("pos2.pnlRoe") + '</span><span class="pos-v ' + (pnl >= 0 ? "pnl-pos" : "pnl-neg") + '">' + pnlTxt +
+                  (window.TermTrade && window.TermTrade.openShare
+                    ? ' <button class="pos-share" data-share="' + p.coin + '" aria-label="' + t("pos2.share") + '"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7.5 8L12 3.5L16.5 8"/><path d="M5 13v7h14v-7"/></svg></button>' : "") + "</span></div>" +
                 cell(t("pos2.entry"), fmtSigPx(p.entryPx)) +
                 cell(t("pos2.mark"), mark > 0 ? fmtSigPx(mark) : "—") +
                 cell(t("th.liqPx"), p.liquidationPx ? fmtSigPx(p.liquidationPx) : "—") +
                 cell(t("th.notional"), fmtMoney(p.positionValue) + " USDC") +
                 cell(t("pos2.margin"), "$" + fmtMoney(p.marginUsed || 0) + " (" + levType + ")") +
-                cell(t("pos2.tpsl"), tpslTxt) +
+                '<div class="pos-cell"><span class="pos-k">' + t("pos2.tpsl") + '</span><span class="pos-v">' + tpslTxt +
+                  (window.TermTrade && window.TermTrade.openTpslEdit
+                    ? ' <button class="pos-share" data-tpsl-edit="' + p.coin + '" aria-label="TP/SL">✎</button>' : "") + "</span></div>" +
                 '<div class="pos-cell pos-funding"><span class="pos-k">' + t("pos2.funding") + '</span><span class="pos-v ' +
                   (fundShown >= 0 ? "pnl-pos" : "pnl-neg") + '">' + fundTxt + "</span></div>" +
                 '</div><div class="pos-actions">' +
                 (window.TermTrade && window.TermTrade.openCloseDialog
                   ? '<button data-close-limit="' + p.coin + '">' + t("pos2.limitClose") + '</button><button data-close-market="' + p.coin + '">' + t("pos2.marketClose") + "</button>" : "") +
+                (window.TermTrade && window.TermTrade.openTrailing
+                  ? '<button data-trail="' + p.coin + '">' + t("pos2.trailing") + "</button>" : "") +
+                (window.TermTrade && window.TermTrade.openReverse
+                  ? '<button data-reverse="' + p.coin + '">' + t("pos2.reverse") + "</button>" : "") +
                 '<button class="pos-chev" data-collapse="' + p.coin + '">∧</button></div></div></div>';
             }
             cards += "</div>";
@@ -11684,10 +12773,19 @@ window.COIN_LOGOS = {
                 "</td><td>" + fmtPx(p.entryPx) +
                 "</td><td>$" + fmtMoney(p.positionValue) +
                 '</td><td><span class="' + (pnl >= 0 ? "pnl-pos" : "pnl-neg") + '">' + fmtSignedMoney(pnl) +
-                "</span></td><td>" + (p.liquidationPx ? fmtPx(p.liquidationPx) : "—") +
+                "</span>" +
+                (window.TermTrade && window.TermTrade.openShare
+                  ? ' <button class="pos-share" data-share="' + p.coin + '" aria-label="' + t("pos2.share") + '"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7.5 8L12 3.5L16.5 8"/><path d="M5 13v7h14v-7"/></svg></button>' : "") +
+                "</td><td>" + (p.liquidationPx ? fmtPx(p.liquidationPx) : "—") +
                 "</td><td>" + (p.leverage ? p.leverage.value + "x" : "—") + '</td><td class="pos-act">' +
                 (window.TermTrade && window.TermTrade.openCloseDialog
-                  ? '<button data-close="' + p.coin + '">' + t("btn.closePos") + "</button>" : "") + "</td></tr>";
+                  ? '<button data-close="' + p.coin + '">' + t("btn.closePos") + "</button>" : "") +
+                (window.TermTrade && window.TermTrade.openTrailing
+                  ? ' <button data-trail="' + p.coin + '">' + t("pos2.trailing") + "</button>" : "") +
+                (window.TermTrade && window.TermTrade.openReverse
+                  ? ' <button data-reverse="' + p.coin + '">' + t("pos2.reverse") + "</button>" : "") +
+                (window.TermTrade && window.TermTrade.openTpslEdit
+                  ? ' <button data-tpsl-edit="' + p.coin + '">TP/SL</button>' : "") + "</td></tr>";
             }
             posEl.innerHTML = cards + html + "</table>";
             posEl.querySelectorAll("[data-close]").forEach((b) => {
@@ -11699,16 +12797,24 @@ window.COIN_LOGOS = {
             posEl.querySelectorAll("[data-close-market]").forEach((b) => {
               b.addEventListener("click", () => window.TermTrade.openCloseDialog(b.getAttribute("data-close-market"), "market"));
             });
+            posEl.querySelectorAll("[data-trail]").forEach((b) => {
+              b.addEventListener("click", () => window.TermTrade.openTrailing(b.getAttribute("data-trail")));
+            });
+            posEl.querySelectorAll("[data-reverse]").forEach((b) => {
+              b.addEventListener("click", () => window.TermTrade.openReverse(b.getAttribute("data-reverse")));
+            });
+            posEl.querySelectorAll("[data-share]").forEach((b) => {
+              b.addEventListener("click", () => window.TermTrade.openShare(b.getAttribute("data-share")));
+            });
+            posEl.querySelectorAll("[data-tpsl-edit]").forEach((b) => {
+              b.addEventListener("click", () => window.TermTrade.openTpslEdit(b.getAttribute("data-tpsl-edit")));
+            });
             posEl.querySelectorAll("[data-collapse]").forEach((b) => {
               b.addEventListener("click", () => { collapsedCoins.add(b.getAttribute("data-collapse")); refresh(); });
             });
             posEl.querySelectorAll("[data-expand]").forEach((b) => {
               b.addEventListener("click", () => { collapsedCoins.delete(b.getAttribute("data-expand")); refresh(); });
             });
-            const exAll = posEl.querySelector("[data-expand-all]");
-            if (exAll) exAll.addEventListener("click", () => { collapsedCoins.clear(); refresh(); });
-            const colAll = posEl.querySelector("[data-collapse-all]");
-            if (colAll) colAll.addEventListener("click", () => { positions.forEach((p) => collapsedCoins.add(p.coin)); refresh(); });
           }
         }
         if (ordEl) {
@@ -13108,7 +14214,9 @@ window.COIN_LOGOS = {
         if (levDiv) levDiv.style.display = "none"; // ラベル＋スライダーは畳む（数値入力は上段に残す）
         for (const id of ["accountLabel", "guideBox"]) { const el = $(id); if (el) form.appendChild(el); }
         const sl = $("techDetails") || form.querySelector(".statusline"); if (sl) form.appendChild(sl);
-        const fn = form.querySelector(".fee-note"); if (fn) form.appendChild(fn);
+        // 手数料開示はモバイルではフォームの平文から「接続の詳細」の折りたたみ内へ移す（開示自体は残す）
+        const fn = form.querySelector(".fee-note");
+        if (fn) { const td = $("techDetails"); if (td) td.appendChild(fn); else form.appendChild(fn); }
       }
       const autoApplyLev = () => {
         const b = $("btnSetLeverage");
