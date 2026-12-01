@@ -23,8 +23,8 @@
 <style>
   :root{
     --bg:#f4f6f8; --card:#ffffff; --card2:#eef1f4; --line:#d9dee5;
-    --text:#1b2432; --muted:#64707f; --bid:#0a9d6c; --ask:#e0314f;
-    --accent:#111111; --warn:#b96a00; --err:#d92d20; --link:#2563eb;
+    --text:#1b2432; --muted:#64707f; --bid:#00b578; --ask:#f6465d;
+    --accent:#00b578; --warn:#b96a00; --err:#d92d20; --link:#2563eb;
     --on-accent:#ffffff; --on-bid:#ffffff; --on-ask:#ffffff; --fee-bg:#eff1f3; --fee-line:#c9d0d9;
     --log-bg:#eef1f4; --banner-bg:#fff4e0; --banner-line:#e8a33d; --banner-text:#7a4a00;
     /* 質感（影・奥行き・グラス）: ライト=白基調に柔らかい影でレイヤーを作る */
@@ -36,10 +36,10 @@
     --glass:rgba(255,255,255,.85);
   }
   :root[data-theme="dark"]{
-    --bg:#060807; --card:#0d100e; --card2:#151a16; --line:#1f2a22;
-    --text:#e6f0e8; --muted:#8aa392; --accent:#2dd4bf; --warn:#ff9800; --err:#ff5252;
-    --bid:#2dd4bf; --ask:#f6465d;
-    --on-accent:#03211c; --on-bid:#03211c; --on-ask:#ffffff; --fee-bg:#07231f; --fee-line:#0d4d43;
+    --bg:#000000; --card:#0b0d0b; --card2:#171a18; --line:#1e2421;
+    --text:#f2f5f2; --muted:#9aa79d; --accent:#1ec86b; --warn:#ff9800; --err:#ff5252;
+    --bid:#1ec86b; --ask:#ff4d67;
+    --on-accent:#04160b; --on-bid:#04160b; --on-ask:#ffffff; --fee-bg:#0a2417; --fee-line:#175c38;
     --log-bg:#07090d; --banner-bg:#3a2a05; --banner-line:#ff9800; --banner-text:#ffd9a0;
     /* ダーク=ティール差し色＋深い影 */
     --shadow-panel:0 1px 2px rgba(0,0,0,.55), 0 14px 34px -18px rgba(0,0,0,.8);
@@ -101,18 +101,38 @@
   button:hover{border-color:var(--accent);}
   button:active:not(:disabled){transform:translateY(1px); box-shadow:var(--inset-hi);}
   button:disabled{opacity:.45; cursor:not-allowed;}
-  button.primary{background:var(--accent);
-         background:linear-gradient(180deg, color-mix(in srgb, var(--accent) 78%, #ffffff), var(--accent));
+  button.primary{background:var(--accent); border-radius:999px;
+         background:linear-gradient(180deg, color-mix(in srgb, var(--accent) 68%, #ffffff), var(--accent) 55%, color-mix(in srgb, var(--accent) 86%, #000000));
          color:var(--on-accent); font-weight:700; border-color:var(--accent);}
-  button.buy{background:var(--bid);
-         background:linear-gradient(180deg, color-mix(in srgb, var(--bid) 80%, #ffffff), var(--bid));
+  button.buy{background:var(--bid); border-radius:999px;
+         background:linear-gradient(180deg, color-mix(in srgb, var(--bid) 68%, #ffffff), var(--bid) 55%, color-mix(in srgb, var(--bid) 86%, #000000));
          color:var(--on-bid); font-weight:700; border-color:var(--bid);}
-  button.sell{background:var(--ask);
-         background:linear-gradient(180deg, color-mix(in srgb, var(--ask) 82%, #ffffff), var(--ask));
+  button.sell{background:var(--ask); border-radius:999px;
+         background:linear-gradient(180deg, color-mix(in srgb, var(--ask) 68%, #ffffff), var(--ask) 55%, color-mix(in srgb, var(--ask) 86%, #000000));
          color:var(--on-ask); font-weight:700; border-color:var(--ask);}
   input, select{background:var(--card2); color:var(--text); border:1px solid var(--line);
-        border-radius:6px; padding:6px 8px; font-size:12.5px; width:100%;
+        border-radius:10px; padding:6px 10px; font-size:12.5px; width:100%;
         box-shadow:var(--inset-input);}
+  /* ===== ライトテーマの edgeX 寄せ（白基調＋鮮やかグリーン。ダークは対象外） =====
+   * ・買い/接続ボタンは鮮やかなグリーンの pill（button.primary/.buy のグラデーション）
+   * ・売りボタンは淡いグレー地に濃い文字（赤で主張しない）
+   * ・入力欄は淡グレーの pill 型
+   * ・板の深さバーは淡く（数字の緑/赤ははっきり） */
+  :root:not([data-theme="dark"]) button.sell{
+    background:#eceff1;
+    background:linear-gradient(180deg, #f4f6f8, #e4e9ec);
+    color:#1b2432; border-color:#d3dade;}
+  :root:not([data-theme="dark"]) .side-toggle button.active-sell{
+    background:#e4e9ec;
+    background:linear-gradient(180deg, #f4f6f8, #dfe5e9);
+    color:#14161a; box-shadow:var(--inset-hi), var(--shadow-btn);}
+  :root:not([data-theme="dark"]) input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  :root:not([data-theme="dark"]) select{
+    background:#f1f2f4; border-color:#e3e6ea; border-radius:999px;}
+  :root:not([data-theme="dark"]) input:focus, :root:not([data-theme="dark"]) select:focus{
+    border-color:var(--accent); outline:2px solid color-mix(in srgb, var(--accent) 45%, #ffffff); outline-offset:0;}
+  :root:not([data-theme="dark"]) .mk-search input{background:transparent; border-color:transparent; outline:none;}
+  :root:not([data-theme="dark"]) .book .depth{opacity:.13;}
   label{font-size:11px; color:var(--muted); display:flex; flex-direction:column; gap:3px; letter-spacing:.03em;}
   table{width:100%; border-collapse:collapse; font-size:12px;}
   th,td{padding:4px 6px; border-bottom:1px solid var(--line); text-align:right; font-variant-numeric:tabular-nums;}
@@ -159,7 +179,7 @@
   .book .row{display:grid; grid-template-columns:1fr 1fr 1fr; position:relative; padding:1.5px 4px;}
   .book .row span{position:relative; z-index:1; text-align:right; font-variant-numeric:tabular-nums;}
   .book .row span:first-child{text-align:left;}
-  .book .depth{position:absolute; top:0; bottom:0; right:0; opacity:.16;}
+  .book .depth{position:absolute; top:0; bottom:0; right:0; opacity:.24;}
   .book .asks .depth{background:var(--ask);} .book .bids .depth{background:var(--bid);}
   .book .px-a{color:var(--ask);} .book .px-b{color:var(--bid);}
   .book .spread{text-align:center; color:var(--muted); padding:4px 0; border-top:1px dashed var(--line); border-bottom:1px dashed var(--line); margin:3px 0;}
@@ -179,10 +199,10 @@
                       padding:8px 10px; font-weight:700; color:var(--muted);}
   .side-toggle button.buy, .side-toggle button.sell{background:transparent; color:var(--muted);}
   .side-toggle button.active-buy{background:var(--bid);
-         background:linear-gradient(180deg, color-mix(in srgb, var(--bid) 80%, #ffffff), var(--bid));
+         background:linear-gradient(180deg, color-mix(in srgb, var(--bid) 68%, #ffffff), var(--bid) 55%, color-mix(in srgb, var(--bid) 86%, #000000));
          color:var(--on-bid); box-shadow:var(--inset-hi), var(--shadow-btn);}
   .side-toggle button.active-sell{background:var(--ask);
-         background:linear-gradient(180deg, color-mix(in srgb, var(--ask) 82%, #ffffff), var(--ask));
+         background:linear-gradient(180deg, color-mix(in srgb, var(--ask) 68%, #ffffff), var(--ask) 55%, color-mix(in srgb, var(--ask) 86%, #000000));
          color:var(--on-ask); box-shadow:var(--inset-hi), var(--shadow-btn);}
   #btnPlaceOrder{padding:12px 10px; font-size:14px; width:100%;}
   /* TP/SL はチェックで展開 */
@@ -212,7 +232,7 @@
   [data-panel="data"] #dataUpdated{margin-left:auto;}
   .datastrip{display:flex; gap:18px; flex-wrap:wrap; align-items:center; font-size:12px;}
   .datastrip .lsbar{display:flex; width:150px; height:10px; border-radius:5px; overflow:hidden;}
-  .datastrip .lsbar .l{background:var(--ask);} .datastrip .lsbar .s{background:var(--bid);}
+  .datastrip .lsbar .l{background:var(--bid);} .datastrip .lsbar .s{background:var(--ask);}
   .datastrip b{font-variant-numeric:tabular-nums;}
 
   /* ===== 決済モーダル ===== */
@@ -299,6 +319,8 @@
   .order-form{display:flex; flex-direction:column; gap:8px;}
 
   /* ===== モバイル専用コンポーネント（PCでは常時非表示。表示は末尾の @media で制御） ===== */
+  .m-stage-tabs{display:none;}
+  .m-funding-panel{display:none;}
   .mobile-tabbar{display:none;}
   .drawer, .drawer-backdrop{display:none;}
   .m-coinrow{display:none;}
@@ -436,14 +458,35 @@
     .databar-label{font-size:11px;}
     .databar-go{margin-left:auto; color:var(--accent); font-weight:700; flex:none;}
 
-    /* --- 取引レイアウト: 発注（左）＋板（右）の2カラム → 口座タブ → チャート --- */
+    /* --- 取引レイアウト: 上部タブ（Chart/Order Book/Trades/Funding）→ 発注（左）＋板（右）→ 口座タブ --- */
     .layout{display:flex; flex-direction:row; flex-wrap:wrap; gap:6px; padding:6px; align-items:flex-start;}
     .layout > div{display:contents !important;} /* 左右カラムのラッパーを無効化し、パネルを直接並べ替える */
     .layout .panel{min-width:0; max-width:100%;}
-    [data-panel="order"]{order:1; flex:0 0 56.5%;}
-    [data-panel="book"]{order:1; flex:1 1 0;}
-    [data-panel="account"]{order:2; flex:1 1 100%;}
-    [data-panel="chart"]{order:3; flex:1 1 100%;}
+    [data-panel="order"]{order:2; flex:0 0 56.5%;}
+    [data-panel="book"]{order:2; flex:1 1 0;}
+    [data-panel="account"]{order:3; flex:1 1 100%;}
+    [data-panel="chart"]{order:1; flex:1 1 100%;}
+
+    /* --- 取引画面の上部タブ（公式型: Chart / Order Book / Trades / Funding・既定は Chart） --- */
+    .m-stage-tabs{display:flex; order:0; flex:1 1 100%; gap:2px;
+      border-bottom:1px solid var(--line); background:var(--card); border-radius:10px 10px 0 0; padding:0 4px;}
+    .m-stage-tabs button{flex:1; background:none; border:none; box-shadow:none; border-radius:0;
+      padding:9px 2px; font-size:12.5px; font-weight:600; color:var(--muted); min-height:38px;
+      border-bottom:2px solid transparent;}
+    .m-stage-tabs button.active{color:var(--text); border-bottom-color:var(--accent);}
+    .m-stage-tabs button:active{transform:none;}
+    /* ステージ切替: Book/Trades は板パネルをステージ位置（全幅）へ、Funding は専用パネルを表示 */
+    .layout[data-mstage="book"] [data-panel="chart"],
+    .layout[data-mstage="trades"] [data-panel="chart"],
+    .layout[data-mstage="funding"] [data-panel="chart"]{display:none;}
+    .layout[data-mstage="book"] [data-panel="book"],
+    .layout[data-mstage="trades"] [data-panel="book"]{order:1; flex:1 1 100%;}
+    .layout[data-mstage="funding"] .m-funding-panel{display:block; order:1; flex:1 1 100%;}
+    /* ステージ表示の板は全段＋累計列まで出す（通常の2カラム表示より広いため） */
+    .layout[data-mstage="book"] .book .row{grid-template-columns:1fr 1fr 1fr;}
+    .layout[data-mstage="book"] .book .row span:nth-child(3){display:block;}
+    .layout[data-mstage="book"] #bookAsks .row:nth-child(-n+6){display:grid;}
+    .layout[data-mstage="book"] #bookBids .row:nth-child(n+7){display:grid;}
 
     /* --- チャート --- */
     #chartContainer{height:230px;}
@@ -539,19 +582,39 @@
     #pfLoadBtn{min-height:40px; padding-left:20px; padding-right:20px;}
     [data-panel="portfolio"], [data-panel="referral"], [data-panel="leaderboard"], [data-panel="datahub"]{margin:6px !important;}
 
-    /* --- Markets 画面（銘柄リスト） --- */
-    .mk-row{display:flex; align-items:center; gap:10px; width:100%; text-align:left;
-      padding:10px 8px; min-height:56px; border:none; border-bottom:1px solid var(--line);
-      background:none; box-shadow:none; border-radius:0;}
-    .mk-row:active{transform:none;}
-    .mk-ic{width:32px; height:32px; border-radius:50%; flex:none; display:flex; align-items:center; justify-content:center;
-      color:#fff; font-weight:800; font-size:13px;}
-    .mk-main{display:flex; flex-direction:column; min-width:0;}
-    .mk-name{font-size:14.5px; font-weight:700;}
-    .mk-sub{font-size:10.5px; color:var(--muted);}
-    .mk-right{margin-left:auto; text-align:right; display:flex; flex-direction:column;}
-    .mk-px{font-size:14px; font-weight:600;}
-    .mk-chg{font-size:11px;}
+    /* --- Markets 画面（公式型: 検索＋タブ＋3列リスト・ロゴ無し・星お気に入り） --- */
+    .mk-search{display:flex; align-items:center; gap:8px; background:var(--card2);
+      border:1px solid var(--line); border-radius:999px; padding:0 14px; margin-bottom:8px;
+      box-shadow:var(--inset-input);}
+    .mk-search .mk-search-ic{font-size:13px; color:var(--muted); flex:none;}
+    .mk-search input{border:none; background:none; box-shadow:none; min-height:40px; padding:0; border-radius:0;}
+    .mk-search input:focus{outline:none;}
+    .mk-tabs{display:flex; gap:4px; overflow-x:auto; -webkit-overflow-scrolling:touch; margin-bottom:4px; padding-bottom:2px;}
+    .mk-tabs button{flex:none; border-radius:999px; padding:6px 13px; min-height:34px; font-weight:600; font-size:12.5px;}
+    .mk-tabs button.active{background:var(--accent); background:linear-gradient(180deg, color-mix(in srgb, var(--accent) 68%, #ffffff), var(--accent) 55%, color-mix(in srgb, var(--accent) 86%, #000000));
+      color:var(--on-accent); border-color:var(--accent);}
+    .mk-head{display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr); gap:8px;
+      padding:5px 8px; font-size:10.5px; color:var(--muted); border-bottom:1px solid var(--line);}
+    .mk-head .mk-h2{display:flex; flex-direction:column; text-align:right; line-height:1.5;}
+    .mk2-row{display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr); gap:8px;
+      align-items:center; width:100%; text-align:left; padding:9px 8px; min-height:54px;
+      border:none; border-bottom:1px solid var(--line); background:none; box-shadow:none;
+      border-radius:0; cursor:pointer;}
+    .mk2-row:active{transform:none; background:var(--card2);}
+    .mk2-main{display:flex; align-items:center; gap:2px; min-width:0;}
+    .mk-star{flex:none; width:30px; height:30px; min-height:30px !important; padding:0; border:none;
+      background:none; box-shadow:none; font-size:16px; color:var(--muted); border-radius:50%;}
+    .mk-star.on{color:#f5b301;}
+    .mk2-namewrap{display:flex; align-items:center; flex-wrap:wrap; gap:3px 5px; min-width:0;}
+    .mk2-name{font-size:14px; font-weight:700; white-space:nowrap;}
+    .mk-badge{font-size:9.5px; font-weight:700; color:var(--accent); border:1px solid var(--accent);
+      border-radius:5px; padding:0 4px; line-height:1.8; flex:none;}
+    .mk-badge.xyz{color:var(--muted); border-color:var(--line);}
+    .mk2-vol, .mk2-last{display:flex; flex-direction:column; text-align:right; min-width:0;}
+    .mk2-vol b, .mk2-last b{font-size:13px; font-weight:600; white-space:nowrap;}
+    .mk2-vol span, .mk2-last span{font-size:11px; color:var(--muted); white-space:nowrap;}
+    .mk2-last span.pos{color:var(--bid);} .mk2-last span.neg{color:var(--ask);}
+    .mk-empty{padding:18px 8px; text-align:center; color:var(--muted); font-size:12.5px;}
 
     /* --- Account 画面（口座サマリ＋入出金ボタン） --- */
     .acct-rows{display:flex; flex-direction:column;}
@@ -560,7 +623,7 @@
     .acct-rows span{color:var(--muted);}
     .acct-rows b{font-weight:600;}
     .fund-btns{display:flex; gap:8px; margin-top:16px;}
-    .fund-btns button{flex:1; min-height:50px; font-size:14.5px; border-radius:10px;}
+    .fund-btns button{flex:1; min-height:50px; font-size:14.5px; border-radius:999px;}
 
     /* --- データビュー --- */
     .cluster-row{grid-template-columns:1fr 92px 1fr;}
@@ -713,8 +776,15 @@
   <span class="databar-go" aria-hidden="true" data-i18n="data.details">詳しく ›</span>
 </section>
 
-<div class="layout">
+<div class="layout" data-mstage="chart">
   <div style="display:flex; flex-direction:column; gap:8px; min-width:0;">
+    <!-- ================= モバイル: 取引画面の上部タブ（公式型 Chart / Order Book / Trades / Funding） ================= -->
+    <div class="m-stage-tabs" id="mStageTabs" role="tablist" aria-label="Chart / Order Book / Trades / Funding">
+      <button type="button" data-mstage="chart" class="active" data-i18n="mtab.chart">Chart</button>
+      <button type="button" data-mstage="book" data-i18n="mtab.book">Order Book</button>
+      <button type="button" data-mstage="trades" data-i18n="mtab.trades">Trades</button>
+      <button type="button" data-mstage="funding" data-i18n="mtab.funding">Funding</button>
+    </div>
     <!-- ================= パネル: チャート ================= -->
     <section class="panel" data-panel="chart">
       <h2><span data-i18n="chart.title">チャート</span>
@@ -740,6 +810,19 @@
         <div id="tfEditWarn" class="warn" style="font-size:11.5px;"></div>
       </div>
       <div id="chartContainer"></div>
+    </section>
+
+    <!-- ================= モバイル: Funding パネル（上部タブの Funding で表示・公式の Funding 相当） ================= -->
+    <section class="panel m-funding-panel" data-panel="funding" id="fundingPanel">
+      <h2><span data-i18n="mtab.funding">Funding</span> <span class="muted" id="fundCoin"></span></h2>
+      <div class="acct-rows">
+        <div><span data-i18n="fund.curRate">現在のレート（1時間）</span><b id="fundRate">—</b></div>
+        <div><span data-i18n="fund.annual">年率換算</span><b id="fundAnnual">—</b></div>
+        <div><span data-i18n="fund.next">次回ファンディングまで</span><b id="fundNext">—</b></div>
+      </div>
+      <div class="dh-sec" style="margin-top:12px;" data-i18n="fund.historyTitle">ファンディング履歴（直近）</div>
+      <div id="fundHistory"><p class="muted" data-i18n="common.loading">読み込み中…</p></div>
+      <p class="muted" style="font-size:11px; line-height:1.6; margin-top:8px;" data-i18n="fund.note">ファンディングは毎時発生します（Hyperliquid の仕様）。履歴は公開情報です。</p>
     </section>
 
     <!-- ================= パネル: 口座タブ（建玉／未約定／約定履歴／注文履歴／資金移動） ================= -->
@@ -1062,9 +1145,24 @@
   <p class="muted dh-note" style="margin-top:12px;" data-i18n="dh.note">注記: クジラは口座額・出来高上位アドレス集合の 30 分ごとのスナップショット、清算はポーリング対象アドレスの建玉から推計した実測値です。どちらも観測範囲内の下限値であり、市場全体の値ではありません。推移グラフは、この端末でデータを見たタイミングの記録（最大 30 分に 1 回）です。</p>
 </section>
 
-<!-- ================= モバイル: Markets 画面（銘柄リスト） ================= -->
+<!-- ================= モバイル: Markets 画面（公式型: 検索＋タブ＋3列リスト） ================= -->
 <section class="panel" data-panel="markets" id="marketsView">
-  <h2><span data-i18n="mk.title">銘柄（Markets）</span> <span class="muted" data-i18n="mk.hint">タップで取引画面へ</span></h2>
+  <div class="mk-search">
+    <span class="mk-search-ic" aria-hidden="true">🔍</span>
+    <input id="mkSearch" type="search" data-i18n-ph="mk.searchPh" placeholder="Search" autocomplete="off">
+  </div>
+  <div class="mk-tabs" id="mkTabs" role="tablist">
+    <button type="button" data-mktab="fav" data-i18n="mk.tabFavorites">Favorites</button>
+    <button type="button" data-mktab="all" data-i18n="mk.tabAll">All</button>
+    <button type="button" data-mktab="perps" class="active" data-i18n="mk.tabPerps">Perps</button>
+    <button type="button" data-mktab="spot" data-i18n="mk.tabSpot">Spot</button>
+    <button type="button" data-mktab="tradfi" data-i18n="mk.tabTradfi">TradFi</button>
+  </div>
+  <div class="mk-head" aria-hidden="true">
+    <span data-i18n="mk.colMarket">Market</span>
+    <span class="mk-h2"><span data-i18n="mk.colVolume">Volume</span><span data-i18n="mk.colOI">Open Interest</span></span>
+    <span class="mk-h2"><span data-i18n="mk.colLast">Last Price</span><span data-i18n="mk.colChange">24h Change</span></span>
+  </div>
   <div id="marketsList"><p class="muted" data-i18n="common.loading">読み込み中…</p></div>
 </section>
 
@@ -6893,6 +6991,16 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "mk.max": "最大 {v}x",
       "mk.spotOnly": "スポット（表示のみ）",
       "mk.openList": "銘柄一覧を開く",
+      "mk.searchPh": "Search",
+      "mk.tabFavorites": "Favorites", "mk.tabAll": "All", "mk.tabPerps": "Perps", "mk.tabSpot": "Spot", "mk.tabTradfi": "TradFi",
+      "mk.colMarket": "Market", "mk.colVolume": "Volume", "mk.colOI": "Open Interest", "mk.colLast": "Last Price", "mk.colChange": "24h Change",
+      "mk.favAdd": "お気に入りに追加", "mk.favRemove": "お気に入りから外す",
+      "mk.noResults": "該当する銘柄がありません", "mk.noFavs": "お気に入りはまだありません（☆で追加できます）",
+      "mtab.chart": "Chart", "mtab.book": "Order Book", "mtab.trades": "Trades", "mtab.funding": "Funding",
+      "fund.curRate": "現在のレート（1時間）", "fund.annual": "年率換算", "fund.next": "次回ファンディングまで",
+      "fund.historyTitle": "ファンディング履歴（直近）", "fund.note": "ファンディングは毎時発生します（Hyperliquid の仕様）。履歴は公開情報です。",
+      "fund.fail": "ファンディング情報を取得できませんでした",
+      "chart.liq": "清算",
       "ma.title": "口座サマリ",
       "ma.ratio": "証拠金使用率",
       "ma.value": "ポートフォリオ価値",
@@ -7287,6 +7395,16 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "mk.max": "Max {v}x",
       "mk.spotOnly": "Spot (view only)",
       "mk.openList": "Open market list",
+      "mk.searchPh": "Search",
+      "mk.tabFavorites": "Favorites", "mk.tabAll": "All", "mk.tabPerps": "Perps", "mk.tabSpot": "Spot", "mk.tabTradfi": "TradFi",
+      "mk.colMarket": "Market", "mk.colVolume": "Volume", "mk.colOI": "Open Interest", "mk.colLast": "Last Price", "mk.colChange": "24h Change",
+      "mk.favAdd": "Add to favorites", "mk.favRemove": "Remove from favorites",
+      "mk.noResults": "No markets match your search", "mk.noFavs": "No favorites yet — tap ☆ on a market to add it",
+      "mtab.chart": "Chart", "mtab.book": "Order Book", "mtab.trades": "Trades", "mtab.funding": "Funding",
+      "fund.curRate": "Current rate (1h)", "fund.annual": "Annualized", "fund.next": "Next funding in",
+      "fund.historyTitle": "Funding history (recent)", "fund.note": "Funding is charged hourly on Hyperliquid. History is public data.",
+      "fund.fail": "Could not load funding data",
+      "chart.liq": "Liq",
       "ma.title": "Account Summary",
       "ma.ratio": "Margin Usage",
       "ma.value": "Portfolio Value",
@@ -7681,6 +7799,16 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "mk.max": "最大 {v}x",
       "mk.spotOnly": "现货（仅查看）",
       "mk.openList": "打开市场列表",
+      "mk.searchPh": "Search",
+      "mk.tabFavorites": "Favorites", "mk.tabAll": "All", "mk.tabPerps": "Perps", "mk.tabSpot": "Spot", "mk.tabTradfi": "TradFi",
+      "mk.colMarket": "Market", "mk.colVolume": "Volume", "mk.colOI": "Open Interest", "mk.colLast": "Last Price", "mk.colChange": "24h Change",
+      "mk.favAdd": "添加到收藏", "mk.favRemove": "取消收藏",
+      "mk.noResults": "没有符合的市场", "mk.noFavs": "暂无收藏（点击 ☆ 添加）",
+      "mtab.chart": "Chart", "mtab.book": "Order Book", "mtab.trades": "Trades", "mtab.funding": "Funding",
+      "fund.curRate": "当前费率（1小时）", "fund.annual": "年化", "fund.next": "距下次资金费用",
+      "fund.historyTitle": "资金费率历史（近期）", "fund.note": "资金费用每小时结算一次（Hyperliquid 规则）。历史为公开数据。",
+      "fund.fail": "无法加载资金费率数据",
+      "chart.liq": "强平",
       "ma.title": "账户摘要",
       "ma.ratio": "保证金使用率",
       "ma.value": "投资组合价值",
@@ -8075,6 +8203,16 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "mk.max": "최대 {v}x",
       "mk.spotOnly": "현물(조회 전용)",
       "mk.openList": "종목 목록 열기",
+      "mk.searchPh": "Search",
+      "mk.tabFavorites": "Favorites", "mk.tabAll": "All", "mk.tabPerps": "Perps", "mk.tabSpot": "Spot", "mk.tabTradfi": "TradFi",
+      "mk.colMarket": "Market", "mk.colVolume": "Volume", "mk.colOI": "Open Interest", "mk.colLast": "Last Price", "mk.colChange": "24h Change",
+      "mk.favAdd": "즐겨찾기 추가", "mk.favRemove": "즐겨찾기 해제",
+      "mk.noResults": "검색 결과가 없습니다", "mk.noFavs": "즐겨찾기가 없습니다(☆로 추가할 수 있습니다)",
+      "mtab.chart": "Chart", "mtab.book": "Order Book", "mtab.trades": "Trades", "mtab.funding": "Funding",
+      "fund.curRate": "현재 요율(1시간)", "fund.annual": "연율 환산", "fund.next": "다음 펀딩까지",
+      "fund.historyTitle": "펀딩 내역(최근)", "fund.note": "펀딩은 매시간 발생합니다(Hyperliquid 사양). 내역은 공개 정보입니다.",
+      "fund.fail": "펀딩 정보를 불러오지 못했습니다",
+      "chart.liq": "청산",
       "ma.title": "계정 요약",
       "ma.ratio": "증거금 사용률",
       "ma.value": "포트폴리오 가치",
@@ -8263,6 +8401,10 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
     emit(ev, data) { (this._m[ev] || []).forEach((f) => { try { f(data); } catch (e) { console.error(e); } }); },
   };
 
+  /* 検証用フック: 表示対象アドレスを設定して accountChanged を流すだけ。
+   * 署名・発注・承認には一切関与しない（読み取り表示の確認専用）。 */
+  window.__setMainAddressForTest = (addr) => { S.mainAddress = addr; Bus.emit("accountChanged"); };
+
   /* ================= ログ（パネルが無ければ console のみ） ================= */
   function log(msg) {
     console.log(msg);
@@ -8399,7 +8541,7 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
         if (u.isDelisted) return;
         // TODO(xyz発注): HIP-3 の asset id は 100000 + dexIndex*10000 + index 形式。
         // 検証が済むまで発注は無効化し、表示系のみ有効にする。
-        out.push({ key: "xyz:" + u.name, coin: u.name, label: u.name, dex: "xyz", asset: null, szDecimals: u.szDecimals, maxLeverage: u.maxLeverage, tradable: false });
+        out.push({ key: "xyz:" + u.name, coin: u.name, label: String(u.name).replace(/^xyz:/, ""), dex: "xyz", asset: null, szDecimals: u.szDecimals, maxLeverage: u.maxLeverage, tradable: false });
       });
     } catch (e) { log("xyz 銘柄の取得に失敗（スキップ）: " + e.message); }
     // --- spot（表示のみ。発注は v1 では未対応 = TODO） ---
@@ -8408,7 +8550,11 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       const tokens = spot.tokens || [];
       (spot.universe || []).forEach((u) => {
         const base = tokens[u.tokens && u.tokens[0]];
-        out.push({ key: "spot:" + u.name, coin: "@" + u.index, label: u.name, dex: "spot", asset: null, szDecimals: base ? base.szDecimals : 2, maxLeverage: null, tradable: false });
+        const quote = tokens[u.tokens && u.tokens[1]];
+        // "@123" のような内部名のペアは、公式と同じくトークン名（例: HYPE/USDC）で表示する
+        let label = u.name;
+        if (label.startsWith("@") && base && quote) label = String(base.name).trim() + "/" + String(quote.name).trim();
+        out.push({ key: "spot:" + u.name, coin: "@" + u.index, label, dex: "spot", asset: null, szDecimals: base ? base.szDecimals : 2, maxLeverage: null, tradable: false });
       });
     } catch (e) { log("spot 銘柄の取得に失敗（スキップ）: " + e.message); }
     S.markets = out;
@@ -8501,7 +8647,7 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
           const mids = await HLClient.Info.allMids();
           const px = Number(mids[m.coin]);
           if (px > 0) { S.lastPrice = px; Bus.emit("priceTick", px); }
-          if ($("statPrice")) $("statPrice").textContent = px > 0 ? "$" + fmtPx(px) : "—";
+          if ($("statPrice")) { $("statPrice").textContent = px > 0 ? "$" + fmtPx(px) : "—"; $("statPrice").style.color = ""; }
           if ($("statChange")) $("statChange").textContent = "—";
           if ($("statHigh")) $("statHigh").textContent = "—";
           if ($("statLow")) $("statLow").textContent = "—";
@@ -8524,6 +8670,8 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
           const el = $("statChange");
           el.textContent = (chg >= 0 ? "+" : "") + chg.toFixed(2) + "%";
           el.style.color = chg >= 0 ? "var(--bid)" : "var(--ask)";
+          // 価格の主表示も変動方向の色にする（edgeX ライト基準: 下落時は赤で大きく見せる作法）
+          if ($("statPrice")) $("statPrice").style.color = prev > 0 ? el.style.color : "";
         }
         if ($("statVolume")) $("statVolume").textContent = fmtUsd(ctx.dayNtlVlm);
         if ($("statOI")) $("statOI").textContent = fmtUsd(Number(ctx.openInterest) * mark);
@@ -8565,7 +8713,7 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
     }
     const CHART_THEMES = {
       light: { bg: "#ffffff", text: "#64707f", grid: "#e3e8ee", border: "#d9dee5" },
-      dark: { bg: "#0d100e", text: "#8aa392", grid: "#182019", border: "#1f2a22" },
+      dark: { bg: "#0b0d0b", text: "#9aa79d", grid: "#141716", border: "#1e2421" },
     };
     function chartTheme() {
       return document.documentElement.getAttribute("data-theme") === "dark" ? CHART_THEMES.dark : CHART_THEMES.light;
@@ -8584,10 +8732,11 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
         grid: { vertLines: { color: ct.grid }, horzLines: { color: ct.grid } },
         rightPriceScale: { borderColor: ct.border },
       });
+      if (window.__redrawPosLines) window.__redrawPosLines();
     };
     const series = chart.addCandlestickSeries({
-      upColor: "#2ebd85", downColor: "#f6465d",
-      borderVisible: false, wickUpColor: "#2ebd85", wickDownColor: "#f6465d",
+      upColor: "#1ec86b", downColor: "#ff4d67",
+      borderVisible: false, wickUpColor: "#1ec86b", wickDownColor: "#ff4d67",
     });
     new ResizeObserver(() => {
       chart.applyOptions({ width: container.clientWidth, height: container.clientHeight });
@@ -8697,6 +8846,108 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
     });
 
     Bus.on("coinChanged", loadCandles);
+
+    /* ---- 建玉ライン（公式型: 建値=破線＋PNLラベル / TP・SL=未約定トリガー注文から / 清算価格） ----
+     * 読み取り専用。接続中アカウントの建玉とトリガー注文を価格ラインで描く。
+     * 銘柄切替・口座変化・価格ティック（PNL 再計算）に追随する。 */
+    let posLines = [];
+    let posCache = null; // {coin, entry, szi, liq, lev, tpsl:[{px, kind}]}
+    let posLastTitle = "";
+    let posLastDraw = 0;
+    function clearPosLines() {
+      posLines.forEach((l) => { try { series.removePriceLine(l); } catch (e) {} });
+      posLines = [];
+    }
+    function entryLineOpts(mark) {
+      const c = posCache;
+      const pnl = (mark - c.entry) * c.szi;
+      const margin = Math.abs(c.szi) * c.entry / (c.lev || 1);
+      const roe = margin > 0 ? (pnl / margin) * 100 : 0;
+      const dark = document.documentElement.getAttribute("data-theme") === "dark";
+      return {
+        price: c.entry,
+        color: dark ? "#2dd4bf" : "#0d9488",
+        lineWidth: 1,
+        lineStyle: LightweightCharts.LineStyle.Dashed,
+        axisLabelVisible: true,
+        title: "PNL " + (pnl < 0 ? "-$" : "+$") + fmtNum(Math.abs(pnl)) + " (" + (roe < 0 ? "" : "+") + roe.toFixed(1) + "%)",
+      };
+    }
+    function drawPosLines() {
+      clearPosLines();
+      const c = posCache;
+      if (!c || !S.market || c.coin !== S.market.coin) { posLastTitle = ""; return; }
+      const eOpts = entryLineOpts(S.lastPrice || c.entry);
+      posLines.push(series.createPriceLine(eOpts));
+      posLastTitle = eOpts.title;
+      for (const o of c.tpsl) {
+        posLines.push(series.createPriceLine({
+          price: o.px,
+          color: o.kind === "tp" ? "#1ec86b" : "#ff4d67",
+          lineWidth: 1,
+          lineStyle: LightweightCharts.LineStyle.Dotted,
+          axisLabelVisible: true,
+          title: o.kind === "tp" ? "TP" : "SL",
+        }));
+      }
+      if (c.liq > 0) {
+        posLines.push(series.createPriceLine({
+          price: c.liq,
+          color: "#ff9800",
+          lineWidth: 1,
+          lineStyle: LightweightCharts.LineStyle.Dashed,
+          axisLabelVisible: true,
+          title: t("chart.liq"),
+        }));
+      }
+    }
+    window.__redrawPosLines = drawPosLines;
+    async function refreshPosLines() {
+      if (!S.mainAddress || !S.market || S.market.dex !== "") { posCache = null; drawPosLines(); return; }
+      const coin = S.market.coin;
+      try {
+        const [st, orders] = await Promise.all([
+          HLClient.Info.clearinghouseState(S.mainAddress),
+          HLClient.Info.openOrders(S.mainAddress),
+        ]);
+        if (!S.market || S.market.coin !== coin) return; // 取得中に銘柄が切り替わっていたら破棄
+        const ap = (st.assetPositions || []).find((x) => x.position && x.position.coin === coin);
+        if (!ap) { posCache = null; drawPosLines(); return; }
+        const p = ap.position;
+        const tpsl = [];
+        (orders || []).forEach((o) => {
+          if (!o || o.coin !== coin || !o.isTrigger) return;
+          const px = Number(o.triggerPx) || 0;
+          if (!(px > 0)) return;
+          tpsl.push({ px, kind: /take profit/i.test(String(o.orderType || "")) ? "tp" : "sl" });
+        });
+        posCache = {
+          coin,
+          entry: Number(p.entryPx) || 0,
+          szi: Number(p.szi) || 0,
+          liq: Number(p.liquidationPx) || 0,
+          lev: (p.leverage && Number(p.leverage.value)) || 1,
+          tpsl,
+        };
+        if (!(posCache.entry > 0) || !posCache.szi) posCache = null;
+        drawPosLines();
+      } catch (e) { /* 次回の更新タイミングで再試行 */ }
+    }
+    Bus.on("coinChanged", () => { posCache = null; clearPosLines(); refreshPosLines(); });
+    Bus.on("accountChanged", refreshPosLines);
+    Bus.on("langChanged", drawPosLines);
+    Bus.on("priceTick", () => {
+      if (!posCache) return;
+      const now = Date.now();
+      if (now - posLastDraw < 1500) return; // PNL ラベルの再描画は最大 1.5 秒に 1 回
+      if (entryLineOpts(S.lastPrice || posCache.entry).title === posLastTitle) return;
+      posLastDraw = now;
+      drawPosLines();
+    });
+    setInterval(() => { if (S.mainAddress) refreshPosLines(); }, 20000);
+    // 検証用フック（描画中のライン本数とタイトルを返すだけ・操作には使わない）
+    window.__chartLineCount = () => posLines.length;
+    window.__chartLineTitles = () => posLines.map((l) => { try { const o = l.options(); return o.title + "@" + o.price; } catch (e) { return ""; } });
 
     /* ---- 時間足ボタンの表示カスタマイズ（localStorage: hiraki-tfs） ---- */
     const ALL_TFS = [
@@ -8831,6 +9082,8 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       }).join("");
     }
 
+    let prevMid = 0;      // 板中央値の方向（主表示の色付け用）
+    let midColor = "";
     function render(data) {
       if (!data || !data.levels) return;
       lastBookData = data;
@@ -8842,9 +9095,12 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       if (rawAsks.length && rawBids.length) {
         const sp = Number(rawAsks[0].px) - Number(rawBids[0].px);
         const mid = (Number(rawAsks[0].px) + Number(rawBids[0].px)) / 2;
+        // 中央値の主表示は直近の変動方向の色（上がれば緑・下がれば赤、同値は前の色を維持）
+        if (prevMid > 0 && mid !== prevMid) midColor = mid > prevMid ? "var(--bid)" : "var(--ask)";
+        if (mid > 0) prevMid = mid;
         const spTxt = t("book.spread", { v: fmtPx(sp) + (mid > 0 ? " (" + ((sp / mid) * 100).toFixed(3) + "%)" : "") });
         if (spreadEl) spreadEl.textContent = spTxt;
-        if (midEl) midEl.innerHTML = '<span class="bm-px">' + fmtPx(mid) + '</span><br><span class="bm-sp">' + spTxt + "</span>";
+        if (midEl) midEl.innerHTML = '<span class="bm-px"' + (midColor ? ' style="color:' + midColor + '"' : "") + ">" + fmtPx(mid) + '</span><br><span class="bm-sp">' + spTxt + "</span>";
       } else {
         if (spreadEl) spreadEl.textContent = t("book.spreadDash");
         if (midEl) midEl.innerHTML = '<span class="bm-px">—</span>';
@@ -8856,6 +9112,7 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       if (!m) return;
       if (currentSubKey) Ws.unsubscribe(currentSubKey);
       asksEl.innerHTML = ""; bidsEl.innerHTML = "";
+      prevMid = 0; midColor = "";
       if (spreadEl) spreadEl.textContent = t("book.spreadDash");
       currentSubKey = "l2Book:" + m.coin;
       Ws.subscribe(currentSubKey, render);
@@ -10298,8 +10555,8 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
 
     /* ---- テーマ（取引チャートと同じ配色。CHART_THEMES はチャートパネル内にあるため同値を再定義） ---- */
     const PF_THEMES = {
-      light: { bg: "#ffffff", text: "#64707f", grid: "#e3e8ee", border: "#d9dee5", line: "#111111" },
-      dark: { bg: "#0d100e", text: "#8aa392", grid: "#182019", border: "#1f2a22", line: "#2dd4bf" },
+      light: { bg: "#ffffff", text: "#64707f", grid: "#e3e8ee", border: "#d9dee5", line: "#00a86b" },
+      dark: { bg: "#0b0d0b", text: "#9aa79d", grid: "#141716", border: "#1e2421", line: "#1ec86b" },
     };
     function pfTheme() {
       return document.documentElement.getAttribute("data-theme") === "dark" ? PF_THEMES.dark : PF_THEMES.light;
@@ -11071,7 +11328,7 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
     function updateCoinRow() {
       const m = S.market;
       if (!m || !$("mCoinName")) return;
-      $("mCoinName").textContent = m.coin + "-USDC";
+      $("mCoinName").textContent = m.dex === "spot" ? String(m.label).replace("/", "-") : String(m.coin).replace(/^xyz:/, "") + "-USDC";
       const ic = $("mCoinIcon");
       ic.textContent = m.coin.replace("xyz:", "").slice(0, 1);
       ic.style.background = "hsl(" + hue(m.coin) + " 65% 45%)";
@@ -11081,7 +11338,7 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
     Bus.on("coinChanged", updateCoinRow);
     setInterval(() => {
       const sp = $("statPrice"), sc = $("statChange");
-      if (sp && $("mCoinPx")) $("mCoinPx").textContent = sp.textContent;
+      if (sp && $("mCoinPx")) { $("mCoinPx").textContent = sp.textContent; $("mCoinPx").style.color = sp.style.color || ""; }
       if (sc && $("mCoinChg")) { $("mCoinChg").textContent = sc.textContent; $("mCoinChg").style.color = sc.style.color || ""; }
     }, 1500);
     if ($("mCoinRow")) $("mCoinRow").addEventListener("click", () => setMobileTab("markets"));
@@ -11173,6 +11430,74 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       updInfoRows();
     });
 
+    /* ---- 取引画面の上部タブ（公式型: Chart / Order Book / Trades / Funding・既定は Chart） ----
+     * .layout の data-mstage を切り替えるだけ（CSS 側でステージ表示を出し分ける）。
+     * Order Book / Trades は既存の板パネルをステージ位置へ移し、その内部タブも連動させる。 */
+    const stageTabs = $("mStageTabs");
+    const layoutEl = document.querySelector(".layout");
+    let fundTimer = null;
+    function setStage(st) {
+      if (layoutEl) layoutEl.setAttribute("data-mstage", st);
+      if (stageTabs) stageTabs.querySelectorAll("button[data-mstage]").forEach((b) =>
+        b.classList.toggle("active", b.getAttribute("data-mstage") === st));
+      if (st === "book" || st === "trades") {
+        const bt = document.querySelector('.book-tab[data-book-tab="' + st + '"]');
+        if (bt) bt.click();
+      }
+      if (st === "funding") { loadFunding(); startFundTimer(); } else { stopFundTimer(); }
+    }
+    if (stageTabs) stageTabs.querySelectorAll("button[data-mstage]").forEach((b) =>
+      b.addEventListener("click", () => setStage(b.getAttribute("data-mstage"))));
+    window.__setStage = setStage;
+
+    /* ---- Funding パネル（現在のレート＋年率＋次回までの残り時間＋履歴。公開情報のみ） ---- */
+    function startFundTimer() {
+      stopFundTimer();
+      const tick = () => {
+        const el = $("fundNext");
+        if (!el) return;
+        const remain = 3600 - (Math.floor(Date.now() / 1000) % 3600);
+        el.textContent = String(Math.floor(remain / 60)).padStart(2, "0") + ":" + String(remain % 60).padStart(2, "0");
+      };
+      tick();
+      fundTimer = setInterval(tick, 1000);
+    }
+    function stopFundTimer() { if (fundTimer) { clearInterval(fundTimer); fundTimer = null; } }
+    async function loadFunding() {
+      const m = S.market;
+      const hist = $("fundHistory");
+      if ($("fundCoin")) $("fundCoin").textContent = m ? (m.dex === "spot" ? String(m.label).replace("/", "-") : String(m.coin).replace(/^xyz:/, "") + "-USDC") : "";
+      if (!m || m.dex === "spot") {
+        if ($("fundRate")) $("fundRate").textContent = "—";
+        if ($("fundAnnual")) $("fundAnnual").textContent = "—";
+        if (hist) hist.innerHTML = '<p class="muted">' + t("fund.fail") + "</p>";
+        return;
+      }
+      try {
+        const res = await HLClient.info(m.dex ? { type: "metaAndAssetCtxs", dex: m.dex } : { type: "metaAndAssetCtxs" });
+        const meta = res[0], ctxs = res[1] || [];
+        const idx = (meta.universe || []).findIndex((u) => u.name === m.coin);
+        const c = idx >= 0 ? (ctxs[idx] || {}) : {};
+        const rate = Number(c.funding);
+        if (isFinite(rate) && c.funding !== undefined) {
+          if ($("fundRate")) $("fundRate").textContent = (rate * 100).toFixed(4) + "%";
+          if ($("fundAnnual")) $("fundAnnual").textContent = (rate * 24 * 365 * 100).toFixed(1) + "%";
+        }
+      } catch (e) { /* レートが取れなくても履歴の表示は試みる */ }
+      try {
+        const rows = await HLClient.info({ type: "fundingHistory", coin: m.coin, startTime: Date.now() - 24 * 3600 * 1000 });
+        const recent = (rows || []).slice(-12).reverse();
+        if (!recent.length) { if (hist) hist.innerHTML = '<p class="muted">' + t("fund.fail") + "</p>"; return; }
+        if (hist) hist.innerHTML = "<table><tr><th>" + t("th.time") + "</th><th>" + t("fund.curRate") + "</th></tr>" +
+          recent.map((r) => "<tr><td>" + new Date(Number(r.time)).toLocaleString(loc(), { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Tokyo" }) + "</td><td>" + (Number(r.fundingRate) * 100).toFixed(4) + "%</td></tr>").join("") + "</table>";
+      } catch (e) {
+        if (hist) hist.innerHTML = '<p class="muted">' + t("fund.fail") + "</p>";
+      }
+    }
+    Bus.on("coinChanged", () => {
+      if (layoutEl && layoutEl.getAttribute("data-mstage") === "funding") loadFunding();
+    });
+
     /* ---- モバイル時だけ: フォームの並びを公式型へ組み替える＋レバレッジ自動適用 ---- */
     if (mqMobile.matches) {
       const form = $("orderFormBody");
@@ -11207,51 +11532,111 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
   function initMarketsPanel() {
     const list = $("marketsList");
     if (!list) return;
-    const ctxMap = new Map();
-    const hue = (name) => { let h = 0; for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) % 360; return h; };
+    /* 公式型リスト: ロゴ無し・星お気に入り（localStorage）・3列（Market｜Volume/OI｜Last Price/24h Change）。
+     * ティッカー名は翻訳対象外（辞書を通さず API 名そのままを表示する）。 */
+    const ctxMap = new Map(); // 銘柄名の別名 -> {px, prev, vol, oi}
+    let mkTab = "perps";
+    let mkQuery = "";
+    let favs = new Set();
+    try { favs = new Set(JSON.parse(localStorage.getItem("hiraki-favs") || "[]")); } catch (e) { favs = new Set(); }
+    let lastLoad = 0;
+    function setCtx(aliases, ctx) { aliases.forEach((a) => { if (a) ctxMap.set(a, ctx); }); }
     async function load() {
+      if (ctxMap.size && Date.now() - lastLoad < 15000) { render(); return; }
+      lastLoad = Date.now();
       try {
         const res = await HLClient.info({ type: "metaAndAssetCtxs" });
         const meta = res[0], ctxs = res[1] || [];
         (meta.universe || []).forEach((u, i) => {
           const c = ctxs[i] || {};
-          ctxMap.set(u.name, { px: Number(c.markPx) || 0, prev: Number(c.prevDayPx) || 0, vol: Number(c.dayNtlVlm) || 0 });
+          const px = Number(c.markPx) || 0;
+          setCtx([u.name], { px, prev: Number(c.prevDayPx) || 0, vol: Number(c.dayNtlVlm) || 0, oi: (Number(c.openInterest) || 0) * px });
         });
         try {
           const res2 = await HLClient.info({ type: "metaAndAssetCtxs", dex: "xyz" });
           const meta2 = res2[0], ctxs2 = res2[1] || [];
           (meta2.universe || []).forEach((u, i) => {
             const c = ctxs2[i] || {};
-            ctxMap.set("xyz:" + u.name, { px: Number(c.markPx) || 0, prev: Number(c.prevDayPx) || 0, vol: Number(c.dayNtlVlm) || 0 });
+            const px = Number(c.markPx) || 0;
+            const bare = String(u.name).replace(/^xyz:/, "");
+            setCtx([u.name, bare, "xyz:" + bare], { px, prev: Number(c.prevDayPx) || 0, vol: Number(c.dayNtlVlm) || 0, oi: (Number(c.openInterest) || 0) * px });
           });
         } catch (e) { /* xyz が取れなくても本体リストは出す */ }
+        try {
+          const res3 = await HLClient.info({ type: "spotMetaAndAssetCtxs" });
+          const meta3 = res3[0], ctxs3 = res3[1] || [];
+          (meta3.universe || []).forEach((u, i) => {
+            const c = ctxs3[i] || {};
+            setCtx([u.name], { px: Number(c.midPx) || 0, prev: Number(c.prevDayPx) || 0, vol: Number(c.dayNtlVlm) || 0, oi: null });
+          });
+        } catch (e) { /* spot が取れなくても本体リストは出す */ }
         render();
       } catch (e) {
         list.innerHTML = '<p class="muted">' + t("mk.fail") + "</p>";
       }
     }
+    function dispName(m) {
+      if (m.dex === "spot") return String(m.label || m.coin).replace("/", "-");
+      return String(m.coin).replace(/^xyz:/, "") + "-USDC";
+    }
+    function ctxOf(m) {
+      return ctxMap.get(m.coin) || ctxMap.get(m.label) || ctxMap.get(String(m.coin).replace(/^xyz:/, "")) || {};
+    }
+    function saveFavs() { try { localStorage.setItem("hiraki-favs", JSON.stringify(Array.from(favs))); } catch (e) { /* 保存失敗時は今回のみ反映 */ } }
     function render() {
-      const items = S.markets.filter((m) => m.tradable);
-      items.sort((a, b) => ((ctxMap.get(b.coin) || {}).vol || 0) - ((ctxMap.get(a.coin) || {}).vol || 0));
-      if (!items.length) { list.innerHTML = '<p class="muted">' + t("common.loading") + "</p>"; return; }
-      list.innerHTML = items.slice(0, 120).map((m) => {
-        const c = ctxMap.get(m.coin) || {};
+      let items = S.markets.slice();
+      if (mkTab === "fav") items = items.filter((m) => favs.has(m.key));
+      else if (mkTab === "perps") items = items.filter((m) => m.dex === "" || m.dex === "xyz"); // 公式の Perps には xyz 銘柄も xyz バッジ付きで並ぶ
+      else if (mkTab === "spot") items = items.filter((m) => m.dex === "spot");
+      else if (mkTab === "tradfi") items = items.filter((m) => m.dex === "xyz");
+      if (mkQuery) {
+        const q = mkQuery.toLowerCase();
+        items = items.filter((m) => dispName(m).toLowerCase().includes(q) || String(m.coin).toLowerCase().includes(q));
+      }
+      items.sort((a, b) => ((ctxOf(b).vol) || 0) - ((ctxOf(a).vol) || 0));
+      if (!items.length) {
+        list.innerHTML = '<div class="mk-empty">' + (mkTab === "fav" && !mkQuery ? t("mk.noFavs") : t("mk.noResults")) + "</div>";
+        return;
+      }
+      list.innerHTML = items.slice(0, 150).map((m) => {
+        const c = ctxOf(m);
         const chg = (c.px && c.prev) ? ((c.px - c.prev) / c.prev) * 100 : null;
-        return '<button type="button" class="mk-row" data-mk="' + m.key + '">' +
-          '<span class="mk-ic" style="background:hsl(' + hue(m.coin) + ' 65% 45%)">' + m.coin.replace("xyz:", "").slice(0, 1) + "</span>" +
-          '<span class="mk-main"><span class="mk-name">' + m.coin + '</span>' +
-          '<span class="mk-sub">' + (m.dex === "xyz" ? "HIP-3" : t("grp.perp")) + " · " + t("mk.max", { v: m.maxLeverage || "—" }) + "</span></span>" +
-          '<span class="mk-right"><span class="mk-px">' + (c.px ? fmtPx(c.px) : "—") + "</span>" +
-          '<span class="mk-chg' + (chg == null ? "" : (chg >= 0 ? " pos" : " neg")) + '">' + (chg == null ? "—" : ((chg >= 0 ? "+" : "") + chg.toFixed(2) + "%")) + "</span></span></button>";
+        const isFav = favs.has(m.key);
+        const badges =
+          (m.maxLeverage ? '<span class="mk-badge">' + m.maxLeverage + "x</span>" : "") +
+          (m.dex === "xyz" ? '<span class="mk-badge xyz">xyz</span>' : "");
+        return '<div class="mk2-row" data-mk="' + m.key + '" role="button">' +
+          '<span class="mk2-main">' +
+            '<button type="button" class="mk-star' + (isFav ? " on" : "") + '" data-fav="' + m.key + '" aria-label="' + (isFav ? t("mk.favRemove") : t("mk.favAdd")) + '">' + (isFav ? "★" : "☆") + "</button>" +
+            '<span class="mk2-namewrap"><span class="mk2-name">' + dispName(m) + "</span>" + badges + "</span>" +
+          "</span>" +
+          '<span class="mk2-vol"><b>' + (c.vol ? fmtUsd(c.vol) : "—") + '</b><span>' + (c.oi == null ? "—" : fmtUsd(c.oi)) + "</span></span>" +
+          '<span class="mk2-last"><b>' + (c.px ? fmtPx(c.px) : "—") + "</b>" +
+          '<span class="' + (chg == null ? "" : (chg >= 0 ? "pos" : "neg")) + '">' + (chg == null ? "—" : ((chg >= 0 ? "+" : "") + chg.toFixed(2) + "%")) + "</span></span></div>";
       }).join("");
-      list.querySelectorAll("[data-mk]").forEach((b) => b.addEventListener("click", () => {
-        setMarket(b.getAttribute("data-mk"));
+      list.querySelectorAll("[data-fav]").forEach((b) => b.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        const k = b.getAttribute("data-fav");
+        if (favs.has(k)) favs.delete(k); else favs.add(k);
+        saveFavs();
+        render();
+      }));
+      list.querySelectorAll("[data-mk]").forEach((row) => row.addEventListener("click", () => {
+        setMarket(row.getAttribute("data-mk"));
         const sel = $("marketSelect");
-        if (sel) sel.value = b.getAttribute("data-mk");
+        if (sel) sel.value = row.getAttribute("data-mk");
         setView("trade");
         if (window.__setMobileTab) window.__setMobileTab("trade");
       }));
     }
+    const tabsEl = $("mkTabs");
+    if (tabsEl) tabsEl.querySelectorAll("button[data-mktab]").forEach((b) => b.addEventListener("click", () => {
+      mkTab = b.getAttribute("data-mktab");
+      tabsEl.querySelectorAll("button").forEach((x) => x.classList.toggle("active", x === b));
+      render();
+    }));
+    const searchEl = $("mkSearch");
+    if (searchEl) searchEl.addEventListener("input", () => { mkQuery = searchEl.value.trim(); render(); });
     Bus.on("mobileMarketsShown", load);
     Bus.on("marketsReady", () => { if (ctxMap.size) render(); });
     Bus.on("langChanged", () => { if (ctxMap.size) render(); });
