@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -619,9 +619,9 @@
         var btn = document.getElementById("themeToggle");
         function label(){
           var dark = root.getAttribute("data-theme") === "dark";
-          // i18n.js 読込後は辞書の文言を使う（未読込の初期表示だけ日本語フォールバック）
+          // i18n.js 読込後は辞書の文言を使う（未読込の初期表示だけ英語フォールバック）
           btn.textContent = window.t ? window.t(dark ? "theme.lightLabel" : "theme.darkLabel")
-                                     : (dark ? "☀️ ライト" : "🌙 ダーク");
+                                     : (dark ? "☀️ Light" : "🌙 Dark");
         }
         label();
         btn.addEventListener("click", function(){
@@ -683,7 +683,7 @@
   <span class="m-coin-ic" id="mCoinIcon">B</span>
   <span class="m-coin-main">
     <span class="m-coin-name"><span id="mCoinName">BTC-USDC</span><span class="chev">▾</span></span>
-    <span class="m-coin-lev" id="mCoinLev">最大 40x</span>
+    <span class="m-coin-lev" id="mCoinLev">Max 40x</span>
   </span>
   <span class="m-coin-right">
     <span class="m-coin-px" id="mCoinPx">—</span>
@@ -767,7 +767,7 @@
     <section class="panel nc" data-panel="order">
       <div class="order-grid">
         <button id="btnConnectPanel" class="primary connect-in-panel" type="button" data-i18n="header.connect">ウォレット接続</button>
-        <div class="mono muted" id="accountLabel" style="font-size:11px; word-break:break-all;">未接続</div>
+        <div class="mono muted" id="accountLabel" style="font-size:11px; word-break:break-all;" data-i18n="order.notConnected">未接続</div>
         <div class="guide-box" id="guideBox">
           <div class="guide-title" id="guideTitle" data-i18n="guide.startTitle">はじめるには</div>
           <div id="guideText" data-i18n="guide.startText">まずウォレットを接続してください。</div>
@@ -879,8 +879,8 @@
         <span id="orderEstimate" class="muted" style="font-size:11.5px;"></span>
         <span id="orderPanelNote" class="warn" style="font-size:11.5px;"></span>
         <div class="form-acct">
-          <div id="accountSummary" class="muted">未接続</div>
-          <div id="posContext">現在の建玉: 未接続</div>
+          <div id="accountSummary" class="muted" data-i18n="order.notConnected">未接続</div>
+          <div id="posContext" data-i18n="pos.notConnected">現在の建玉: 未接続</div>
         </div>
         </div><!-- /#orderFormBody -->
       </div>
@@ -897,7 +897,7 @@
       <div class="book" id="bookBody">
         <div class="row" style="color:var(--muted);"><span data-i18n="th.price">価格</span><span data-i18n="th.size">数量</span><span data-i18n="book.total">累計</span></div>
         <div class="asks" id="bookAsks"></div>
-        <div class="spread" id="bookSpread">スプレッド —</div>
+        <div class="spread" id="bookSpread" data-i18n="book.spreadDash">スプレッド —</div>
         <div class="book-mid" id="bookMid"><span class="bm-px">—</span><br><span class="bm-sp"></span></div>
         <div class="bids" id="bookBids"></div>
         <div class="book-foot">
@@ -1120,7 +1120,7 @@
 <!-- ================= モーダル: 建玉決済（公式HLの Close と同じ形） ================= -->
 <div class="modal-overlay" id="closeDialog">
   <div class="modal-card">
-    <h3><span id="closeTitle">決済</span><button class="x" id="btnCloseX" type="button" aria-label="閉じる" data-i18n-aria="common.close">✕</button></h3>
+    <h3><span id="closeTitle" data-i18n="close.title">決済</span><button class="x" id="btnCloseX" type="button" aria-label="閉じる" data-i18n-aria="common.close">✕</button></h3>
     <div class="posctx" id="closePosInfo">—</div>
     <div class="close-tabs">
       <button id="closeTabMarket" type="button" class="active" data-i18n="close.market">成行決済</button>
@@ -1139,7 +1139,7 @@
       <span id="closeStatus" style="font-size:12px; line-height:1.6;"></span>
       <div class="row">
         <button id="btnCloseCancel" type="button" data-i18n="common.cancel">キャンセル</button>
-        <button id="btnDoClose" type="button" class="primary">決済する</button>
+        <button id="btnDoClose" type="button" class="primary" data-i18n="close.do">決済する</button>
       </div>
     </div>
   </div>
@@ -6504,7 +6504,8 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
  *
  * - 辞書はこのファイルが唯一の正。静的 HTML は data-i18n 属性、動的生成文言は
  *   グローバル t(key, vars) 経由で引く（terminal.js 側の変更は表示層のみ）。
- * - 言語は localStorage "hiraki-lang" に保存し、既定は ja。
+ * - 言語は localStorage "hiraki-lang" に保存し、既定は en（第一言語は英語）。
+ *   保存済みの選択がある場合はそちらを尊重する。辞書フォールバックも en 基準。
  * - 切替は即時反映（リロードなし）: applyI18n() で静的文言を差し替え、
  *   window.__onLangChanged（terminal.js が登録）を呼んで動的パネルを再描画する。
  * - 製品名（ひらきボード）は翻訳対象外。数値・通貨・アドレスは翻訳しない。
@@ -6784,6 +6785,7 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "close.sizeCoin": "数量（コイン）",
       "close.doMarket": "成行で決済する",
       "close.doLimit": "指値で決済する",
+      "close.do": "決済する",
       "close.errNoSize": "数量を入力してください",
       "close.errTooSmall": "数量が最小単位未満です",
       "close.errNoPrice": "価格が取得できませんでした",
@@ -7177,6 +7179,7 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "close.sizeCoin": "Size (coin)",
       "close.doMarket": "Close at Market",
       "close.doLimit": "Close with Limit",
+      "close.do": "Close position",
       "close.errNoSize": "Enter a size",
       "close.errTooSmall": "Size is below the minimum unit",
       "close.errNoPrice": "Could not fetch the price",
@@ -7570,6 +7573,7 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "close.sizeCoin": "数量（币）",
       "close.doMarket": "市价平仓",
       "close.doLimit": "限价平仓",
+      "close.do": "平仓",
       "close.errNoSize": "请输入数量",
       "close.errTooSmall": "数量小于最小单位",
       "close.errNoPrice": "无法获取价格",
@@ -7963,6 +7967,7 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "close.sizeCoin": "수량(코인)",
       "close.doMarket": "시장가로 종료",
       "close.doLimit": "지정가로 종료",
+      "close.do": "포지션 종료",
       "close.errNoSize": "수량을 입력하세요",
       "close.errTooSmall": "수량이 최소 단위 미만입니다",
       "close.errNoPrice": "가격을 가져오지 못했습니다",
@@ -8092,18 +8097,21 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
   };
 
   /* ================= 言語状態と適用 ================= */
-  var cur = "ja";
+  var cur = "en";
   try {
     var saved = localStorage.getItem("hiraki-lang");
     if (LANGS.indexOf(saved) >= 0) cur = saved;
-  } catch (e) { /* localStorage が使えない環境では ja 既定 */ }
+  } catch (e) { /* localStorage が使えない環境では en 既定 */ }
 
   function dictHas(key) {
-    return (DICT[cur] && DICT[cur][key] !== undefined) || (DICT.ja && DICT.ja[key] !== undefined);
+    return (DICT[cur] && DICT[cur][key] !== undefined)
+      || (DICT.en && DICT.en[key] !== undefined)
+      || (DICT.ja && DICT.ja[key] !== undefined);
   }
   function t(key, vars) {
     var s = (DICT[cur] && DICT[cur][key] !== undefined) ? DICT[cur][key]
-      : (DICT.ja[key] !== undefined ? DICT.ja[key] : key);
+      : (DICT.en[key] !== undefined ? DICT.en[key]
+      : (DICT.ja[key] !== undefined ? DICT.ja[key] : key));
     if (vars) {
       for (var k in vars) {
         if (Object.prototype.hasOwnProperty.call(vars, k)) {
@@ -8223,7 +8231,7 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
   const $ = (id) => document.getElementById(id);
   // 多言語化: 辞書は js/i18n.js が唯一の正。表示文言は必ず t() 経由で引く。
   const t = (key, vars) => (window.t ? window.t(key, vars) : key);
-  const loc = () => (window.Lang ? window.Lang.locale() : "ja-JP");
+  const loc = () => (window.Lang ? window.Lang.locale() : "en-US");
   const cfg = HLClient.config;
   const WS_URL = HLClient.net().isMainnet
     ? "wss://api.hyperliquid.xyz/ws"
