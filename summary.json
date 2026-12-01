@@ -1,991 +1,961 @@
 {
  "generated_from": {
-  "whale_snapshot": "snapshot_2026-11-30T08-59-13Z.json",
-  "whale_prev_snapshot": "snapshot_2026-11-30T03-30-19Z.json",
-  "liq_snapshot": "snapshot_2026-11-30T08-57-17Z.json"
+  "whale_snapshot": "snapshot_2026-12-01T09-50-44Z.json",
+  "whale_prev_snapshot": "snapshot_2026-12-01T07-25-39Z.json",
+  "liq_snapshot": "snapshot_2026-12-01T09-48-53Z.json"
  },
  "whale_meta": {
-  "taken_at_utc": "2026-11-30T08:59:13.724045+00:00",
-  "sample_size": 921,
+  "taken_at_utc": "2026-12-01T09:50:44.397637+00:00",
+  "sample_size": 923,
   "errors": 0
  },
  "liq_meta": {
-  "collected_at_utc": "2026-11-30T08:57:17.072505+00:00",
-  "addresses_polled": 8757,
-  "watchlist_count": 559,
+  "collected_at_utc": "2026-12-01T09:48:53.803498+00:00",
+  "addresses_polled": 8751,
+  "watchlist_count": 588,
   "range_pct": 15.0
  },
  "coins": {
   "BTC": {
    "whale": {
-    "long_accounts": 80,
-    "short_accounts": 88,
-    "long_usd": 331191531.43,
-    "short_usd": 592467923.32,
-    "ls_ratio_size": 0.559,
-    "ls_ratio_accounts": 0.909,
+    "long_accounts": 86,
+    "short_accounts": 91,
+    "long_usd": 373742490.24,
+    "short_usd": 508768996.11,
+    "ls_ratio_size": 0.735,
+    "ls_ratio_accounts": 0.945,
     "movers": [
-     {
-      "address": "0x1f250df59a777d61cb8bd043c12970f3afe4f925",
-      "from_usd": 0.0,
-      "to_usd": -89320200.0,
-      "delta_usd": -89320200.0
-     },
      {
       "address": "0x04889bbfa46fcf754ba06b1ca6d3e83265dcd87d",
       "from_usd": 0.0,
-      "to_usd": -59546800.0,
-      "delta_usd": -59546800.0
+      "to_usd": 64277850.0,
+      "delta_usd": 64277850.0
      },
      {
       "address": "0xecb63caa47c7c4e77f60f1ce858cf28dc2b82b00",
-      "from_usd": -6768020.05,
-      "to_usd": 27097830.04,
-      "delta_usd": 33865850.09
+      "from_usd": -5224945.3,
+      "to_usd": -15165722.02,
+      "delta_usd": -9940776.72
      },
      {
-      "address": "0x8455193b0490ad091819000b01cd9bb833ac974b",
-      "from_usd": -30973701.87,
-      "to_usd": -10693605.57,
-      "delta_usd": 20280096.3
+      "address": "0xf29c6bc1147a841519b382459a6d7a373c6b9971",
+      "from_usd": 0.0,
+      "to_usd": 6120900.0,
+      "delta_usd": 6120900.0
      },
      {
-      "address": "0xdcb45a8992c3cea077c3d631ee92572f64778858",
-      "from_usd": 18225907.02,
-      "to_usd": 2394745.42,
-      "delta_usd": -15831161.59
+      "address": "0x64b766b07362405a9cc19c2226490f3015929da9",
+      "from_usd": 44861355.7,
+      "to_usd": 39560435.04,
+      "delta_usd": -5300920.65
+     },
+     {
+      "address": "0x7fdafde5cfb5465924316eced2d3715494c517d1",
+      "from_usd": -46959085.43,
+      "to_usd": -51778475.47,
+      "delta_usd": -4819390.04
      }
     ],
     "change": {
-     "long_accounts": -3,
-     "short_accounts": 0,
-     "long_usd": -760574.62,
-     "short_usd": 113070790.87
+     "long_accounts": -1,
+     "short_accounts": -1,
+     "long_usd": 59818570.88,
+     "short_usd": 17673057.3
     }
    },
    "liq": {
-    "mark_px": 59525.0,
-    "long_within_usd": 209652016.39,
-    "short_within_usd": 214477911.23,
-    "long_beyond_usd": 437629955.83,
-    "short_beyond_usd": 640020067.77,
-    "positions_found": 1197,
+    "mark_px": 61198.0,
+    "long_within_usd": 294955431.64,
+    "short_within_usd": 166375777.27,
+    "long_beyond_usd": 483661469.64,
+    "short_beyond_usd": 609515905.4,
+    "positions_found": 1255,
     "top_long_clusters": [
+     {
+      "from_pct": -7,
+      "to_pct": -6,
+      "price_from": 56914.14,
+      "price_to": 57526.12,
+      "usd": 96787412.93
+     },
+     {
+      "from_pct": -10,
+      "to_pct": -9,
+      "price_from": 55078.2,
+      "price_to": 55690.18,
+      "usd": 60017310.31
+     },
      {
       "from_pct": -8,
       "to_pct": -7,
-      "price_from": 54763.0,
-      "price_to": 55358.25,
-      "usd": 60810374.87
-     },
-     {
-      "from_pct": -5,
-      "to_pct": -4,
-      "price_from": 56548.75,
-      "price_to": 57144.0,
-      "usd": 27639630.06
-     },
-     {
-      "from_pct": -6,
-      "to_pct": -5,
-      "price_from": 55953.5,
-      "price_to": 56548.75,
-      "usd": 19586995.26
+      "price_from": 56302.16,
+      "price_to": 56914.14,
+      "usd": 30759636.97
      }
     ],
     "top_short_clusters": [
      {
-      "from_pct": 1,
-      "to_pct": 2,
-      "price_from": 60120.25,
-      "price_to": 60715.5,
-      "usd": 91394307.35
+      "from_pct": 14,
+      "to_pct": 15,
+      "price_from": 69765.72,
+      "price_to": 70377.7,
+      "usd": 91443078.87
      },
      {
-      "from_pct": 8,
-      "to_pct": 9,
-      "price_from": 64287.0,
-      "price_to": 64882.25,
-      "usd": 62563026.51
+      "from_pct": 0,
+      "to_pct": 1,
+      "price_from": 61198.0,
+      "price_to": 61809.98,
+      "usd": 19070767.3
      },
      {
-      "from_pct": 5,
-      "to_pct": 6,
-      "price_from": 62501.25,
-      "price_to": 63096.5,
-      "usd": 12023330.78
+      "from_pct": 4,
+      "to_pct": 5,
+      "price_from": 63645.92,
+      "price_to": 64257.9,
+      "usd": 14798868.36
      }
     ],
     "buckets": [
      {
       "from_pct": -15,
       "to_pct": -14,
-      "long_usd": 4485286.45,
+      "long_usd": 8557772.42,
       "short_usd": 0.0
      },
      {
       "from_pct": -14,
       "to_pct": -13,
-      "long_usd": 1700356.97,
+      "long_usd": 2881679.13,
       "short_usd": 0.0
      },
      {
       "from_pct": -13,
       "to_pct": -12,
-      "long_usd": 13351646.12,
+      "long_usd": 16255600.15,
       "short_usd": 0.0
      },
      {
       "from_pct": -12,
       "to_pct": -11,
-      "long_usd": 2808547.65,
+      "long_usd": 2584737.04,
       "short_usd": 0.0
      },
      {
       "from_pct": -11,
       "to_pct": -10,
-      "long_usd": 772464.2,
+      "long_usd": 21287473.22,
       "short_usd": 0.0
      },
      {
       "from_pct": -10,
       "to_pct": -9,
-      "long_usd": 18456763.18,
+      "long_usd": 60017310.31,
       "short_usd": 0.0
      },
      {
       "from_pct": -9,
       "to_pct": -8,
-      "long_usd": 9899194.58,
+      "long_usd": 10235582.39,
       "short_usd": 0.0
      },
      {
       "from_pct": -8,
       "to_pct": -7,
-      "long_usd": 60810374.87,
+      "long_usd": 30759636.97,
       "short_usd": 0.0
      },
      {
       "from_pct": -7,
       "to_pct": -6,
-      "long_usd": 14116561.74,
+      "long_usd": 96787412.93,
       "short_usd": 0.0
      },
      {
       "from_pct": -6,
       "to_pct": -5,
-      "long_usd": 19586995.26,
+      "long_usd": 12801266.66,
       "short_usd": 0.0
      },
      {
       "from_pct": -5,
       "to_pct": -4,
-      "long_usd": 27639630.06,
+      "long_usd": 5942349.46,
       "short_usd": 0.0
      },
      {
       "from_pct": -4,
       "to_pct": -3,
-      "long_usd": 17145063.5,
+      "long_usd": 19495880.36,
       "short_usd": 0.0
      },
      {
       "from_pct": -3,
       "to_pct": -2,
-      "long_usd": 4729500.4,
+      "long_usd": 4252127.03,
       "short_usd": 0.0
      },
      {
       "from_pct": -2,
       "to_pct": -1,
-      "long_usd": 11126976.68,
-      "short_usd": 0.0
-     },
-     {
-      "from_pct": -1,
-      "to_pct": 0,
-      "long_usd": 3022654.74,
+      "long_usd": 3096603.56,
       "short_usd": 0.0
      },
      {
       "from_pct": 0,
       "to_pct": 1,
       "long_usd": 0.0,
-      "short_usd": 71143.23
+      "short_usd": 19070767.3
      },
      {
       "from_pct": 1,
       "to_pct": 2,
       "long_usd": 0.0,
-      "short_usd": 91394307.35
+      "short_usd": 8534100.38
      },
      {
       "from_pct": 2,
       "to_pct": 3,
       "long_usd": 0.0,
-      "short_usd": 3403548.12
+      "short_usd": 3569270.46
      },
      {
       "from_pct": 3,
       "to_pct": 4,
       "long_usd": 0.0,
-      "short_usd": 10609998.03
+      "short_usd": 4314575.08
      },
      {
       "from_pct": 4,
       "to_pct": 5,
       "long_usd": 0.0,
-      "short_usd": 1971799.88
+      "short_usd": 14798868.36
      },
      {
       "from_pct": 5,
       "to_pct": 6,
       "long_usd": 0.0,
-      "short_usd": 12023330.78
+      "short_usd": 930191.23
      },
      {
       "from_pct": 6,
       "to_pct": 7,
       "long_usd": 0.0,
-      "short_usd": 5982088.32
+      "short_usd": 4980569.88
      },
      {
       "from_pct": 7,
       "to_pct": 8,
       "long_usd": 0.0,
-      "short_usd": 2074748.63
+      "short_usd": 3258115.47
      },
      {
       "from_pct": 8,
       "to_pct": 9,
       "long_usd": 0.0,
-      "short_usd": 62563026.51
+      "short_usd": 6227070.14
      },
      {
       "from_pct": 9,
       "to_pct": 10,
       "long_usd": 0.0,
-      "short_usd": 6423305.64
+      "short_usd": 1480737.13
      },
      {
       "from_pct": 10,
       "to_pct": 11,
       "long_usd": 0.0,
-      "short_usd": 4865505.08
+      "short_usd": 2144272.62
      },
      {
       "from_pct": 11,
       "to_pct": 12,
       "long_usd": 0.0,
-      "short_usd": 1667487.28
+      "short_usd": 877140.33
      },
      {
       "from_pct": 12,
       "to_pct": 13,
       "long_usd": 0.0,
-      "short_usd": 5799149.38
+      "short_usd": 4076981.99
      },
      {
       "from_pct": 13,
       "to_pct": 14,
       "long_usd": 0.0,
-      "short_usd": 1520951.7
+      "short_usd": 670038.02
      },
      {
       "from_pct": 14,
       "to_pct": 15,
       "long_usd": 0.0,
-      "short_usd": 4107521.29
+      "short_usd": 91443078.87
      }
     ]
    }
   },
   "ETH": {
    "whale": {
-    "long_accounts": 46,
+    "long_accounts": 52,
     "short_accounts": 52,
-    "long_usd": 194929149.07,
-    "short_usd": 242873360.71,
-    "ls_ratio_size": 0.803,
-    "ls_ratio_accounts": 0.885,
+    "long_usd": 169670570.55,
+    "short_usd": 245328606.09,
+    "ls_ratio_size": 0.692,
+    "ls_ratio_accounts": 1.0,
     "movers": [
      {
-      "address": "0x524ed67d718b4f62558fd9ac5f977bd5e51c0de0",
-      "from_usd": 0.0,
-      "to_usd": 9954660.0,
-      "delta_usd": 9954660.0
-     },
-     {
-      "address": "0xecb63caa47c7c4e77f60f1ce858cf28dc2b82b00",
-      "from_usd": -19887838.9,
-      "to_usd": -21853186.61,
-      "delta_usd": -1965347.71
-     },
-     {
-      "address": "0xfc667adba8d4837586078f4fdcdc29804337ca06",
-      "from_usd": -6609178.9,
-      "to_usd": -8522778.74,
-      "delta_usd": -1913599.85
+      "address": "0x5f64c8c5c5d0811130c3a314bcf2c791aa6e6452",
+      "from_usd": -1510234.84,
+      "to_usd": 0.0,
+      "delta_usd": 1510234.84
      },
      {
       "address": "0xa61c57d0d1a83c02542092b431999b9870dd66b9",
-      "from_usd": 13360.16,
-      "to_usd": 1141412.64,
-      "delta_usd": 1128052.48
+      "from_usd": 1169049.6,
+      "to_usd": 13684.0,
+      "delta_usd": -1155365.6
      },
      {
-      "address": "0x28473085ba4aa761eb541914f50a75dd685cd47b",
-      "from_usd": 129538.8,
-      "to_usd": 991289.5,
-      "delta_usd": 861750.7
+      "address": "0x3bcae23e8c380dab4732e9a159c0456f12d866f3",
+      "from_usd": -1025098.05,
+      "to_usd": 0.0,
+      "delta_usd": 1025098.05
+     },
+     {
+      "address": "0x524ed67d718b4f62558fd9ac5f977bd5e51c0de0",
+      "from_usd": 11894400.0,
+      "to_usd": 12836250.0,
+      "delta_usd": 941850.0
+     },
+     {
+      "address": "0xc5329be87ddadb4e5c8ef0bf01e9f1d43e041412",
+      "from_usd": 0.0,
+      "to_usd": -807507.51,
+      "delta_usd": -807507.51
      }
     ],
     "change": {
      "long_accounts": -2,
-     "short_accounts": -1,
-     "long_usd": 9775846.8,
-     "short_usd": 926840.58
+     "short_accounts": -2,
+     "long_usd": 1632861.16,
+     "short_usd": 1216061.41
     }
    },
    "liq": {
-    "mark_px": 1658.5,
-    "long_within_usd": 53750271.77,
-    "short_within_usd": 31145963.95,
-    "long_beyond_usd": 364016247.31,
-    "short_beyond_usd": 370363576.48,
-    "positions_found": 603,
+    "mark_px": 1710.5,
+    "long_within_usd": 65343545.11,
+    "short_within_usd": 47643068.95,
+    "long_beyond_usd": 310177224.64,
+    "short_beyond_usd": 359807966.95,
+    "positions_found": 626,
     "top_long_clusters": [
      {
-      "from_pct": -5,
-      "to_pct": -4,
-      "price_from": 1575.575,
-      "price_to": 1592.16,
-      "usd": 13503366.75
+      "from_pct": -6,
+      "to_pct": -5,
+      "price_from": 1607.87,
+      "price_to": 1624.975,
+      "usd": 19944042.2
      },
      {
-      "from_pct": -14,
-      "to_pct": -13,
-      "price_from": 1426.31,
-      "price_to": 1442.895,
-      "usd": 12547000.63
+      "from_pct": -8,
+      "to_pct": -7,
+      "price_from": 1573.66,
+      "price_to": 1590.765,
+      "usd": 14324018.36
      },
      {
-      "from_pct": -4,
-      "to_pct": -3,
-      "price_from": 1592.16,
-      "price_to": 1608.745,
-      "usd": 10628389.12
+      "from_pct": -7,
+      "to_pct": -6,
+      "price_from": 1590.765,
+      "price_to": 1607.87,
+      "usd": 12801646.74
      }
     ],
     "top_short_clusters": [
      {
-      "from_pct": 10,
-      "to_pct": 11,
-      "price_from": 1824.35,
-      "price_to": 1840.935,
-      "usd": 21414232.52
+      "from_pct": 14,
+      "to_pct": 15,
+      "price_from": 1949.97,
+      "price_to": 1967.075,
+      "usd": 29471889.72
      },
      {
-      "from_pct": 4,
-      "to_pct": 5,
-      "price_from": 1724.84,
-      "price_to": 1741.425,
-      "usd": 5672332.66
+      "from_pct": 1,
+      "to_pct": 2,
+      "price_from": 1727.605,
+      "price_to": 1744.71,
+      "usd": 8091191.18
      },
      {
-      "from_pct": 6,
-      "to_pct": 7,
-      "price_from": 1758.01,
-      "price_to": 1774.595,
-      "usd": 2474003.11
+      "from_pct": 7,
+      "to_pct": 8,
+      "price_from": 1830.235,
+      "price_to": 1847.34,
+      "usd": 6725493.06
      }
     ],
     "buckets": [
      {
       "from_pct": -15,
       "to_pct": -14,
-      "long_usd": 2548944.75,
+      "long_usd": 153373.53,
       "short_usd": 0.0
      },
      {
       "from_pct": -14,
       "to_pct": -13,
-      "long_usd": 12547000.63,
+      "long_usd": 10358789.0,
       "short_usd": 0.0
      },
      {
       "from_pct": -13,
       "to_pct": -12,
-      "long_usd": 1656.52,
+      "long_usd": 218150.59,
       "short_usd": 0.0
      },
      {
       "from_pct": -12,
       "to_pct": -11,
-      "long_usd": 204930.79,
+      "long_usd": 2639650.0,
       "short_usd": 0.0
      },
      {
       "from_pct": -11,
       "to_pct": -10,
-      "long_usd": 9954312.17,
+      "long_usd": 943782.43,
       "short_usd": 0.0
      },
      {
       "from_pct": -10,
       "to_pct": -9,
-      "long_usd": 2697165.55,
+      "long_usd": 1800701.62,
       "short_usd": 0.0
      },
      {
       "from_pct": -9,
       "to_pct": -8,
-      "long_usd": 601811.0,
+      "long_usd": 1185367.28,
       "short_usd": 0.0
      },
      {
       "from_pct": -8,
       "to_pct": -7,
-      "long_usd": 389792.34,
+      "long_usd": 14324018.36,
       "short_usd": 0.0
      },
      {
       "from_pct": -7,
       "to_pct": -6,
-      "long_usd": 262646.84,
+      "long_usd": 12801646.74,
       "short_usd": 0.0
      },
      {
       "from_pct": -6,
       "to_pct": -5,
-      "long_usd": 49396.46,
+      "long_usd": 19944042.2,
       "short_usd": 0.0
      },
      {
       "from_pct": -5,
       "to_pct": -4,
-      "long_usd": 13503366.75,
+      "long_usd": 455158.92,
       "short_usd": 0.0
      },
      {
       "from_pct": -4,
       "to_pct": -3,
-      "long_usd": 10628389.12,
+      "long_usd": 418884.5,
       "short_usd": 0.0
      },
      {
       "from_pct": -3,
       "to_pct": -2,
-      "long_usd": 292987.21,
-      "short_usd": 0.0
-     },
-     {
-      "from_pct": -2,
-      "to_pct": -1,
-      "long_usd": 67871.64,
+      "long_usd": 99979.94,
       "short_usd": 0.0
      },
      {
       "from_pct": 1,
       "to_pct": 2,
       "long_usd": 0.0,
-      "short_usd": 86332.74
+      "short_usd": 8091191.18
      },
      {
       "from_pct": 2,
       "to_pct": 3,
       "long_usd": 0.0,
-      "short_usd": 53099.34
+      "short_usd": 496126.18
      },
      {
       "from_pct": 3,
       "to_pct": 4,
       "long_usd": 0.0,
-      "short_usd": 104697.64
+      "short_usd": 195368.5
      },
      {
       "from_pct": 4,
       "to_pct": 5,
       "long_usd": 0.0,
-      "short_usd": 5672332.66
-     },
-     {
-      "from_pct": 5,
-      "to_pct": 6,
-      "long_usd": 0.0,
-      "short_usd": 489680.19
+      "short_usd": 47268.19
      },
      {
       "from_pct": 6,
       "to_pct": 7,
       "long_usd": 0.0,
-      "short_usd": 2474003.11
+      "short_usd": 1782332.78
      },
      {
       "from_pct": 7,
       "to_pct": 8,
       "long_usd": 0.0,
-      "short_usd": 53077.59
+      "short_usd": 6725493.06
+     },
+     {
+      "from_pct": 8,
+      "to_pct": 9,
+      "long_usd": 0.0,
+      "short_usd": 795477.09
      },
      {
       "from_pct": 9,
       "to_pct": 10,
       "long_usd": 0.0,
-      "short_usd": 53341.16
+      "short_usd": 13.29
      },
      {
       "from_pct": 10,
       "to_pct": 11,
       "long_usd": 0.0,
-      "short_usd": 21414232.52
-     },
-     {
-      "from_pct": 11,
-      "to_pct": 12,
-      "long_usd": 0.0,
-      "short_usd": 678919.0
+      "short_usd": 37908.95
      },
      {
       "from_pct": 14,
       "to_pct": 15,
       "long_usd": 0.0,
-      "short_usd": 66248.0
+      "short_usd": 29471889.72
      }
     ]
    }
   },
   "ZEC": {
    "whale": {
-    "long_accounts": 42,
-    "short_accounts": 52,
-    "long_usd": 46804075.29,
-    "short_usd": 67953065.36,
-    "ls_ratio_size": 0.689,
-    "ls_ratio_accounts": 0.808,
+    "long_accounts": 40,
+    "short_accounts": 50,
+    "long_usd": 50121013.73,
+    "short_usd": 79887382.88,
+    "ls_ratio_size": 0.627,
+    "ls_ratio_accounts": 0.8,
     "movers": [
      {
-      "address": "0x874226b22939904f436ff0434e1fd0ab257c8427",
-      "from_usd": 13084900.0,
-      "to_usd": 11295600.0,
-      "delta_usd": -1789300.0
+      "address": "0x7fdafde5cfb5465924316eced2d3715494c517d1",
+      "from_usd": -18701533.71,
+      "to_usd": -20163635.02,
+      "delta_usd": -1462101.31
      },
      {
-      "address": "0x77375a8c9d13bf79afb2a87f1b0ac1dfd5f5bf66",
-      "from_usd": -1797719.62,
-      "to_usd": -96056.9,
-      "delta_usd": 1701662.72
+      "address": "0xf29c6bc1147a841519b382459a6d7a373c6b9971",
+      "from_usd": 840530.0,
+      "to_usd": 1688640.0,
+      "delta_usd": 848110.0
      },
      {
-      "address": "0x4d470e0a241c3d7321b4b6c6f23f214db85bfa47",
-      "from_usd": 1369562.08,
-      "to_usd": 2635731.35,
-      "delta_usd": 1266169.27
+      "address": "0xd4c1f7e8d876c4749228d515473d36f919583d1d",
+      "from_usd": -3432567.27,
+      "to_usd": -4004640.9,
+      "delta_usd": -572073.63
      },
      {
-      "address": "0xb4a3349619ff3da514b42bd7a124947aaf2b9210",
-      "from_usd": -1230576.0,
-      "to_usd": -301166.52,
-      "delta_usd": 929409.48
+      "address": "0xa61c57d0d1a83c02542092b431999b9870dd66b9",
+      "from_usd": 578449.76,
+      "to_usd": 6751.6,
+      "delta_usd": -571698.16
      },
      {
-      "address": "0xdcb45a8992c3cea077c3d631ee92572f64778858",
-      "from_usd": 5133821.47,
-      "to_usd": 6014072.26,
-      "delta_usd": 880250.78
+      "address": "0x3bcae23e8c380dab4732e9a159c0456f12d866f3",
+      "from_usd": -538233.39,
+      "to_usd": 0.0,
+      "delta_usd": 538233.39
      }
     ],
     "change": {
      "long_accounts": -2,
-     "short_accounts": -1,
-     "long_usd": -1435912.92,
-     "short_usd": -4148031.9
+     "short_accounts": 1,
+     "long_usd": 514741.74,
+     "short_usd": 2428975.87
     }
    },
    "liq": {
-    "mark_px": 753.03,
-    "long_within_usd": 23771904.34,
-    "short_within_usd": 9208545.75,
-    "long_beyond_usd": 72348759.87,
-    "short_beyond_usd": 109528179.74,
-    "positions_found": 514,
+    "mark_px": 844.4121,
+    "long_within_usd": 7844496.53,
+    "short_within_usd": 12649464.61,
+    "long_beyond_usd": 104972509.99,
+    "short_beyond_usd": 112521204.63,
+    "positions_found": 530,
     "top_long_clusters": [
      {
-      "from_pct": -9,
-      "to_pct": -8,
-      "price_from": 685.2573,
-      "price_to": 692.7876,
-      "usd": 16107082.02
+      "from_pct": -12,
+      "to_pct": -11,
+      "price_from": 743.0826,
+      "price_to": 751.5268,
+      "usd": 2935975.0
      },
      {
-      "from_pct": -7,
-      "to_pct": -6,
-      "price_from": 700.3179,
-      "price_to": 707.8482,
-      "usd": 6147547.45
+      "from_pct": -15,
+      "to_pct": -14,
+      "price_from": 717.7503,
+      "price_to": 726.1944,
+      "usd": 1294166.54
      },
      {
-      "from_pct": -10,
-      "to_pct": -9,
-      "price_from": 677.727,
-      "price_to": 685.2573,
-      "usd": 428512.31
+      "from_pct": -5,
+      "to_pct": -4,
+      "price_from": 802.1915,
+      "price_to": 810.6356,
+      "usd": 1255653.07
      }
     ],
     "top_short_clusters": [
      {
-      "from_pct": 9,
-      "to_pct": 10,
-      "price_from": 820.8027,
-      "price_to": 828.333,
-      "usd": 6603311.09
+      "from_pct": 7,
+      "to_pct": 8,
+      "price_from": 903.5209,
+      "price_to": 911.9651,
+      "usd": 9311511.35
      },
      {
-      "from_pct": 14,
-      "to_pct": 15,
-      "price_from": 858.4542,
-      "price_to": 865.9845,
-      "usd": 1646625.11
+      "from_pct": 10,
+      "to_pct": 11,
+      "price_from": 928.8533,
+      "price_to": 937.2974,
+      "usd": 1684968.37
      },
      {
-      "from_pct": 11,
-      "to_pct": 12,
-      "price_from": 835.8633,
-      "price_to": 843.3936,
-      "usd": 361664.7
+      "from_pct": 13,
+      "to_pct": 14,
+      "price_from": 954.1857,
+      "price_to": 962.6298,
+      "usd": 938035.85
      }
     ],
     "buckets": [
      {
       "from_pct": -15,
       "to_pct": -14,
-      "long_usd": 93660.61,
+      "long_usd": 1294166.54,
       "short_usd": 0.0
      },
      {
       "from_pct": -14,
       "to_pct": -13,
-      "long_usd": 158135.25,
+      "long_usd": 258484.09,
       "short_usd": 0.0
      },
      {
       "from_pct": -13,
       "to_pct": -12,
-      "long_usd": 209199.47,
+      "long_usd": 437897.11,
       "short_usd": 0.0
      },
      {
       "from_pct": -12,
       "to_pct": -11,
-      "long_usd": 166067.73,
-      "short_usd": 0.0
-     },
-     {
-      "from_pct": -11,
-      "to_pct": -10,
-      "long_usd": 64530.45,
+      "long_usd": 2935975.0,
       "short_usd": 0.0
      },
      {
       "from_pct": -10,
       "to_pct": -9,
-      "long_usd": 428512.31,
-      "short_usd": 0.0
-     },
-     {
-      "from_pct": -9,
-      "to_pct": -8,
-      "long_usd": 16107082.02,
+      "long_usd": 376320.4,
       "short_usd": 0.0
      },
      {
       "from_pct": -8,
       "to_pct": -7,
-      "long_usd": 397169.04,
+      "long_usd": 461440.4,
       "short_usd": 0.0
      },
      {
       "from_pct": -7,
       "to_pct": -6,
-      "long_usd": 6147547.45,
+      "long_usd": 419650.0,
       "short_usd": 0.0
+     },
+     {
+      "from_pct": -6,
+      "to_pct": -5,
+      "long_usd": 404238.85,
+      "short_usd": 0.0
+     },
+     {
+      "from_pct": -5,
+      "to_pct": -4,
+      "long_usd": 1255653.07,
+      "short_usd": 0.0
+     },
+     {
+      "from_pct": -4,
+      "to_pct": -3,
+      "long_usd": 671.07,
+      "short_usd": 0.0
+     },
+     {
+      "from_pct": 3,
+      "to_pct": 4,
+      "long_usd": 0.0,
+      "short_usd": 272962.07
      },
      {
       "from_pct": 4,
       "to_pct": 5,
       "long_usd": 0.0,
-      "short_usd": 150413.81
+      "short_usd": 95978.29
+     },
+     {
+      "from_pct": 5,
+      "to_pct": 6,
+      "long_usd": 0.0,
+      "short_usd": 75845.51
      },
      {
       "from_pct": 6,
       "to_pct": 7,
       "long_usd": 0.0,
-      "short_usd": 55109.7
+      "short_usd": 113424.3
      },
      {
       "from_pct": 7,
       "to_pct": 8,
       "long_usd": 0.0,
-      "short_usd": 224161.42
-     },
-     {
-      "from_pct": 8,
-      "to_pct": 9,
-      "long_usd": 0.0,
-      "short_usd": 3550.1
+      "short_usd": 9311511.35
      },
      {
       "from_pct": 9,
       "to_pct": 10,
       "long_usd": 0.0,
-      "short_usd": 6603311.09
+      "short_usd": 7757.95
      },
      {
-      "from_pct": 11,
-      "to_pct": 12,
+      "from_pct": 10,
+      "to_pct": 11,
       "long_usd": 0.0,
-      "short_usd": 361664.7
+      "short_usd": 1684968.37
      },
      {
-      "from_pct": 12,
-      "to_pct": 13,
+      "from_pct": 13,
+      "to_pct": 14,
       "long_usd": 0.0,
-      "short_usd": 163709.82
+      "short_usd": 938035.85
      },
      {
       "from_pct": 14,
       "to_pct": 15,
       "long_usd": 0.0,
-      "short_usd": 1646625.11
+      "short_usd": 148980.91
      }
     ]
    }
   },
   "HYPE": {
    "whale": {
-    "long_accounts": 66,
-    "short_accounts": 64,
-    "long_usd": 322381448.86,
-    "short_usd": 213099377.67,
-    "ls_ratio_size": 1.513,
-    "ls_ratio_accounts": 1.031,
+    "long_accounts": 73,
+    "short_accounts": 65,
+    "long_usd": 338484498.05,
+    "short_usd": 228536410.61,
+    "ls_ratio_size": 1.481,
+    "ls_ratio_accounts": 1.123,
     "movers": [
      {
-      "address": "0x4d470e0a241c3d7321b4b6c6f23f214db85bfa47",
-      "from_usd": 3301916.16,
-      "to_usd": 6641300.0,
-      "delta_usd": 3339383.84
+      "address": "0xecb63caa47c7c4e77f60f1ce858cf28dc2b82b00",
+      "from_usd": -9098498.3,
+      "to_usd": -10965705.7,
+      "delta_usd": -1867207.4
      },
      {
-      "address": "0xbf732ea04197942783e34730ed6e0f6099575d58",
-      "from_usd": 357678.71,
-      "to_usd": 2658800.0,
-      "delta_usd": 2301121.29
+      "address": "0x082e843a431aef031264dc232693dd710aedca88",
+      "from_usd": 94786850.06,
+      "to_usd": 96257975.53,
+      "delta_usd": 1471125.48
      },
      {
-      "address": "0xfc667adba8d4837586078f4fdcdc29804337ca06",
-      "from_usd": -7585725.23,
-      "to_usd": -9356821.22,
-      "delta_usd": -1771095.99
-     },
-     {
-      "address": "0x54dbc1fbf6b1cd59807db61109b1d9eb91fd1a04",
-      "from_usd": 1006140.0,
-      "to_usd": 2658787.37,
-      "delta_usd": 1652647.37
-     },
-     {
-      "address": "0xdcb45a8992c3cea077c3d631ee92572f64778858",
-      "from_usd": 0.0,
-      "to_usd": 1576347.35,
-      "delta_usd": 1576347.35
+      "address": "0x7fdafde5cfb5465924316eced2d3715494c517d1",
+      "from_usd": -8446034.3,
+      "to_usd": -9342062.9,
+      "delta_usd": -896028.6
      }
     ],
     "change": {
-     "long_accounts": 4,
-     "short_accounts": -4,
-     "long_usd": 5591089.23,
-     "short_usd": 1029637.06
+     "long_accounts": -5,
+     "short_accounts": 9,
+     "long_usd": 3982690.61,
+     "short_usd": 6876341.93
     }
    },
    "liq": {
-    "mark_px": 66.395,
-    "long_within_usd": 107155028.09,
-    "short_within_usd": 46131272.73,
-    "long_beyond_usd": 331310502.91,
-    "short_beyond_usd": 359503807.77,
-    "positions_found": 975,
+    "mark_px": 69.699,
+    "long_within_usd": 19081218.93,
+    "short_within_usd": 24583603.22,
+    "long_beyond_usd": 452999376.5,
+    "short_beyond_usd": 389775196.16,
+    "positions_found": 988,
     "top_long_clusters": [
      {
-      "from_pct": -14,
-      "to_pct": -13,
-      "price_from": 57.0997,
-      "price_to": 57.7636,
-      "usd": 91638972.75
+      "from_pct": -8,
+      "to_pct": -7,
+      "price_from": 64.1231,
+      "price_to": 64.8201,
+      "usd": 6133891.47
      },
      {
-      "from_pct": -6,
-      "to_pct": -5,
-      "price_from": 62.4113,
-      "price_to": 63.0752,
-      "usd": 4688724.72
+      "from_pct": -11,
+      "to_pct": -10,
+      "price_from": 62.0321,
+      "price_to": 62.7291,
+      "usd": 5648080.06
      },
      {
-      "from_pct": -12,
-      "to_pct": -11,
-      "price_from": 58.4276,
-      "price_to": 59.0915,
-      "usd": 3505880.36
+      "from_pct": -15,
+      "to_pct": -14,
+      "price_from": 59.2441,
+      "price_to": 59.9411,
+      "usd": 3748511.86
      }
     ],
     "top_short_clusters": [
      {
       "from_pct": 14,
       "to_pct": 15,
-      "price_from": 75.6903,
-      "price_to": 76.3542,
-      "usd": 31477609.44
+      "price_from": 79.4569,
+      "price_to": 80.1538,
+      "usd": 21989131.44
      },
      {
-      "from_pct": 9,
-      "to_pct": 10,
-      "price_from": 72.3705,
-      "price_to": 73.0345,
-      "usd": 6798792.76
+      "from_pct": 12,
+      "to_pct": 13,
+      "price_from": 78.0629,
+      "price_to": 78.7599,
+      "usd": 1461206.94
      },
      {
-      "from_pct": 13,
-      "to_pct": 14,
-      "price_from": 75.0263,
-      "price_to": 75.6903,
-      "usd": 3238603.0
+      "from_pct": 7,
+      "to_pct": 8,
+      "price_from": 74.5779,
+      "price_to": 75.2749,
+      "usd": 867222.32
      }
     ],
     "buckets": [
      {
       "from_pct": -15,
       "to_pct": -14,
-      "long_usd": 98784.57,
+      "long_usd": 3748511.86,
       "short_usd": 0.0
      },
      {
       "from_pct": -14,
       "to_pct": -13,
-      "long_usd": 91638972.75,
+      "long_usd": 9339.64,
       "short_usd": 0.0
      },
      {
       "from_pct": -13,
       "to_pct": -12,
-      "long_usd": 548480.88,
+      "long_usd": 184245.35,
       "short_usd": 0.0
      },
      {
       "from_pct": -12,
       "to_pct": -11,
-      "long_usd": 3505880.36,
+      "long_usd": 116800.94,
       "short_usd": 0.0
      },
      {
       "from_pct": -11,
       "to_pct": -10,
-      "long_usd": 211872.4,
+      "long_usd": 5648080.06,
       "short_usd": 0.0
      },
      {
       "from_pct": -10,
       "to_pct": -9,
-      "long_usd": 134846.91,
+      "long_usd": 1887277.04,
       "short_usd": 0.0
      },
      {
       "from_pct": -9,
       "to_pct": -8,
-      "long_usd": 2715092.25,
+      "long_usd": 514814.42,
       "short_usd": 0.0
      },
      {
       "from_pct": -8,
       "to_pct": -7,
-      "long_usd": 53248.0,
+      "long_usd": 6133891.47,
       "short_usd": 0.0
      },
      {
       "from_pct": -7,
       "to_pct": -6,
-      "long_usd": 823666.85,
+      "long_usd": 121949.69,
       "short_usd": 0.0
      },
      {
       "from_pct": -6,
       "to_pct": -5,
-      "long_usd": 4688724.72,
+      "long_usd": 716308.46,
       "short_usd": 0.0
      },
      {
-      "from_pct": -5,
-      "to_pct": -4,
-      "long_usd": 2704289.08,
-      "short_usd": 0.0
+      "from_pct": 1,
+      "to_pct": 2,
+      "long_usd": 0.0,
+      "short_usd": 51374.03
      },
      {
-      "from_pct": -4,
-      "to_pct": -3,
-      "long_usd": 31169.31,
-      "short_usd": 0.0
+      "from_pct": 3,
+      "to_pct": 4,
+      "long_usd": 0.0,
+      "short_usd": 62513.12
      },
      {
       "from_pct": 4,
       "to_pct": 5,
       "long_usd": 0.0,
-      "short_usd": 170164.99
+      "short_usd": 27067.55
+     },
+     {
+      "from_pct": 5,
+      "to_pct": 6,
+      "long_usd": 0.0,
+      "short_usd": 46451.97
      },
      {
       "from_pct": 6,
       "to_pct": 7,
       "long_usd": 0.0,
-      "short_usd": 15541.86
+      "short_usd": 17913.83
      },
      {
       "from_pct": 7,
       "to_pct": 8,
       "long_usd": 0.0,
-      "short_usd": 8240.64
-     },
-     {
-      "from_pct": 8,
-      "to_pct": 9,
-      "long_usd": 0.0,
-      "short_usd": 2433685.61
+      "short_usd": 867222.32
      },
      {
       "from_pct": 9,
       "to_pct": 10,
       "long_usd": 0.0,
-      "short_usd": 6798792.76
-     },
-     {
-      "from_pct": 11,
-      "to_pct": 12,
-      "long_usd": 0.0,
-      "short_usd": 730456.86
+      "short_usd": 60722.02
      },
      {
       "from_pct": 12,
       "to_pct": 13,
       "long_usd": 0.0,
-      "short_usd": 1258177.57
-     },
-     {
-      "from_pct": 13,
-      "to_pct": 14,
-      "long_usd": 0.0,
-      "short_usd": 3238603.0
+      "short_usd": 1461206.94
      },
      {
       "from_pct": 14,
       "to_pct": 15,
       "long_usd": 0.0,
-      "short_usd": 31477609.44
+      "short_usd": 21989131.44
      }
     ]
    }
@@ -995,111 +965,111 @@
   "by_value": [
    {
     "address": "0xa822a9ceb6d6cb5b565bd10098abcfa9cf18d748",
-    "account_value": 13360849058.24,
+    "account_value": 13627240577.23,
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 19021030.09,
-    "value_delta_pct": 0.143
+    "value_delta_usd": -14078742.99,
+    "value_delta_pct": -0.103
    },
    {
     "address": "0x1c498a93b145e7a73d69691e9023f6f308e1cc3f",
-    "account_value": 4633058571.46,
+    "account_value": 4750413172.29,
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 5906939.13,
-    "value_delta_pct": 0.128
+    "value_delta_usd": -34846381.26,
+    "value_delta_pct": -0.728
    },
    {
     "address": "0x24de6b77e8bc31c40aa452926daa6bbab7a71b0f",
-    "account_value": 914996212.55,
+    "account_value": 905930907.29,
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 50295981.07,
-    "value_delta_pct": 5.817
+    "value_delta_usd": 6932592.2,
+    "value_delta_pct": 0.771
    },
    {
     "address": "0x393d0b87ed38fc779fd9611144ae649ba6082109",
-    "account_value": 598381125.05,
+    "account_value": 606040467.21,
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 8229754.76,
-    "value_delta_pct": 1.395
+    "value_delta_usd": 1184976.13,
+    "value_delta_pct": 0.196
    },
    {
     "address": "0xe6111266afdcdf0b1fe8505028cc1f7419d798a7",
-    "account_value": 448807436.68,
+    "account_value": 453294503.89,
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": -4370057.2,
-    "value_delta_pct": -0.964
+    "value_delta_usd": -1023814.6,
+    "value_delta_pct": -0.225
    },
    {
     "address": "0xaacda0c3abb5da3d13cd5c1429b0a7410aa481a6",
-    "account_value": 424928034.04,
+    "account_value": 381360031.38,
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": -2772000.01,
-    "value_delta_pct": -0.648
+    "value_delta_usd": 28000.0,
+    "value_delta_pct": 0.007
    },
    {
     "address": "0x8d68efbf06fb8cf932518bcb53705e674c4852dc",
-    "account_value": 351728493.14,
+    "account_value": 359740821.46,
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 2782864.27,
-    "value_delta_pct": 0.798
+    "value_delta_usd": -1137438.56,
+    "value_delta_pct": -0.315
    },
    {
     "address": "0x875783b13e6157e8fb70985c9602afa18e7a31d1",
-    "account_value": 209773674.65,
+    "account_value": 216050458.29,
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 2144354.51,
-    "value_delta_pct": 1.033
+    "value_delta_usd": 504768.81,
+    "value_delta_pct": 0.234
    },
    {
     "address": "0x488d2a9b70cc18ef66057a48ab3d59da1c59fe08",
-    "account_value": 207144970.23,
+    "account_value": 211731764.42,
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 5273711.34,
-    "value_delta_pct": 2.612
+    "value_delta_usd": -178780.64,
+    "value_delta_pct": -0.084
    },
    {
     "address": "0x4eb8d907136189a34c9b087950211b6a566f7819",
-    "account_value": 164082319.17,
+    "account_value": 169467724.66,
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 2256646.71,
-    "value_delta_pct": 1.394
+    "value_delta_usd": 297138.97,
+    "value_delta_pct": 0.176
    },
    {
     "address": "0x05cafe987297448f21a3c7ae0ae815fddecac655",
-    "account_value": 158968424.64,
+    "account_value": 164185753.45,
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 2186351.13,
-    "value_delta_pct": 1.395
+    "value_delta_usd": 287882.39,
+    "value_delta_pct": 0.176
    },
    {
     "address": "0xdfc24b077bc1425ad1dea75bcb6f8158e10df303",
-    "account_value": 152846275.14,
+    "account_value": 155229532.88,
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 114426.4,
-    "value_delta_pct": 0.075
+    "value_delta_usd": 369080.96,
+    "value_delta_pct": 0.238
    },
    {
     "address": "0x527366e601d2e378aa0e6f488ce318be4948065f",
@@ -1112,1757 +1082,1785 @@
    },
    {
     "address": "0x85530f0ff6496c72a619f37a60f3c1a59077737f",
-    "account_value": 128279115.47,
+    "account_value": 130911896.8,
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 3151699.14,
-    "value_delta_pct": 2.519
-   },
-   {
-    "address": "0x87f9cd15f5050a9283b8896300f7c8cf69ece2cf",
-    "account_value": 124748598.76,
-    "month_volume": 23200756293.2,
-    "positions_count": 0,
-    "top_position": null,
-    "value_delta_usd": 1098306.02,
-    "value_delta_pct": 0.888
+    "value_delta_usd": -517046.19,
+    "value_delta_pct": -0.393
    },
    {
     "address": "0x1ab185be5ff61f7b678d6a871d439307cd0752e3",
-    "account_value": 120530054.93,
+    "account_value": 123040628.02,
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 3833883.25,
-    "value_delta_pct": 3.285
+    "value_delta_usd": -813024.08,
+    "value_delta_pct": -0.656
+   },
+   {
+    "address": "0x87f9cd15f5050a9283b8896300f7c8cf69ece2cf",
+    "account_value": 120201806.75,
+    "month_volume": 24034756852.87,
+    "positions_count": 0,
+    "top_position": null,
+    "value_delta_usd": -779757.78,
+    "value_delta_pct": -0.645
    },
    {
     "address": "0x469f690213c467c39a23efacfd2816896009d7d8",
-    "account_value": 100968780.99,
+    "account_value": 100976423.03,
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 1548.96,
-    "value_delta_pct": 0.002
-   },
-   {
-    "address": "0xf5d81a135f756ca16544e53c20fc20643ec3ad53",
-    "account_value": 91830603.1,
-    "month_volume": 44623613112.94,
-    "positions_count": 31,
-    "top_position": {
-     "coin": "SOL",
-     "side": "long",
-     "szi": 894.8,
-     "usd": 64072.15
-    },
-    "value_delta_usd": -2963403.92,
-    "value_delta_pct": -3.126
+    "value_delta_usd": 623.57,
+    "value_delta_pct": 0.001
    },
    {
     "address": "0x493db0ed7514c975e9abcc110bd40c473b6763e3",
-    "account_value": 87952032.03,
+    "account_value": 90955378.61,
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 752873.42,
-    "value_delta_pct": 0.863
+    "value_delta_usd": 257980.63,
+    "value_delta_pct": 0.284
    },
    {
     "address": "0x3258e4e06929b746854c989de764efd015db3943",
-    "account_value": 87603085.27,
+    "account_value": 90521878.18,
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 1264922.5,
-    "value_delta_pct": 1.465
+    "value_delta_usd": 292022.96,
+    "value_delta_pct": 0.324
+   },
+   {
+    "address": "0xf5d81a135f756ca16544e53c20fc20643ec3ad53",
+    "account_value": 88717810.78,
+    "month_volume": 45628001981.28,
+    "positions_count": 31,
+    "top_position": {
+     "coin": "BTC",
+     "side": "short",
+     "szi": -6.03178,
+     "usd": 369169.06
+    },
+    "value_delta_usd": -640021.31,
+    "value_delta_pct": -0.716
    },
    {
     "address": "0xecb63caa47c7c4e77f60f1ce858cf28dc2b82b00",
-    "account_value": 84750732.62,
-    "month_volume": 15837064499.14,
+    "account_value": 86154841.25,
+    "month_volume": 16271211528.44,
     "positions_count": 86,
     "top_position": {
-     "coin": "BTC",
-     "side": "long",
-     "szi": 455.23444,
-     "usd": 27097830.04
+     "coin": "ETH",
+     "side": "short",
+     "szi": -10243.2121,
+     "usd": 17523062.94
     },
-    "value_delta_usd": 610049.24,
-    "value_delta_pct": 0.725
-   },
-   {
-    "address": "0x4ec8fe22a531a96c8a846aaf5cbef73202649a80",
-    "account_value": 80999654.68,
-    "month_volume": 0.0,
-    "positions_count": 0,
-    "top_position": null,
-    "value_delta_usd": 0.87,
-    "value_delta_pct": 0.0
+    "value_delta_usd": -490150.84,
+    "value_delta_pct": -0.566
    },
    {
     "address": "0xfc667adba8d4837586078f4fdcdc29804337ca06",
-    "account_value": 80349948.07,
-    "month_volume": 6571740796.26,
+    "account_value": 78878915.55,
+    "month_volume": 6751861074.56,
     "positions_count": 8,
     "top_position": {
      "coin": "HYPE",
      "side": "short",
-     "szi": -140903.25,
-     "usd": 9356821.22
+     "szi": -162611.84,
+     "usd": 11334923.35
     },
-    "value_delta_usd": -531294.33,
-    "value_delta_pct": -0.657
-   },
-   {
-    "address": "0x0d446c3372a9ba9cddef0eef7a1afab6dc0e8c0b",
-    "account_value": 76157826.64,
-    "month_volume": 0.0,
-    "positions_count": 0,
-    "top_position": null,
-    "value_delta_usd": 0.2,
-    "value_delta_pct": 0.0
+    "value_delta_usd": -424164.42,
+    "value_delta_pct": -0.535
    },
    {
     "address": "0xfec495e7432264678175bea68c4d7678944f6635",
-    "account_value": 75800672.37,
+    "account_value": 77356394.0,
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 1862352.37,
-    "value_delta_pct": 2.519
+    "value_delta_usd": -305524.78,
+    "value_delta_pct": -0.393
    },
    {
     "address": "0x7aa14144f5811aab1ba4a07f014a592f8c9d864c",
-    "account_value": 75473633.86,
+    "account_value": 77144840.38,
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 1921485.99,
-    "value_delta_pct": 2.612
+    "value_delta_usd": -65139.04,
+    "value_delta_pct": -0.084
+   },
+   {
+    "address": "0x0d446c3372a9ba9cddef0eef7a1afab6dc0e8c0b",
+    "account_value": 76500367.48,
+    "month_volume": 0.0,
+    "positions_count": 0,
+    "top_position": null,
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0xe867fbdad3291530e41530301ecb77693850c78e",
-    "account_value": 74132483.05,
-    "month_volume": 20516572.23,
+    "account_value": 75969604.69,
+    "month_volume": 21212949.99,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 1734767.65,
-    "value_delta_pct": 2.396
+    "value_delta_usd": -92100.45,
+    "value_delta_pct": -0.121
    },
    {
     "address": "0xf8e3128c778a828f079049eefb89a9041cb4af4d",
-    "account_value": 68416522.6,
+    "account_value": 69841665.51,
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 2176196.66,
-    "value_delta_pct": 3.285
+    "value_delta_usd": -461490.96,
+    "value_delta_pct": -0.656
    },
    {
     "address": "0x4e14fc11f58b64740e66e4b1aa188a4b007c0eab",
-    "account_value": 67078570.3,
+    "account_value": 69495631.34,
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 775909.02,
-    "value_delta_pct": 1.17
+    "value_delta_usd": 383781.03,
+    "value_delta_pct": 0.555
    },
    {
     "address": "0xd0e2842e830f2107f151ec0bd307c5871a3b4018",
-    "account_value": 65357749.42,
+    "account_value": 66804834.85,
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 1663945.32,
-    "value_delta_pct": 2.612
+    "value_delta_usd": -56408.22,
+    "value_delta_pct": -0.084
    },
    {
     "address": "0xbdfa4f4492dd7b7cf211209c4791af8d52bf5c50",
-    "account_value": 62833255.14,
+    "account_value": 64915707.34,
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 895630.87,
-    "value_delta_pct": 1.446
+    "value_delta_usd": 215953.39,
+    "value_delta_pct": 0.334
    },
    {
     "address": "0x85ecf584f25db6f146718b86d493e33c5af72052",
-    "account_value": 61045561.68,
-    "month_volume": 51332801473.24,
+    "account_value": 61193032.32,
+    "month_volume": 52483079840.78,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 37351.47,
-    "value_delta_pct": 0.061
+    "value_delta_usd": 1492.74,
+    "value_delta_pct": 0.002
    },
    {
     "address": "0x856c35038594767646266bc7fd68dc26480e910d",
-    "account_value": 59601790.28,
-    "month_volume": 2193362088.86,
+    "account_value": 60423219.93,
+    "month_volume": 2230348245.3,
     "positions_count": 28,
     "top_position": {
      "coin": "BTC",
      "side": "short",
      "szi": -18.50345,
-     "usd": 1101417.86
+     "usd": 1132485.15
     },
-    "value_delta_usd": 477655.31,
-    "value_delta_pct": 0.808
+    "value_delta_usd": 19679.19,
+    "value_delta_pct": 0.033
    },
    {
     "address": "0xf9693821d9235a3c08b1c5abfd8dd6d908ee9e12",
-    "account_value": 57695721.72,
+    "account_value": 59618049.73,
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 833082.72,
-    "value_delta_pct": 1.465
+    "value_delta_usd": 192327.42,
+    "value_delta_pct": 0.324
    },
    {
     "address": "0xef406d8e729b6de82852912289f8b70bbdc49956",
-    "account_value": 57457619.63,
+    "account_value": 58728451.07,
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 1462815.63,
-    "value_delta_pct": 2.612
+    "value_delta_usd": -49588.73,
+    "value_delta_pct": -0.084
    },
    {
     "address": "0x659ddde484fd9dc313917d5de92a52b6a74a9d63",
-    "account_value": 57026218.23,
+    "account_value": 57852656.78,
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 704115.38,
-    "value_delta_pct": 1.25
+    "value_delta_usd": 87122.5,
+    "value_delta_pct": 0.151
    },
    {
     "address": "0x03b9a189e2480d1e4c3007080b29f362282130fa",
-    "account_value": 52003553.17,
-    "month_volume": 349908390.04,
+    "account_value": 53686538.17,
+    "month_volume": 361501078.66,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 423056.68,
-    "value_delta_pct": 0.82
+    "value_delta_usd": 140406.43,
+    "value_delta_pct": 0.262
    },
    {
     "address": "0xf47aad93dbdd5cfae218fe02ede7fe6e503cb942",
-    "account_value": 51439052.72,
+    "account_value": 52578012.31,
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 1309569.43,
-    "value_delta_pct": 2.612
+    "value_delta_usd": -44394.83,
+    "value_delta_pct": -0.084
+   },
+   {
+    "address": "0x5a264a3c43e7c4a7355f15af76f865cfde8c2208",
+    "account_value": 50377316.09,
+    "month_volume": 0.0,
+    "positions_count": 0,
+    "top_position": null,
+    "value_delta_usd": 88331.31,
+    "value_delta_pct": 0.176
    },
    {
     "address": "0xdf954bbe619273a56e0cfa90dad8382195dc7d72",
-    "account_value": 50610175.94,
-    "month_volume": 319245808.8,
+    "account_value": 48220328.94,
+    "month_volume": 315821580.86,
     "positions_count": 164,
     "top_position": {
      "coin": "BTC",
      "side": "short",
-     "szi": -666.52458,
-     "usd": 39675942.06
+     "szi": -670.04949,
+     "usd": 41008569.9
     },
-    "value_delta_usd": 68378.31,
-    "value_delta_pct": 0.135
+    "value_delta_usd": -474027.7,
+    "value_delta_pct": -0.973
    },
    {
-    "address": "0x5a264a3c43e7c4a7355f15af76f865cfde8c2208",
-    "account_value": 48776416.68,
+    "address": "0x4ec8fe22a531a96c8a846aaf5cbef73202649a80",
+    "account_value": 47700239.46,
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 670839.97,
-    "value_delta_pct": 1.395
+    "value_delta_usd": 0.11,
+    "value_delta_pct": 0.0
+   },
+   {
+    "address": "0x77375a8c9d13bf79afb2a87f1b0ac1dfd5f5bf66",
+    "account_value": 46638193.26,
+    "month_volume": 288185605.09,
+    "positions_count": 2,
+    "top_position": {
+     "coin": "HYPE",
+     "side": "long",
+     "szi": 115211.03,
+     "usd": 8031130.48
+    },
+    "value_delta_usd": 72515.83,
+    "value_delta_pct": 0.156
+   },
+   {
+    "address": "0xff4cd3826ecee12acd4329aada4a2d3419fc463c",
+    "account_value": 46463584.51,
+    "month_volume": 14287533995.48,
+    "positions_count": 0,
+    "top_position": null,
+    "value_delta_usd": -6808.65,
+    "value_delta_pct": -0.015
+   },
+   {
+    "address": "0x4f8613500222a4b6e7f570c23ec59c7d936977f1",
+    "account_value": 45321639.05,
+    "month_volume": 0.0,
+    "positions_count": 0,
+    "top_position": null,
+    "value_delta_usd": -179001.15,
+    "value_delta_pct": -0.393
+   },
+   {
+    "address": "0xf992aa323ec183733213f874b6322b8bd1aad625",
+    "account_value": 45312983.15,
+    "month_volume": 0.0,
+    "positions_count": 0,
+    "top_position": null,
+    "value_delta_usd": -76267.88,
+    "value_delta_pct": -0.168
+   },
+   {
+    "address": "0x484bc1608211d0604bf70bae72792a56884562f8",
+    "account_value": 45303693.82,
+    "month_volume": 30628731.65,
+    "positions_count": 2,
+    "top_position": {
+     "coin": "BTC",
+     "side": "short",
+     "szi": -14.31005,
+     "usd": 875807.97
+    },
+    "value_delta_usd": -85325.55,
+    "value_delta_pct": -0.188
+   },
+   {
+    "address": "0x5db8407afb7d4afe1f9c47e59be79e7a7c29f18c",
+    "account_value": 45211114.7,
+    "month_volume": 0.0,
+    "positions_count": 0,
+    "top_position": null,
+    "value_delta_usd": 145848.48,
+    "value_delta_pct": 0.324
    },
    {
     "address": "0x45d26f28196d226497130c4bac709d808fed4029",
-    "account_value": 47215130.84,
+    "account_value": 44573745.89,
     "month_volume": 7756963.13,
     "positions_count": 49,
     "top_position": {
      "coin": "HYPE",
      "side": "short",
      "szi": -433080.0,
-     "usd": 28759543.56
+     "usd": 30189140.64
     },
-    "value_delta_usd": -622536.38,
-    "value_delta_pct": -1.301
+    "value_delta_usd": -159694.55,
+    "value_delta_pct": -0.357
    },
    {
-    "address": "0xff4cd3826ecee12acd4329aada4a2d3419fc463c",
-    "account_value": 46281927.77,
-    "month_volume": 13695251204.34,
-    "positions_count": 0,
-    "top_position": null,
-    "value_delta_usd": 87266.1,
-    "value_delta_pct": 0.189
-   },
-   {
-    "address": "0x484bc1608211d0604bf70bae72792a56884562f8",
-    "account_value": 45867325.33,
-    "month_volume": 31031292.82,
-    "positions_count": 2,
-    "top_position": {
-     "coin": "BTC",
-     "side": "short",
-     "szi": -14.31005,
-     "usd": 851828.62
-    },
-    "value_delta_usd": 214551.31,
-    "value_delta_pct": 0.47
-   },
-   {
-    "address": "0x77375a8c9d13bf79afb2a87f1b0ac1dfd5f5bf66",
-    "account_value": 45420203.36,
-    "month_volume": 289224493.29,
-    "positions_count": 4,
-    "top_position": {
-     "coin": "HYPE",
-     "side": "long",
-     "szi": 115211.03,
-     "usd": 7650818.87
-    },
-    "value_delta_usd": 207703.97,
-    "value_delta_pct": 0.459
-   },
-   {
-    "address": "0x4f8613500222a4b6e7f570c23ec59c7d936977f1",
-    "account_value": 44410087.66,
+    "address": "0x5a4c72baec04cb0a3b4e61b373727c793315072c",
+    "account_value": 43289452.69,
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 1091114.75,
-    "value_delta_pct": 2.519
+    "value_delta_usd": 139651.48,
+    "value_delta_pct": 0.324
    },
    {
-    "address": "0xf992aa323ec183733213f874b6322b8bd1aad625",
-    "account_value": 44186175.76,
+    "address": "0x6b05807ca5015895ed3e5175ae00b3d41d024b4e",
+    "account_value": 43218085.65,
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 1126202.13,
-    "value_delta_pct": 2.615
+    "value_delta_usd": -72741.88,
+    "value_delta_pct": -0.168
    },
    {
-    "address": "0x5db8407afb7d4afe1f9c47e59be79e7a7c29f18c",
-    "account_value": 43755900.01,
+    "address": "0x5c28f772c43b12d5e4bcddfca52d8ea663d46ca6",
+    "account_value": 43177018.65,
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 631792.08,
-    "value_delta_pct": 1.465
+    "value_delta_usd": -36457.52,
+    "value_delta_pct": -0.084
+   },
+   {
+    "address": "0x931dee7d984fdf3a6984937a153580a0bd5492c5",
+    "account_value": 43177015.3,
+    "month_volume": 0.0,
+    "positions_count": 0,
+    "top_position": null,
+    "value_delta_usd": -36457.52,
+    "value_delta_pct": -0.084
+   },
+   {
+    "address": "0xb6a498c99e2a9a3bfed7d5d7499329f79bb91d47",
+    "account_value": 43177015.29,
+    "month_volume": 0.0,
+    "positions_count": 0,
+    "top_position": null,
+    "value_delta_usd": -36457.52,
+    "value_delta_pct": -0.084
+   },
+   {
+    "address": "0x910538a18bd911de72e849822c8d658b72ed0541",
+    "account_value": 42828546.37,
+    "month_volume": 0.0,
+    "positions_count": 0,
+    "top_position": null,
+    "value_delta_usd": 237871.02,
+    "value_delta_pct": 0.559
    },
    {
     "address": "0xf818fa41af44a1b42ba7433f4ec472be40a2c268",
-    "account_value": 43627967.05,
-    "month_volume": 131674011.72,
+    "account_value": 42775339.49,
+    "month_volume": 133650364.44,
     "positions_count": 4,
     "top_position": {
      "coin": "XMR",
      "side": "short",
      "szi": -1500.0,
-     "usd": 585105.0
+     "usd": 584100.0
     },
-    "value_delta_usd": -762818.99,
-    "value_delta_pct": -1.718
+    "value_delta_usd": -135575.82,
+    "value_delta_pct": -0.316
+   },
+   {
+    "address": "0x1419e75330c71ce463102e6a1eb62fe80b412d5f",
+    "account_value": 42620086.3,
+    "month_volume": 0.0,
+    "positions_count": 0,
+    "top_position": null,
+    "value_delta_usd": -167860.94,
+    "value_delta_pct": -0.392
+   },
+   {
+    "address": "0x6183aecb22b09b4cb167f2b42c611243c7e74318",
+    "account_value": 41306468.47,
+    "month_volume": 0.0,
+    "positions_count": 0,
+    "top_position": null,
+    "value_delta_usd": -163142.94,
+    "value_delta_pct": -0.393
+   },
+   {
+    "address": "0x80d70db097193ad5a60d434329e72251c19609b9",
+    "account_value": 40920307.51,
+    "month_volume": 0.0,
+    "positions_count": 0,
+    "top_position": null,
+    "value_delta_usd": 116065.82,
+    "value_delta_pct": 0.284
+   },
+   {
+    "address": "0xdc94648b243ba2b3e627d7984018b72d96ffb55f",
+    "account_value": 40781488.44,
+    "month_volume": 0.0,
+    "positions_count": 0,
+    "top_position": null,
+    "value_delta_usd": -161069.49,
+    "value_delta_pct": -0.393
    },
    {
     "address": "0x15a4f009bb324a3fb9e36137136b201e3fe0dfdb",
-    "account_value": 42341046.9,
-    "month_volume": 57324654.78,
+    "account_value": 40021617.02,
+    "month_volume": 87034527.06,
     "positions_count": 1,
     "top_position": {
      "coin": "ETH",
      "side": "short",
      "szi": -30000.0,
-     "usd": 49755000.0
+     "usd": 51321000.0
     },
-    "value_delta_usd": -298918.45,
-    "value_delta_pct": -0.701
+    "value_delta_usd": -274385.84,
+    "value_delta_pct": -0.681
    },
    {
-    "address": "0x5c28f772c43b12d5e4bcddfca52d8ea663d46ca6",
-    "account_value": 42241664.91,
+    "address": "0x3e71175af4d2a685411d4bb3c9550b525b2fb9eb",
+    "account_value": 39837192.17,
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 1075432.08,
-    "value_delta_pct": 2.612
+    "value_delta_usd": 128514.51,
+    "value_delta_pct": 0.324
    },
    {
-    "address": "0x931dee7d984fdf3a6984937a153580a0bd5492c5",
-    "account_value": 42241661.63,
+    "address": "0x15a9d84539028adc387c0bcf02588954e4fa4138",
+    "account_value": 39795565.75,
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 1075432.0,
-    "value_delta_pct": 2.612
+    "value_delta_usd": 92976.25,
+    "value_delta_pct": 0.234
    },
    {
-    "address": "0xb6a498c99e2a9a3bfed7d5d7499329f79bb91d47",
-    "account_value": 42241661.62,
+    "address": "0x4c7ea3e9b0e7f0f2ab0d60c22b6d12ff81c09899",
+    "account_value": 39307982.57,
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 1075432.0,
-    "value_delta_pct": 2.612
+    "value_delta_usd": -259738.08,
+    "value_delta_pct": -0.656
    },
    {
-    "address": "0x6b05807ca5015895ed3e5175ae00b3d41d024b4e",
-    "account_value": 42143311.2,
+    "address": "0x1e8fa79fc581a496513c1d90207e88f289aa158d",
+    "account_value": 39142767.57,
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 1074134.3,
-    "value_delta_pct": 2.615
+    "value_delta_usd": 91451.08,
+    "value_delta_pct": 0.234
    },
    {
-    "address": "0x5a4c72baec04cb0a3b4e61b373727c793315072c",
-    "account_value": 41893546.01,
+    "address": "0x13c50dcdee4bbcba71baf578b345cdd35c7928be",
+    "account_value": 39015859.23,
+    "month_volume": 4106650.52,
+    "positions_count": 0,
+    "top_position": null,
+    "value_delta_usd": 145253.49,
+    "value_delta_pct": 0.374
+   },
+   {
+    "address": "0xd9b7b09eb1e2ccbfe293e96a2172a80a47a9582e",
+    "account_value": 38848138.47,
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 604911.22,
-    "value_delta_pct": 1.465
-   },
-   {
-    "address": "0x1419e75330c71ce463102e6a1eb62fe80b412d5f",
-    "account_value": 41765696.69,
-    "month_volume": 0.0,
-    "positions_count": 0,
-    "top_position": null,
-    "value_delta_usd": 1023227.84,
-    "value_delta_pct": 2.511
-   },
-   {
-    "address": "0x910538a18bd911de72e849822c8d658b72ed0541",
-    "account_value": 41316471.35,
-    "month_volume": 0.0,
-    "positions_count": 0,
-    "top_position": null,
-    "value_delta_usd": 481907.88,
-    "value_delta_pct": 1.18
-   },
-   {
-    "address": "0x6183aecb22b09b4cb167f2b42c611243c7e74318",
-    "account_value": 40475779.75,
-    "month_volume": 0.0,
-    "positions_count": 0,
-    "top_position": null,
-    "value_delta_usd": 994452.45,
-    "value_delta_pct": 2.519
-   },
-   {
-    "address": "0xdc94648b243ba2b3e627d7984018b72d96ffb55f",
-    "account_value": 39961252.83,
-    "month_volume": 0.0,
-    "positions_count": 0,
-    "top_position": null,
-    "value_delta_usd": 981811.0,
-    "value_delta_pct": 2.519
+    "value_delta_usd": 110188.35,
+    "value_delta_pct": 0.284
    },
    {
     "address": "0xcac19662ec88d23fa1c81ac0e8570b0cf2ff26b3",
-    "account_value": 39635255.65,
-    "month_volume": 34829309.07,
+    "account_value": 37801777.44,
+    "month_volume": 43403300.71,
     "positions_count": 36,
     "top_position": {
      "coin": "VVV",
      "side": "short",
      "szi": -62359.64,
-     "usd": 1571587.65
+     "usd": 1630766.95
     },
-    "value_delta_usd": -630554.56,
-    "value_delta_pct": -1.566
+    "value_delta_usd": -39790.18,
+    "value_delta_pct": -0.105
    },
    {
-    "address": "0x80d70db097193ad5a60d434329e72251c19609b9",
-    "account_value": 39567178.92,
+    "address": "0x6788a77eab0023851b1b7b4ad6b1cc0a79afbcf1",
+    "account_value": 37172261.96,
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 338702.3,
-    "value_delta_pct": 0.863
-   },
-   {
-    "address": "0x15a9d84539028adc387c0bcf02588954e4fa4138",
-    "account_value": 38639872.36,
-    "month_volume": 0.0,
-    "positions_count": 0,
-    "top_position": null,
-    "value_delta_usd": 394985.62,
-    "value_delta_pct": 1.033
+    "value_delta_usd": 86847.3,
+    "value_delta_pct": 0.234
    },
    {
     "address": "0xfc27136e42af1732ddc9ce2605ea9bff1b959d9d",
-    "account_value": 38614262.96,
-    "month_volume": 2182014950.02,
+    "account_value": 36649169.03,
+    "month_volume": 2252045584.15,
     "positions_count": 22,
     "top_position": {
      "coin": "BTC",
      "side": "short",
-     "szi": -853.31787,
-     "usd": 50797159.48
+     "szi": -922.6795,
+     "usd": 56470015.29
     },
-    "value_delta_usd": 372190.78,
-    "value_delta_pct": 0.973
+    "value_delta_usd": -657719.07,
+    "value_delta_pct": -1.763
    },
    {
-    "address": "0x3e71175af4d2a685411d4bb3c9550b525b2fb9eb",
-    "account_value": 38552606.69,
+    "address": "0xb3bd5fafb3dcb7ff0d27a6dcdb1974a2f8ac221d",
+    "account_value": 35884521.94,
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 556670.57,
-    "value_delta_pct": 1.465
-   },
-   {
-    "address": "0x4c7ea3e9b0e7f0f2ab0d60c22b6d12ff81c09899",
-    "account_value": 38505910.19,
-    "month_volume": 0.0,
-    "positions_count": 0,
-    "top_position": null,
-    "value_delta_usd": 1224816.2,
-    "value_delta_pct": 3.285
+    "value_delta_usd": 60419.54,
+    "value_delta_pct": 0.169
    },
    {
     "address": "0x0b8aa35c28b7c6ab18f11dc168f437a8a69fd4f8",
-    "account_value": 38147023.46,
-    "month_volume": 915978338.33,
+    "account_value": 35875045.29,
+    "month_volume": 920255923.57,
     "positions_count": 1,
     "top_position": {
      "coin": "HYPE",
      "side": "short",
-     "szi": -47569.51,
-     "usd": 3158710.6
+     "szi": -34244.17,
+     "usd": 2387400.8
     },
-    "value_delta_usd": 206862.05,
-    "value_delta_pct": 0.545
-   },
-   {
-    "address": "0x1e8fa79fc581a496513c1d90207e88f289aa158d",
-    "account_value": 38005647.97,
-    "month_volume": 0.0,
-    "positions_count": 0,
-    "top_position": null,
-    "value_delta_usd": 388502.43,
-    "value_delta_pct": 1.033
-   },
-   {
-    "address": "0x13c50dcdee4bbcba71baf578b345cdd35c7928be",
-    "account_value": 37701758.15,
-    "month_volume": 4106650.52,
-    "positions_count": 0,
-    "top_position": null,
-    "value_delta_usd": 557062.86,
-    "value_delta_pct": 1.5
-   },
-   {
-    "address": "0xd9b7b09eb1e2ccbfe293e96a2172a80a47a9582e",
-    "account_value": 37563555.71,
-    "month_volume": 0.0,
-    "positions_count": 0,
-    "top_position": null,
-    "value_delta_usd": 321550.92,
-    "value_delta_pct": 0.863
-   },
-   {
-    "address": "0x6788a77eab0023851b1b7b4ad6b1cc0a79afbcf1",
-    "account_value": 36092318.66,
-    "month_volume": 0.0,
-    "positions_count": 0,
-    "top_position": null,
-    "value_delta_usd": 368943.94,
-    "value_delta_pct": 1.033
+    "value_delta_usd": -86995.91,
+    "value_delta_pct": -0.242
    },
    {
     "address": "0xc882b111a75c0c657fc507c04fbfcd2cc984f071",
-    "account_value": 35261559.16,
+    "account_value": 35544390.5,
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 459421.0,
-    "value_delta_pct": 1.32
+    "value_delta_usd": 59846.25,
+    "value_delta_pct": 0.169
    },
    {
     "address": "0xfd7a84563bf1962498ba82baf3a66b2b326ffb32",
-    "account_value": 34804981.23,
+    "account_value": 35527876.59,
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 1107095.11,
-    "value_delta_pct": 3.285
-   },
-   {
-    "address": "0xb3bd5fafb3dcb7ff0d27a6dcdb1974a2f8ac221d",
-    "account_value": 34739675.84,
-    "month_volume": 0.0,
-    "positions_count": 0,
-    "top_position": null,
-    "value_delta_usd": 452625.69,
-    "value_delta_pct": 1.32
-   },
-   {
-    "address": "0x556d2bbd04cc98c6eb9b626c9d829dd5fec5605e",
-    "account_value": 34291980.88,
-    "month_volume": 0.0,
-    "positions_count": 0,
-    "top_position": null,
-    "value_delta_usd": 873027.93,
-    "value_delta_pct": 2.612
-   },
-   {
-    "address": "0x0c46eb73fae2816f219fcf11f50d6d3c59b5819e",
-    "account_value": 34182414.56,
-    "month_volume": 0.0,
-    "positions_count": 0,
-    "top_position": null,
-    "value_delta_usd": 291784.02,
-    "value_delta_pct": 0.861
+    "value_delta_usd": -234760.01,
+    "value_delta_pct": -0.656
    },
    {
     "address": "0x62bc1fe6009388219dd84f9dca37930f6fb6fa22",
-    "account_value": 34171732.39,
+    "account_value": 35422368.55,
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 398578.7,
-    "value_delta_pct": 1.18
+    "value_delta_usd": 196739.63,
+    "value_delta_pct": 0.559
    },
    {
-    "address": "0xa7621b2a64ec9438669071922dc9bc5c1534f8c7",
-    "account_value": 34165546.38,
+    "address": "0x0c46eb73fae2816f219fcf11f50d6d3c59b5819e",
+    "account_value": 35348840.65,
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 1086736.39,
-    "value_delta_pct": 3.285
-   },
-   {
-    "address": "0x423d7f725ae7056f03f7ef57f9d0303f91c62e06",
-    "account_value": 34140443.11,
-    "month_volume": 0.0,
-    "positions_count": 0,
-    "top_position": null,
-    "value_delta_usd": 869182.78,
-    "value_delta_pct": 2.612
-   },
-   {
-    "address": "0x6eba10acaaf584f662691a13795aef5741287359",
-    "account_value": 34090594.7,
-    "month_volume": 0.0,
-    "positions_count": 0,
-    "top_position": null,
-    "value_delta_usd": 1084371.53,
-    "value_delta_pct": 3.285
-   },
-   {
-    "address": "0x4e5319deb1072b01439ee674db5c321d11fd96f8",
-    "account_value": 34086727.71,
-    "month_volume": 0.0,
-    "positions_count": 0,
-    "top_position": null,
-    "value_delta_usd": 867815.24,
-    "value_delta_pct": 2.612
+    "value_delta_usd": 99968.12,
+    "value_delta_pct": 0.284
    },
    {
     "address": "0x980a88234fd755cc40a2edc2ab2bf41ffc33a16a",
-    "account_value": 34067567.88,
+    "account_value": 35232611.75,
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 291620.3,
-    "value_delta_pct": 0.863
+    "value_delta_usd": 99931.88,
+    "value_delta_pct": 0.284
    },
    {
-    "address": "0x05ffafc6c0efe96584e7237cf27132fcd9d308ce",
-    "account_value": 34033822.89,
+    "address": "0x556d2bbd04cc98c6eb9b626c9d829dd5fec5605e",
+    "account_value": 35050852.65,
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 867442.43,
-    "value_delta_pct": 2.615
-   },
-   {
-    "address": "0x1abd8168ea60b37a6a8cc149fa058910d89b0767",
-    "account_value": 33996966.57,
-    "month_volume": 0.0,
-    "positions_count": 0,
-    "top_position": null,
-    "value_delta_usd": 866503.05,
-    "value_delta_pct": 2.615
-   },
-   {
-    "address": "0x320c8988e3d1b5198f335802d7bfd2728a8fcac6",
-    "account_value": 33993371.99,
-    "month_volume": 0.0,
-    "positions_count": 0,
-    "top_position": null,
-    "value_delta_usd": 1073837.41,
-    "value_delta_pct": 3.262
+    "value_delta_usd": -29595.58,
+    "value_delta_pct": -0.084
    },
    {
     "address": "0xbcd5eaedcb8b975a1310f954ede23e6d23ab7e49",
-    "account_value": 33845345.23,
+    "account_value": 35002731.12,
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 289722.35,
-    "value_delta_pct": 0.863
+    "value_delta_usd": 99281.28,
+    "value_delta_pct": 0.284
    },
    {
     "address": "0x987f82a4a19848eaac4fe0be550d1eb4e1518573",
-    "account_value": 33836171.46,
+    "account_value": 34963537.9,
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 488568.81,
-    "value_delta_pct": 1.465
-   },
-   {
-    "address": "0x7aca09667816a4817b8bc697fb239ad42ff9f553",
-    "account_value": 33828232.82,
-    "month_volume": 0.0,
-    "positions_count": 0,
-    "top_position": null,
-    "value_delta_usd": 1076026.18,
-    "value_delta_pct": 3.285
+    "value_delta_usd": 112792.13,
+    "value_delta_pct": 0.324
    },
    {
     "address": "0x14972b3f0140ad3e80f191d4b3f5728d7ee5a652",
-    "account_value": 33818529.56,
+    "account_value": 34945290.36,
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 488306.34,
-    "value_delta_pct": 1.465
+    "value_delta_usd": 112731.54,
+    "value_delta_pct": 0.324
    },
    {
-    "address": "0x88806a71d74ad0a510b350545c9ae490912f0888",
-    "account_value": 33794839.19,
+    "address": "0x05ffafc6c0efe96584e7237cf27132fcd9d308ce",
+    "account_value": 34901043.3,
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 861347.52,
-    "value_delta_pct": 2.615
+    "value_delta_usd": -58743.18,
+    "value_delta_pct": -0.168
+   },
+   {
+    "address": "0x423d7f725ae7056f03f7ef57f9d0303f91c62e06",
+    "account_value": 34896421.74,
+    "month_volume": 0.0,
+    "positions_count": 0,
+    "top_position": null,
+    "value_delta_usd": -29465.61,
+    "value_delta_pct": -0.084
+   },
+   {
+    "address": "0xa7621b2a64ec9438669071922dc9bc5c1534f8c7",
+    "account_value": 34877225.9,
+    "month_volume": 0.0,
+    "positions_count": 0,
+    "top_position": null,
+    "value_delta_usd": -230456.65,
+    "value_delta_pct": -0.656
+   },
+   {
+    "address": "0x1abd8168ea60b37a6a8cc149fa058910d89b0767",
+    "account_value": 34864011.81,
+    "month_volume": 0.0,
+    "positions_count": 0,
+    "top_position": null,
+    "value_delta_usd": -58680.85,
+    "value_delta_pct": -0.168
+   },
+   {
+    "address": "0x4e5319deb1072b01439ee674db5c321d11fd96f8",
+    "account_value": 34841485.09,
+    "month_volume": 0.0,
+    "positions_count": 0,
+    "top_position": null,
+    "value_delta_usd": -29419.22,
+    "value_delta_pct": -0.084
+   },
+   {
+    "address": "0x6eba10acaaf584f662691a13795aef5741287359",
+    "account_value": 34800682.57,
+    "month_volume": 0.0,
+    "positions_count": 0,
+    "top_position": null,
+    "value_delta_usd": -229954.88,
+    "value_delta_pct": -0.656
    },
    {
     "address": "0xfe7409d80806b7477b55837f741f726809a0785b",
-    "account_value": 33788970.7,
+    "account_value": 34799911.52,
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 345392.84,
-    "value_delta_pct": 1.033
+    "value_delta_usd": 81303.35,
+    "value_delta_pct": 0.234
    },
    {
-    "address": "0x35e7771e1b64f8b5c1c9efa82e2242aecd4153b1",
-    "account_value": 33581263.44,
+    "address": "0x320c8988e3d1b5198f335802d7bfd2728a8fcac6",
+    "account_value": 34700191.33,
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 343273.07,
-    "value_delta_pct": 1.033
-   },
-   {
-    "address": "0x08e9c89f46dccee91bdb85c6532eb93a4c335efe",
-    "account_value": 33540158.67,
-    "month_volume": 0.0,
-    "positions_count": 0,
-    "top_position": null,
-    "value_delta_usd": 484283.82,
-    "value_delta_pct": 1.465
+    "value_delta_usd": -227300.6,
+    "value_delta_pct": -0.651
    },
    {
     "address": "0xbee95bb47bc4e28bb1fd489a2d0f873fe59172ad",
-    "account_value": 33521587.13,
+    "account_value": 34667950.27,
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 286936.25,
-    "value_delta_pct": 0.863
+    "value_delta_usd": 98329.17,
+    "value_delta_pct": 0.284
    },
    {
-    "address": "0x8888888c43cbb7e1c4132542e46831bffd866ed3",
-    "account_value": 33484330.39,
+    "address": "0x08e9c89f46dccee91bdb85c6532eb93a4c335efe",
+    "account_value": 34657660.23,
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 342284.48,
-    "value_delta_pct": 1.033
+    "value_delta_usd": 111803.25,
+    "value_delta_pct": 0.324
    },
    {
-    "address": "0x10f32d13169dace9fa37ad7dcdc9071c290f3c11",
-    "account_value": 33447200.08,
+    "address": "0x88806a71d74ad0a510b350545c9ae490912f0888",
+    "account_value": 34656787.68,
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 286309.33,
-    "value_delta_pct": 0.863
-   },
-   {
-    "address": "0x71f0019cc7fa79e4f42587fb7b9a817d8d2429ec",
-    "account_value": 33416586.84,
-    "month_volume": 0.0,
-    "positions_count": 0,
-    "top_position": null,
-    "value_delta_usd": 435400.15,
-    "value_delta_pct": 1.32
+    "value_delta_usd": -58331.81,
+    "value_delta_pct": -0.168
    },
    {
     "address": "0xf605cd3adabbc3110bc3efb85ebe7be57590a527",
-    "account_value": 33412653.85,
+    "account_value": 34635506.01,
     "month_volume": 683178.71,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 389724.96,
-    "value_delta_pct": 1.18
+    "value_delta_usd": 192369.38,
+    "value_delta_pct": 0.559
+   },
+   {
+    "address": "0x10f32d13169dace9fa37ad7dcdc9071c290f3c11",
+    "account_value": 34591014.19,
+    "month_volume": 0.0,
+    "positions_count": 0,
+    "top_position": null,
+    "value_delta_usd": 98111.89,
+    "value_delta_pct": 0.284
+   },
+   {
+    "address": "0x35e7771e1b64f8b5c1c9efa82e2242aecd4153b1",
+    "account_value": 34583982.2,
+    "month_volume": 0.0,
+    "positions_count": 0,
+    "top_position": null,
+    "value_delta_usd": 80799.66,
+    "value_delta_pct": 0.234
+   },
+   {
+    "address": "0x7aca09667816a4817b8bc697fb239ad42ff9f553",
+    "account_value": 34532920.91,
+    "month_volume": 0.0,
+    "positions_count": 0,
+    "top_position": null,
+    "value_delta_usd": -228185.57,
+    "value_delta_pct": -0.656
+   },
+   {
+    "address": "0x71f0019cc7fa79e4f42587fb7b9a817d8d2429ec",
+    "account_value": 34519895.18,
+    "month_volume": 0.0,
+    "positions_count": 0,
+    "top_position": null,
+    "value_delta_usd": 58123.58,
+    "value_delta_pct": 0.169
+   },
+   {
+    "address": "0x8888888c43cbb7e1c4132542e46831bffd866ed3",
+    "account_value": 34486215.85,
+    "month_volume": 0.0,
+    "positions_count": 0,
+    "top_position": null,
+    "value_delta_usd": 80571.76,
+    "value_delta_pct": 0.234
    },
    {
     "address": "0xf02021e26e0bbfef8ffa2cc9cb64305a8ae465b4",
-    "account_value": 33322498.11,
+    "account_value": 34054863.36,
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 847031.95,
-    "value_delta_pct": 2.608
+    "value_delta_usd": -28588.17,
+    "value_delta_pct": -0.084
+   },
+   {
+    "address": "0x7fdafde5cfb5465924316eced2d3715494c517d1",
+    "account_value": 34000129.75,
+    "month_volume": 2203274323.85,
+    "positions_count": 35,
+    "top_position": {
+     "coin": "BTC",
+     "side": "short",
+     "szi": -845.94294,
+     "usd": 51778475.47
+    },
+    "value_delta_usd": -577132.69,
+    "value_delta_pct": -1.669
    },
    {
     "address": "0x9ff9dbfadad1def3075d340bfc151c9392526880",
-    "account_value": 32826276.07,
+    "account_value": 33903688.53,
     "month_volume": 0.0,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 451465.11,
-    "value_delta_pct": 1.394
+    "value_delta_usd": 59445.68,
+    "value_delta_pct": 0.176
    },
    {
-    "address": "0x2ee6bef5b7b63aeefc9059f1436dabe259c34d1c",
-    "account_value": 32322049.35,
-    "month_volume": 0.0,
-    "positions_count": 0,
-    "top_position": null,
-    "value_delta_usd": 0.0,
-    "value_delta_pct": 0.0
-   },
-   {
-    "address": "0x156115e100141e9330620c253225cc5ee598a31a",
-    "account_value": 32132479.05,
-    "month_volume": 3794643.88,
-    "positions_count": 0,
-    "top_position": null,
-    "value_delta_usd": 167737.44,
-    "value_delta_pct": 0.525
+    "address": "0x64b766b07362405a9cc19c2226490f3015929da9",
+    "account_value": 33253209.17,
+    "month_volume": 696511858.37,
+    "positions_count": 48,
+    "top_position": {
+     "coin": "BTC",
+     "side": "long",
+     "szi": 646.32785,
+     "usd": 39560435.04
+    },
+    "value_delta_usd": 230913.86,
+    "value_delta_pct": 0.699
    }
   ],
   "by_volume": [
    {
     "address": "0x85ecf584f25db6f146718b86d493e33c5af72052",
-    "account_value": 61045561.68,
-    "month_volume": 51332801473.24,
+    "account_value": 61193032.32,
+    "month_volume": 52483079840.78,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 37351.47,
-    "value_delta_pct": 0.061
+    "value_delta_usd": 1492.74,
+    "value_delta_pct": 0.002
    },
    {
     "address": "0xf5d81a135f756ca16544e53c20fc20643ec3ad53",
-    "account_value": 91830603.1,
-    "month_volume": 44623613112.94,
+    "account_value": 88717810.78,
+    "month_volume": 45628001981.28,
     "positions_count": 31,
     "top_position": {
-     "coin": "SOL",
-     "side": "long",
-     "szi": 894.8,
-     "usd": 64072.15
+     "coin": "BTC",
+     "side": "short",
+     "szi": -6.03178,
+     "usd": 369169.06
     },
-    "value_delta_usd": -2963403.92,
-    "value_delta_pct": -3.126
+    "value_delta_usd": -640021.31,
+    "value_delta_pct": -0.716
    },
    {
     "address": "0x399965e15d4e61ec3529cc98b7f7ebb93b733336",
-    "account_value": 24180889.51,
-    "month_volume": 34485350046.55,
+    "account_value": 24210289.78,
+    "month_volume": 35208467634.25,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 65510.49,
-    "value_delta_pct": 0.272
+    "value_delta_usd": 1581.17,
+    "value_delta_pct": 0.007
    },
    {
     "address": "0x7839e2f2c375dd2935193f2736167514efff9916",
-    "account_value": 14229687.63,
-    "month_volume": 27994880228.01,
+    "account_value": 14252021.29,
+    "month_volume": 28917555336.06,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": -119363.38,
-    "value_delta_pct": -0.832
+    "value_delta_usd": -15581.31,
+    "value_delta_pct": -0.109
    },
    {
     "address": "0x8c625ff57d8a4374784c7eff585dfdc42ccec974",
-    "account_value": 6968200.45,
-    "month_volume": 27896190835.3,
+    "account_value": 6986541.26,
+    "month_volume": 28483279888.43,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 21040.4,
-    "value_delta_pct": 0.303
+    "value_delta_usd": -588.78,
+    "value_delta_pct": -0.008
    },
    {
     "address": "0x87f9cd15f5050a9283b8896300f7c8cf69ece2cf",
-    "account_value": 124748598.76,
-    "month_volume": 23200756293.2,
+    "account_value": 120201806.75,
+    "month_volume": 24034756852.87,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 1098306.02,
-    "value_delta_pct": 0.888
+    "value_delta_usd": -779757.78,
+    "value_delta_pct": -0.645
    },
    {
     "address": "0xdf9ea6ec3b7109935ccb4fb267e15ac1fb077ab1",
-    "account_value": 5916393.96,
-    "month_volume": 18260732670.7,
+    "account_value": 5900691.49,
+    "month_volume": 18777049864.04,
     "positions_count": 1,
     "top_position": {
      "coin": "HYPE",
      "side": "short",
      "szi": -20000.01,
-     "usd": 1329400.66
+     "usd": 1395240.7
     },
-    "value_delta_usd": -28071.12,
-    "value_delta_pct": -0.472
+    "value_delta_usd": 2351.79,
+    "value_delta_pct": 0.04
    },
    {
     "address": "0xc926ddba8b7617dbc65712f20cf8e1b58b8598d3",
-    "account_value": 30299734.75,
-    "month_volume": 16112354204.98,
-    "positions_count": 2,
+    "account_value": 31113344.07,
+    "month_volume": 16836767619.5,
+    "positions_count": 4,
     "top_position": {
-     "coin": "XMR",
-     "side": "long",
-     "szi": 1537.901,
-     "usd": 599919.8
+     "coin": "HYPE",
+     "side": "short",
+     "szi": -4251.43,
+     "usd": 296456.47
     },
-    "value_delta_usd": 74307.61,
-    "value_delta_pct": 0.246
+    "value_delta_usd": 25607.82,
+    "value_delta_pct": 0.082
    },
    {
     "address": "0xecb63caa47c7c4e77f60f1ce858cf28dc2b82b00",
-    "account_value": 84750732.62,
-    "month_volume": 15837064499.14,
+    "account_value": 86154841.25,
+    "month_volume": 16271211528.44,
     "positions_count": 86,
     "top_position": {
-     "coin": "BTC",
-     "side": "long",
-     "szi": 455.23444,
-     "usd": 27097830.04
+     "coin": "ETH",
+     "side": "short",
+     "szi": -10243.2121,
+     "usd": 17523062.94
     },
-    "value_delta_usd": 610049.24,
-    "value_delta_pct": 0.725
+    "value_delta_usd": -490150.84,
+    "value_delta_pct": -0.566
    },
    {
     "address": "0xff4cd3826ecee12acd4329aada4a2d3419fc463c",
-    "account_value": 46281927.77,
-    "month_volume": 13695251204.34,
+    "account_value": 46463584.51,
+    "month_volume": 14287533995.48,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 87266.1,
-    "value_delta_pct": 0.189
+    "value_delta_usd": -6808.65,
+    "value_delta_pct": -0.015
    },
    {
     "address": "0x1f250df59a777d61cb8bd043c12970f3afe4f925",
-    "account_value": 2018532.5,
-    "month_volume": 7304993557.79,
-    "positions_count": 1,
-    "top_position": {
-     "coin": "BTC",
-     "side": "short",
-     "szi": -1500.0,
-     "usd": 89320200.0
-    },
-    "value_delta_usd": 220903.84,
-    "value_delta_pct": 12.289
+    "account_value": 989654.52,
+    "month_volume": 8365642066.03,
+    "positions_count": 0,
+    "top_position": null,
+    "value_delta_usd": -2467.75,
+    "value_delta_pct": -0.249
    },
    {
     "address": "0x7b7f72a28fe109fa703eeed7984f2a8a68fedee2",
-    "account_value": 7410490.1,
-    "month_volume": 7065123295.87,
+    "account_value": 7411595.5,
+    "month_volume": 7255580799.52,
     "positions_count": 5,
     "top_position": {
      "coin": "BTC",
-     "side": "long",
-     "szi": 35.96413,
-     "usd": 2141484.12
+     "side": "short",
+     "szi": -14.80105,
+     "usd": 906015.19
     },
-    "value_delta_usd": 13215.23,
-    "value_delta_pct": 0.179
+    "value_delta_usd": 2789.74,
+    "value_delta_pct": 0.038
    },
    {
     "address": "0xfc667adba8d4837586078f4fdcdc29804337ca06",
-    "account_value": 80349948.07,
-    "month_volume": 6571740796.26,
+    "account_value": 78878915.55,
+    "month_volume": 6751861074.56,
     "positions_count": 8,
     "top_position": {
      "coin": "HYPE",
      "side": "short",
-     "szi": -140903.25,
-     "usd": 9356821.22
+     "szi": -162611.84,
+     "usd": 11334923.35
     },
-    "value_delta_usd": -531294.33,
-    "value_delta_pct": -0.657
+    "value_delta_usd": -424164.42,
+    "value_delta_pct": -0.535
    },
    {
     "address": "0x5c9b84105d63f0c8ed35fd62f66d9b8c6800ce01",
-    "account_value": 14356450.85,
-    "month_volume": 5586973677.28,
+    "account_value": 14655439.58,
+    "month_volume": 5959149805.19,
     "positions_count": 10,
     "top_position": {
      "coin": "HYPE",
      "side": "long",
      "szi": 2282.66,
-     "usd": 151602.86
+     "usd": 159217.82
     },
-    "value_delta_usd": 79706.3,
-    "value_delta_pct": 0.558
+    "value_delta_usd": 42190.56,
+    "value_delta_pct": 0.289
    },
    {
     "address": "0xe357fa9fecb084f0303ff341b0bc55c89f2bb5ce",
-    "account_value": 8110836.09,
-    "month_volume": 5169404181.56,
+    "account_value": 8101051.02,
+    "month_volume": 5381268898.4,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": -8366.45,
-    "value_delta_pct": -0.103
+    "value_delta_usd": 5192.53,
+    "value_delta_pct": 0.064
    },
    {
     "address": "0xeeb56331b6a250fe2dbc123f08bdb87aa9840464",
-    "account_value": 11028015.14,
-    "month_volume": 4627378498.01,
+    "account_value": 11022520.43,
+    "month_volume": 4795068355.76,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 25769.99,
-    "value_delta_pct": 0.234
+    "value_delta_usd": -13149.81,
+    "value_delta_pct": -0.119
    },
    {
     "address": "0xe4c6ae25959d7fc66cf2dd5965fb78c5e09c4048",
-    "account_value": 716400.76,
-    "month_volume": 3775617205.45,
+    "account_value": 632131.36,
+    "month_volume": 3935328790.53,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 4860.15,
-    "value_delta_pct": 0.683
-   },
-   {
-    "address": "0x6355f7cf36b24044cd5b089a845113327d0ee58e",
-    "account_value": 16969274.78,
-    "month_volume": 3637485402.89,
-    "positions_count": 0,
-    "top_position": null,
-    "value_delta_usd": -271762.98,
-    "value_delta_pct": -1.576
+    "value_delta_usd": 1837.1,
+    "value_delta_pct": 0.291
    },
    {
     "address": "0x04889bbfa46fcf754ba06b1ca6d3e83265dcd87d",
-    "account_value": 5729978.71,
-    "month_volume": 3583368616.93,
-    "positions_count": 1,
-    "top_position": {
-     "coin": "BTC",
-     "side": "short",
-     "szi": -1000.0,
-     "usd": 59546800.0
-    },
-    "value_delta_usd": 272262.85,
-    "value_delta_pct": 4.989
-   },
-   {
-    "address": "0xf84d8d3863043d578b17c1f76dded6655d1f05fc",
-    "account_value": 941722.78,
-    "month_volume": 3361864858.32,
-    "positions_count": 0,
-    "top_position": null,
-    "value_delta_usd": 10637.71,
-    "value_delta_pct": 1.143
-   },
-   {
-    "address": "0xa764f11b66e6bb68a45c5e83824cac05d207646a",
-    "account_value": 0.0,
-    "month_volume": 2626921018.02,
-    "positions_count": 0,
-    "top_position": null,
-    "value_delta_usd": 0.0,
-    "value_delta_pct": null
-   },
-   {
-    "address": "0xbf732ea04197942783e34730ed6e0f6099575d58",
-    "account_value": 438848.22,
-    "month_volume": 2562299511.31,
-    "positions_count": 1,
-    "top_position": {
-     "coin": "HYPE",
-     "side": "long",
-     "szi": 40000.0,
-     "usd": 2658800.0
-    },
-    "value_delta_usd": -15089.71,
-    "value_delta_pct": -3.324
-   },
-   {
-    "address": "0xc179e03922afe8fa9533d3f896338b9fb87ce0c8",
-    "account_value": 1341954.99,
-    "month_volume": 2487246773.37,
-    "positions_count": 4,
-    "top_position": {
-     "coin": "XMR",
-     "side": "long",
-     "szi": 9540.712,
-     "usd": 3725075.59
-    },
-    "value_delta_usd": 5161.56,
-    "value_delta_pct": 0.386
-   },
-   {
-    "address": "0xbeccae9ffcb69e9d42a1d4e744abf8056149562d",
-    "account_value": 1786520.74,
-    "month_volume": 2486513891.33,
-    "positions_count": 48,
-    "top_position": {
-     "coin": "HYPE",
-     "side": "short",
-     "szi": -5956.18,
-     "usd": 395907.28
-    },
-    "value_delta_usd": 43668.76,
-    "value_delta_pct": 2.506
-   },
-   {
-    "address": "0x31dea2516beee92135b96f464eeec3cf292a13f2",
-    "account_value": 12096982.24,
-    "month_volume": 2427361396.21,
-    "positions_count": 11,
-    "top_position": {
-     "coin": "BTC",
-     "side": "long",
-     "szi": 50.71519,
-     "usd": 3019227.41
-    },
-    "value_delta_usd": 10839.57,
-    "value_delta_pct": 0.09
-   },
-   {
-    "address": "0x856c35038594767646266bc7fd68dc26480e910d",
-    "account_value": 59601790.28,
-    "month_volume": 2193362088.86,
-    "positions_count": 28,
-    "top_position": {
-     "coin": "BTC",
-     "side": "short",
-     "szi": -18.50345,
-     "usd": 1101417.86
-    },
-    "value_delta_usd": 477655.31,
-    "value_delta_pct": 0.808
-   },
-   {
-    "address": "0x7fdafde5cfb5465924316eced2d3715494c517d1",
-    "account_value": 31491607.1,
-    "month_volume": 2185391754.89,
-    "positions_count": 35,
-    "top_position": {
-     "coin": "BTC",
-     "side": "short",
-     "szi": -506.87584,
-     "usd": 30174825.63
-    },
-    "value_delta_usd": 921564.89,
-    "value_delta_pct": 3.015
-   },
-   {
-    "address": "0xfc27136e42af1732ddc9ce2605ea9bff1b959d9d",
-    "account_value": 38614262.96,
-    "month_volume": 2182014950.02,
-    "positions_count": 22,
-    "top_position": {
-     "coin": "BTC",
-     "side": "short",
-     "szi": -853.31787,
-     "usd": 50797159.48
-    },
-    "value_delta_usd": 372190.78,
-    "value_delta_pct": 0.973
-   },
-   {
-    "address": "0x57dd78cd36e76e2011e8f6dc25cabbaba994494b",
-    "account_value": 16851564.74,
-    "month_volume": 2130289126.75,
-    "positions_count": 1,
-    "top_position": {
-     "coin": "ONDO",
-     "side": "short",
-     "szi": -25.0,
-     "usd": 6.91
-    },
-    "value_delta_usd": 20614.51,
-    "value_delta_pct": 0.122
-   },
-   {
-    "address": "0x4e23288cee4960f9f962195c22948e4bc7ae20c3",
-    "account_value": 2509625.34,
-    "month_volume": 2113335367.7,
-    "positions_count": 3,
-    "top_position": {
-     "coin": "HYPE",
-     "side": "long",
-     "szi": 35309.72,
-     "usd": 2347037.09
-    },
-    "value_delta_usd": 79205.77,
-    "value_delta_pct": 3.259
-   },
-   {
-    "address": "0x3bcae23e8c380dab4732e9a159c0456f12d866f3",
-    "account_value": 7451678.88,
-    "month_volume": 1982218855.45,
-    "positions_count": 4,
-    "top_position": {
-     "coin": "BTC",
-     "side": "long",
-     "szi": 13.64,
-     "usd": 812125.6
-    },
-    "value_delta_usd": -94079.54,
-    "value_delta_pct": -1.247
-   },
-   {
-    "address": "0xb07856ebcb6b37967eaf7c4b4e64dcce28c6de15",
-    "account_value": 8862273.13,
-    "month_volume": 1979225315.81,
-    "positions_count": 0,
-    "top_position": null,
-    "value_delta_usd": 57139.86,
-    "value_delta_pct": 0.649
-   },
-   {
-    "address": "0xe4baa9cd51176265ef709a81307f9971030009e6",
-    "account_value": 441394.65,
-    "month_volume": 1923272976.25,
-    "positions_count": 0,
-    "top_position": null,
-    "value_delta_usd": -7135.26,
-    "value_delta_pct": -1.591
-   },
-   {
-    "address": "0x023a3d058020fb76cca98f01b3c48c8938a22355",
-    "account_value": 7900594.34,
-    "month_volume": 1883299573.85,
-    "positions_count": 114,
-    "top_position": {
-     "coin": "ETH",
-     "side": "long",
-     "szi": 1113.2495,
-     "usd": 1846992.25
-    },
-    "value_delta_usd": -109500.11,
-    "value_delta_pct": -1.367
-   },
-   {
-    "address": "0x49e96e255ba418d08e66c35b588e2f2f3766e1d0",
-    "account_value": 31589376.28,
-    "month_volume": 1834565231.04,
-    "positions_count": 0,
-    "top_position": null,
-    "value_delta_usd": 440048.11,
-    "value_delta_pct": 1.413
-   },
-   {
-    "address": "0x4b62652d2f176bf5422c8157c5b37984837d57ca",
-    "account_value": 97375.76,
-    "month_volume": 1822359425.96,
-    "positions_count": 1,
-    "top_position": {
-     "coin": "XMR",
-     "side": "short",
-     "szi": -1763.116,
-     "usd": 688391.01
-    },
-    "value_delta_usd": -1079.29,
-    "value_delta_pct": -1.096
-   },
-   {
-    "address": "0x862dd8e68f30693e3d3c9daa42a440bc6d2a1f0c",
-    "account_value": 4373114.81,
-    "month_volume": 1805616096.65,
-    "positions_count": 0,
-    "top_position": null,
-    "value_delta_usd": 42374.8,
-    "value_delta_pct": 0.978
-   },
-   {
-    "address": "0xf71ab4e4172730ed096b832f37982942935c7215",
-    "account_value": 1543778.14,
-    "month_volume": 1783970526.68,
-    "positions_count": 1,
-    "top_position": {
-     "coin": "BTC",
-     "side": "short",
-     "szi": -24.9066,
-     "usd": 1483108.33
-    },
-    "value_delta_usd": 44237.71,
-    "value_delta_pct": 2.95
-   },
-   {
-    "address": "0xad8be12a452b5b8f9ad9883f6e8e67536627db4b",
-    "account_value": 593117.17,
-    "month_volume": 1779007448.36,
-    "positions_count": 0,
-    "top_position": null,
-    "value_delta_usd": -5102.55,
-    "value_delta_pct": -0.853
-   },
-   {
-    "address": "0x1c1c270b573d55b68b3d14722b5d5d401511bed0",
-    "account_value": 1823730.68,
-    "month_volume": 1778759105.99,
-    "positions_count": 0,
-    "top_position": null,
-    "value_delta_usd": 60268.09,
-    "value_delta_pct": 3.418
-   },
-   {
-    "address": "0x933ad14ea3d9f9597126fa1833a8ebb3c1bfe3ad",
-    "account_value": 331021.98,
-    "month_volume": 1766518290.85,
-    "positions_count": 0,
-    "top_position": null,
-    "value_delta_usd": 461.28,
-    "value_delta_pct": 0.14
-   },
-   {
-    "address": "0x6c2c8c6e60dfaf81145ffad13736a4847ad4a201",
-    "account_value": 55447.18,
-    "month_volume": 1688517263.73,
-    "positions_count": 1,
-    "top_position": {
-     "coin": "XMR",
-     "side": "short",
-     "szi": -1041.515,
-     "usd": 406649.12
-    },
-    "value_delta_usd": 152.33,
-    "value_delta_pct": 0.275
-   },
-   {
-    "address": "0xec4a6f59960fb55a7fa49262e2628687b322cf62",
-    "account_value": 1421930.09,
-    "month_volume": 1665838104.36,
-    "positions_count": 0,
-    "top_position": null,
-    "value_delta_usd": 5418.71,
-    "value_delta_pct": 0.383
-   },
-   {
-    "address": "0xf517639a8872e756ac98d3c65507d2ebc25cc032",
-    "account_value": 11106880.52,
-    "month_volume": 1661082508.21,
-    "positions_count": 13,
-    "top_position": {
-     "coin": "HYPE",
-     "side": "long",
-     "szi": 249816.17,
-     "usd": 16591041.3
-    },
-    "value_delta_usd": 158402.56,
-    "value_delta_pct": 1.447
-   },
-   {
-    "address": "0xbc76170c8a15b34941ba9e00567d7e0f11ba417c",
-    "account_value": 134401.75,
-    "month_volume": 1653479791.78,
+    "account_value": 4797307.86,
+    "month_volume": 3886278462.44,
     "positions_count": 1,
     "top_position": {
      "coin": "BTC",
      "side": "long",
-     "szi": 69.88775,
-     "usd": 4161591.87
-    },
-    "value_delta_usd": -22267.63,
-    "value_delta_pct": -14.213
-   },
-   {
-    "address": "0xf27ebb91ea420f73b59b205ac7e0b77a90ec8f3c",
-    "account_value": 3645422.26,
-    "month_volume": 1650343196.31,
-    "positions_count": 22,
-    "top_position": {
-     "coin": "SYRUP",
-     "side": "short",
-     "szi": -349464.0,
-     "usd": 24282.86
-    },
-    "value_delta_usd": -5456.87,
-    "value_delta_pct": -0.149
-   },
-   {
-    "address": "0x04dbde5c9d1e6a3239c8ff8ee3fca386a4a3c605",
-    "account_value": 1076595.99,
-    "month_volume": 1621481440.09,
-    "positions_count": 0,
-    "top_position": null,
-    "value_delta_usd": -21426.85,
-    "value_delta_pct": -1.951
-   },
-   {
-    "address": "0x6ba889db7f923622d3548f621ecc2054b80c1817",
-    "account_value": 7383721.1,
-    "month_volume": 1455971834.34,
-    "positions_count": 53,
-    "top_position": {
-     "coin": "BTC",
-     "side": "long",
-     "szi": 6.63044,
-     "usd": 394809.55
-    },
-    "value_delta_usd": 66467.24,
-    "value_delta_pct": 0.908
-   },
-   {
-    "address": "0xe1d39d2b30da977d470e0652239372b7ad4b7766",
-    "account_value": 290877.86,
-    "month_volume": 1452432957.51,
-    "positions_count": 0,
-    "top_position": null,
-    "value_delta_usd": 65122.22,
-    "value_delta_pct": 28.846
-   },
-   {
-    "address": "0xdcac85ecae7148886029c20e661d848a4de99ce2",
-    "account_value": 14130472.59,
-    "month_volume": 1359828876.45,
-    "positions_count": 0,
-    "top_position": null,
-    "value_delta_usd": -128933.85,
-    "value_delta_pct": -0.904
-   },
-   {
-    "address": "0xdcb45a8992c3cea077c3d631ee92572f64778858",
-    "account_value": 5956832.75,
-    "month_volume": 1356175809.0,
-    "positions_count": 3,
-    "top_position": {
-     "coin": "ZEC",
-     "side": "long",
-     "szi": 7986.96,
-     "usd": 6014072.26
-    },
-    "value_delta_usd": -49083.13,
-    "value_delta_pct": -0.817
-   },
-   {
-    "address": "0x024294c53a69c1e6b39810b3fac87385752fffa1",
-    "account_value": 19372054.35,
-    "month_volume": 1296362870.47,
-    "positions_count": 0,
-    "top_position": null,
-    "value_delta_usd": -668170.55,
-    "value_delta_pct": -3.334
-   },
-   {
-    "address": "0xf58b673c1633ccef0ac58263cdc95ed80f817fc7",
-    "account_value": 3890001.98,
-    "month_volume": 1287643250.06,
-    "positions_count": 4,
-    "top_position": {
-     "coin": "BTC",
-     "side": "long",
-     "szi": 40.30615,
-     "usd": 2400102.25
-    },
-    "value_delta_usd": 11605.54,
-    "value_delta_pct": 0.299
-   },
-   {
-    "address": "0x7717a7a245d9f950e586822b8c9b46863ed7bd7e",
-    "account_value": 7917131.17,
-    "month_volume": 1266979585.2,
-    "positions_count": 174,
-    "top_position": {
-     "coin": "ZRO",
-     "side": "short",
-     "szi": -584791.6,
-     "usd": 657294.06
-    },
-    "value_delta_usd": 33428.85,
-    "value_delta_pct": 0.424
-   },
-   {
-    "address": "0x643b713c5c6b86f74c0bbd77d0fe257acc772801",
-    "account_value": 1266067.76,
-    "month_volume": 1068923168.89,
-    "positions_count": 0,
-    "top_position": null,
-    "value_delta_usd": 11462.45,
-    "value_delta_pct": 0.914
-   },
-   {
-    "address": "0x24fb6523036ebcb3cc51deff138066dccf6bed0f",
-    "account_value": 1552959.9,
-    "month_volume": 1024792905.39,
-    "positions_count": 0,
-    "top_position": null,
-    "value_delta_usd": -1951.91,
-    "value_delta_pct": -0.126
-   },
-   {
-    "address": "0x68bd85dc5c94a5511e959d299617eb19cd26c298",
-    "account_value": 2825152.03,
-    "month_volume": 999860092.39,
-    "positions_count": 1,
-    "top_position": {
-     "coin": "HYPE",
-     "side": "short",
-     "szi": -1000.0,
-     "usd": 66470.0
-    },
-    "value_delta_usd": -64168.94,
-    "value_delta_pct": -2.221
-   },
-   {
-    "address": "0x0b8aa35c28b7c6ab18f11dc168f437a8a69fd4f8",
-    "account_value": 38147023.46,
-    "month_volume": 915978338.33,
-    "positions_count": 1,
-    "top_position": {
-     "coin": "HYPE",
-     "side": "short",
-     "szi": -47569.51,
-     "usd": 3158710.6
-    },
-    "value_delta_usd": 206862.05,
-    "value_delta_pct": 0.545
-   },
-   {
-    "address": "0x524ed67d718b4f62558fd9ac5f977bd5e51c0de0",
-    "account_value": 492957.34,
-    "month_volume": 891858360.14,
-    "positions_count": 1,
-    "top_position": {
-     "coin": "ETH",
-     "side": "long",
-     "szi": 6000.0,
-     "usd": 9954660.0
-    },
-    "value_delta_usd": -20342.13,
-    "value_delta_pct": -3.963
-   },
-   {
-    "address": "0xb1ec7febea4f841d525785955b7fe0e812d6e86a",
-    "account_value": 9002481.18,
-    "month_volume": 872248691.87,
-    "positions_count": 3,
-    "top_position": {
-     "coin": "HYPE",
-     "side": "long",
-     "szi": 234412.6,
-     "usd": 15568044.0
-    },
-    "value_delta_usd": 171429.39,
-    "value_delta_pct": 1.941
-   },
-   {
-    "address": "0x7019197d2b2ae7b44eee12a76015eb1fe94abd36",
-    "account_value": 887627.54,
-    "month_volume": 862069632.0,
-    "positions_count": 116,
-    "top_position": {
-     "coin": "RUNE",
-     "side": "long",
-     "szi": 46968.0,
-     "usd": 26731.37
-    },
-    "value_delta_usd": 9322.4,
-    "value_delta_pct": 1.061
-   },
-   {
-    "address": "0x577a00a0ee907ee481791049477a3c1fa1470568",
-    "account_value": 997276.39,
-    "month_volume": 848498411.72,
-    "positions_count": 1,
-    "top_position": {
-     "coin": "HYPE",
-     "side": "long",
-     "szi": 19016.63,
-     "usd": 1264035.4
-    },
-    "value_delta_usd": 3932.36,
-    "value_delta_pct": 0.396
-   },
-   {
-    "address": "0x54dbc1fbf6b1cd59807db61109b1d9eb91fd1a04",
-    "account_value": 280173.67,
-    "month_volume": 847829331.48,
-    "positions_count": 1,
-    "top_position": {
-     "coin": "HYPE",
-     "side": "long",
-     "szi": 39999.81,
-     "usd": 2658787.37
-    },
-    "value_delta_usd": 39284.56,
-    "value_delta_pct": 16.308
-   },
-   {
-    "address": "0x345e9d43c865d6ba40d2e38194e0ff881b9c292c",
-    "account_value": 5251583.35,
-    "month_volume": 833392703.2,
-    "positions_count": 1,
-    "top_position": {
-     "coin": "HYPE",
-     "side": "short",
-     "szi": -1007.0,
-     "usd": 66935.29
-    },
-    "value_delta_usd": 1337.37,
-    "value_delta_pct": 0.025
-   },
-   {
-    "address": "0xf08193e61aedd3139bcb0c95c773e3c65de9e39e",
-    "account_value": 3159606.09,
-    "month_volume": 778258245.86,
-    "positions_count": 1,
-    "top_position": {
-     "coin": "HYPE",
-     "side": "long",
-     "szi": 219612.31,
-     "usd": 14597630.25
-    },
-    "value_delta_usd": 186410.47,
-    "value_delta_pct": 6.27
-   },
-   {
-    "address": "0xf382f419448b471da26225c4f849bb240be5578c",
-    "account_value": 3127659.78,
-    "month_volume": 760208106.62,
-    "positions_count": 0,
-    "top_position": null,
-    "value_delta_usd": -103198.08,
-    "value_delta_pct": -3.194
-   },
-   {
-    "address": "0x1ee7a73cb5b0b6b056d8138085b2009e6a6bedf5",
-    "account_value": 1438737.77,
-    "month_volume": 732064863.51,
-    "positions_count": 2,
-    "top_position": {
-     "coin": "ETH",
-     "side": "long",
-     "szi": 6000.0,
-     "usd": 9954660.0
-    },
-    "value_delta_usd": -72710.02,
-    "value_delta_pct": -4.811
-   },
-   {
-    "address": "0x5b5d51203a0f9079f8aeb098a6523a13f298c060",
-    "account_value": 5176.73,
-    "month_volume": 727040919.22,
-    "positions_count": 0,
-    "top_position": null,
-    "value_delta_usd": 0.1,
-    "value_delta_pct": 0.002
-   },
-   {
-    "address": "0x6beffb9bec3364ae579fa7cb864effefa7bf2695",
-    "account_value": 204820.87,
-    "month_volume": 726442528.08,
-    "positions_count": 0,
-    "top_position": null,
-    "value_delta_usd": -205.19,
-    "value_delta_pct": -0.1
-   },
-   {
-    "address": "0xf7f8baf2197adf0c7e1725721f14ce1d53fd770c",
-    "account_value": 3406110.82,
-    "month_volume": 721319709.04,
-    "positions_count": 0,
-    "top_position": null,
-    "value_delta_usd": -122226.87,
-    "value_delta_pct": -3.464
-   },
-   {
-    "address": "0xb83de012dba672c76a7dbbbf3e459cb59d7d6e36",
-    "account_value": 3738.85,
-    "month_volume": 702222686.41,
-    "positions_count": 0,
-    "top_position": null,
-    "value_delta_usd": 70.15,
-    "value_delta_pct": 1.912
-   },
-   {
-    "address": "0xc3ed57a7a8fa374af47eba5dd713bc2946f800dd",
-    "account_value": 20019.89,
-    "month_volume": 700045991.98,
-    "positions_count": 0,
-    "top_position": null,
-    "value_delta_usd": -8991.78,
-    "value_delta_pct": -30.994
-   },
-   {
-    "address": "0x64b766b07362405a9cc19c2226490f3015929da9",
-    "account_value": 32125600.47,
-    "month_volume": 697639257.45,
-    "positions_count": 48,
-    "top_position": {
-     "coin": "BTC",
-     "side": "long",
-     "szi": 664.67396,
-     "usd": 39568705.51
-    },
-    "value_delta_usd": 622715.77,
-    "value_delta_pct": 1.977
-   },
-   {
-    "address": "0xd4c1f7e8d876c4749228d515473d36f919583d1d",
-    "account_value": 1769531.07,
-    "month_volume": 693427659.17,
-    "positions_count": 28,
-    "top_position": {
-     "coin": "BNB",
-     "side": "long",
-     "szi": 248.545,
-     "usd": 137385.73
-    },
-    "value_delta_usd": 19018.57,
-    "value_delta_pct": 1.086
-   },
-   {
-    "address": "0x984ec0b4cae92d1e7377c1bea6fe269c254314c2",
-    "account_value": 0.0,
-    "month_volume": 693042031.58,
-    "positions_count": 0,
-    "top_position": null,
-    "value_delta_usd": 0.0,
-    "value_delta_pct": null
-   },
-   {
-    "address": "0x3f5fdb2410cba492b7c3828c811c6662b2894d0b",
-    "account_value": 205025.26,
-    "month_volume": 691357115.07,
-    "positions_count": 1,
-    "top_position": {
-     "coin": "BTC",
-     "side": "short",
-     "szi": -50.0,
-     "usd": 2977200.0
+     "szi": 1050.0,
+     "usd": 64277850.0
     },
     "value_delta_usd": 0.0,
     "value_delta_pct": 0.0
    },
    {
+    "address": "0x6355f7cf36b24044cd5b089a845113327d0ee58e",
+    "account_value": 17293447.4,
+    "month_volume": 3771408625.12,
+    "positions_count": 0,
+    "top_position": null,
+    "value_delta_usd": -62987.12,
+    "value_delta_pct": -0.363
+   },
+   {
+    "address": "0xf84d8d3863043d578b17c1f76dded6655d1f05fc",
+    "account_value": 964897.74,
+    "month_volume": 3531029963.59,
+    "positions_count": 0,
+    "top_position": null,
+    "value_delta_usd": 2602.0,
+    "value_delta_pct": 0.27
+   },
+   {
+    "address": "0xa764f11b66e6bb68a45c5e83824cac05d207646a",
+    "account_value": 649272.32,
+    "month_volume": 2675640792.83,
+    "positions_count": 2,
+    "top_position": {
+     "coin": "BTC",
+     "side": "long",
+     "szi": 212.20296,
+     "usd": 12990577.14
+    },
+    "value_delta_usd": 130673.58,
+    "value_delta_pct": 25.197
+   },
+   {
+    "address": "0xbeccae9ffcb69e9d42a1d4e744abf8056149562d",
+    "account_value": 1595812.26,
+    "month_volume": 2591514478.33,
+    "positions_count": 48,
+    "top_position": {
+     "coin": "BTC",
+     "side": "short",
+     "szi": -9.81907,
+     "usd": 601100.88
+    },
+    "value_delta_usd": 12853.0,
+    "value_delta_pct": 0.812
+   },
+   {
+    "address": "0x31dea2516beee92135b96f464eeec3cf292a13f2",
+    "account_value": 12056592.61,
+    "month_volume": 2554761353.48,
+    "positions_count": 11,
+    "top_position": {
+     "coin": "BTC",
+     "side": "short",
+     "szi": -24.80462,
+     "usd": 1518514.03
+    },
+    "value_delta_usd": -8717.54,
+    "value_delta_pct": -0.072
+   },
+   {
+    "address": "0xbf732ea04197942783e34730ed6e0f6099575d58",
+    "account_value": 552246.2,
+    "month_volume": 2493062703.61,
+    "positions_count": 1,
+    "top_position": {
+     "coin": "ZEC",
+     "side": "long",
+     "szi": 3500.0,
+     "usd": 2956450.0
+    },
+    "value_delta_usd": 13878.45,
+    "value_delta_pct": 2.578
+   },
+   {
+    "address": "0xc179e03922afe8fa9533d3f896338b9fb87ce0c8",
+    "account_value": 1062599.29,
+    "month_volume": 2451774511.08,
+    "positions_count": 4,
+    "top_position": {
+     "coin": "XMR",
+     "side": "long",
+     "szi": 10525.3,
+     "usd": 4102782.99
+    },
+    "value_delta_usd": -5816.46,
+    "value_delta_pct": -0.544
+   },
+   {
+    "address": "0xfc27136e42af1732ddc9ce2605ea9bff1b959d9d",
+    "account_value": 36649169.03,
+    "month_volume": 2252045584.15,
+    "positions_count": 22,
+    "top_position": {
+     "coin": "BTC",
+     "side": "short",
+     "szi": -922.6795,
+     "usd": 56470015.29
+    },
+    "value_delta_usd": -657719.07,
+    "value_delta_pct": -1.763
+   },
+   {
+    "address": "0x856c35038594767646266bc7fd68dc26480e910d",
+    "account_value": 60423219.93,
+    "month_volume": 2230348245.3,
+    "positions_count": 28,
+    "top_position": {
+     "coin": "BTC",
+     "side": "short",
+     "szi": -18.50345,
+     "usd": 1132485.15
+    },
+    "value_delta_usd": 19679.19,
+    "value_delta_pct": 0.033
+   },
+   {
+    "address": "0x7fdafde5cfb5465924316eced2d3715494c517d1",
+    "account_value": 34000129.75,
+    "month_volume": 2203274323.85,
+    "positions_count": 35,
+    "top_position": {
+     "coin": "BTC",
+     "side": "short",
+     "szi": -845.94294,
+     "usd": 51778475.47
+    },
+    "value_delta_usd": -577132.69,
+    "value_delta_pct": -1.669
+   },
+   {
+    "address": "0x57dd78cd36e76e2011e8f6dc25cabbaba994494b",
+    "account_value": 12839023.06,
+    "month_volume": 2181317953.92,
+    "positions_count": 1,
+    "top_position": {
+     "coin": "ONDO",
+     "side": "short",
+     "szi": -25.0,
+     "usd": 7.18
+    },
+    "value_delta_usd": -980996.92,
+    "value_delta_pct": -7.098
+   },
+   {
+    "address": "0x4e23288cee4960f9f962195c22948e4bc7ae20c3",
+    "account_value": 2441758.89,
+    "month_volume": 2118380355.03,
+    "positions_count": 3,
+    "top_position": {
+     "coin": "HYPE",
+     "side": "long",
+     "szi": 31887.35,
+     "usd": 2225354.38
+    },
+    "value_delta_usd": 588.53,
+    "value_delta_pct": 0.024
+   },
+   {
+    "address": "0x3bcae23e8c380dab4732e9a159c0456f12d866f3",
+    "account_value": 7538034.13,
+    "month_volume": 2046060461.02,
+    "positions_count": 2,
+    "top_position": {
+     "coin": "BTC",
+     "side": "short",
+     "szi": -52.5105,
+     "usd": 3214272.73
+    },
+    "value_delta_usd": -30214.97,
+    "value_delta_pct": -0.399
+   },
+   {
+    "address": "0xb07856ebcb6b37967eaf7c4b4e64dcce28c6de15",
+    "account_value": 8693091.31,
+    "month_volume": 2043573555.51,
+    "positions_count": 0,
+    "top_position": null,
+    "value_delta_usd": -30907.06,
+    "value_delta_pct": -0.354
+   },
+   {
+    "address": "0xe4baa9cd51176265ef709a81307f9971030009e6",
+    "account_value": 402449.71,
+    "month_volume": 2002086829.96,
+    "positions_count": 0,
+    "top_position": null,
+    "value_delta_usd": 341.42,
+    "value_delta_pct": 0.085
+   },
+   {
+    "address": "0x49e96e255ba418d08e66c35b588e2f2f3766e1d0",
+    "account_value": 30760326.43,
+    "month_volume": 1888535000.25,
+    "positions_count": 0,
+    "top_position": null,
+    "value_delta_usd": -192111.96,
+    "value_delta_pct": -0.621
+   },
+   {
+    "address": "0x023a3d058020fb76cca98f01b3c48c8938a22355",
+    "account_value": 8184426.45,
+    "month_volume": 1863938629.19,
+    "positions_count": 114,
+    "top_position": {
+     "coin": "ETH",
+     "side": "long",
+     "szi": 1113.2495,
+     "usd": 1904992.54
+    },
+    "value_delta_usd": -46316.75,
+    "value_delta_pct": -0.563
+   },
+   {
+    "address": "0x862dd8e68f30693e3d3c9daa42a440bc6d2a1f0c",
+    "account_value": 4507332.39,
+    "month_volume": 1852102814.49,
+    "positions_count": 0,
+    "top_position": null,
+    "value_delta_usd": 21253.38,
+    "value_delta_pct": 0.474
+   },
+   {
+    "address": "0x933ad14ea3d9f9597126fa1833a8ebb3c1bfe3ad",
+    "account_value": 332052.82,
+    "month_volume": 1839093268.36,
+    "positions_count": 0,
+    "top_position": null,
+    "value_delta_usd": -53.42,
+    "value_delta_pct": -0.016
+   },
+   {
+    "address": "0xad8be12a452b5b8f9ad9883f6e8e67536627db4b",
+    "account_value": 576005.07,
+    "month_volume": 1827030447.4,
+    "positions_count": 0,
+    "top_position": null,
+    "value_delta_usd": 3899.92,
+    "value_delta_pct": 0.682
+   },
+   {
+    "address": "0xf517639a8872e756ac98d3c65507d2ebc25cc032",
+    "account_value": 10596251.53,
+    "month_volume": 1796750849.38,
+    "positions_count": 13,
+    "top_position": {
+     "coin": "BTC",
+     "side": "short",
+     "szi": -607.11868,
+     "usd": 37167805.59
+    },
+    "value_delta_usd": -308155.23,
+    "value_delta_pct": -2.826
+   },
+   {
+    "address": "0xf71ab4e4172730ed096b832f37982942935c7215",
+    "account_value": 1544809.35,
+    "month_volume": 1794030010.82,
+    "positions_count": 4,
+    "top_position": {
+     "coin": "BTC",
+     "side": "long",
+     "szi": 29.41257,
+     "usd": 1800569.89
+    },
+    "value_delta_usd": 6966.73,
+    "value_delta_pct": 0.453
+   },
+   {
+    "address": "0x1c1c270b573d55b68b3d14722b5d5d401511bed0",
+    "account_value": 1766502.44,
+    "month_volume": 1769193706.23,
+    "positions_count": 0,
+    "top_position": null,
+    "value_delta_usd": -31845.46,
+    "value_delta_pct": -1.771
+   },
+   {
+    "address": "0x4b62652d2f176bf5422c8157c5b37984837d57ca",
+    "account_value": 30824.11,
+    "month_volume": 1766190831.33,
+    "positions_count": 1,
+    "top_position": {
+     "coin": "BTC",
+     "side": "short",
+     "szi": -25.51408,
+     "usd": 1561913.3
+    },
+    "value_delta_usd": -24980.82,
+    "value_delta_pct": -44.765
+   },
+   {
+    "address": "0x04dbde5c9d1e6a3239c8ff8ee3fca386a4a3c605",
+    "account_value": 1085997.75,
+    "month_volume": 1760614286.26,
+    "positions_count": 0,
+    "top_position": null,
+    "value_delta_usd": -840.01,
+    "value_delta_pct": -0.077
+   },
+   {
+    "address": "0xbc76170c8a15b34941ba9e00567d7e0f11ba417c",
+    "account_value": 120675.48,
+    "month_volume": 1715336878.61,
+    "positions_count": 0,
+    "top_position": null,
+    "value_delta_usd": -1527.53,
+    "value_delta_pct": -1.25
+   },
+   {
+    "address": "0xf27ebb91ea420f73b59b205ac7e0b77a90ec8f3c",
+    "account_value": 3625524.62,
+    "month_volume": 1704249579.92,
+    "positions_count": 21,
+    "top_position": {
+     "coin": "NEAR",
+     "side": "short",
+     "szi": -6504.5,
+     "usd": 21555.26
+    },
+    "value_delta_usd": -4126.25,
+    "value_delta_pct": -0.114
+   },
+   {
+    "address": "0x6c2c8c6e60dfaf81145ffad13736a4847ad4a201",
+    "account_value": 11175.68,
+    "month_volume": 1695413245.8,
+    "positions_count": 1,
+    "top_position": {
+     "coin": "BTC",
+     "side": "short",
+     "szi": -8.94871,
+     "usd": 547819.44
+    },
+    "value_delta_usd": -3207.07,
+    "value_delta_pct": -22.298
+   },
+   {
+    "address": "0xec4a6f59960fb55a7fa49262e2628687b322cf62",
+    "account_value": 1446437.4,
+    "month_volume": 1683052827.27,
+    "positions_count": 0,
+    "top_position": null,
+    "value_delta_usd": -30707.02,
+    "value_delta_pct": -2.079
+   },
+   {
+    "address": "0xe1d39d2b30da977d470e0652239372b7ad4b7766",
+    "account_value": 314365.2,
+    "month_volume": 1488769923.82,
+    "positions_count": 0,
+    "top_position": null,
+    "value_delta_usd": -11313.2,
+    "value_delta_pct": -3.474
+   },
+   {
+    "address": "0x6ba889db7f923622d3548f621ecc2054b80c1817",
+    "account_value": 7554019.35,
+    "month_volume": 1488205876.43,
+    "positions_count": 53,
+    "top_position": {
+     "coin": "BNB",
+     "side": "short",
+     "szi": -264.733,
+     "usd": 149862.7
+    },
+    "value_delta_usd": 7906.59,
+    "value_delta_pct": 0.105
+   },
+   {
+    "address": "0xdcb45a8992c3cea077c3d631ee92572f64778858",
+    "account_value": 7759222.47,
+    "month_volume": 1450982524.6,
+    "positions_count": 3,
+    "top_position": {
+     "coin": "BTC",
+     "side": "long",
+     "szi": 159.83823,
+     "usd": 9784017.73
+    },
+    "value_delta_usd": 177366.58,
+    "value_delta_pct": 2.339
+   },
+   {
+    "address": "0xdcac85ecae7148886029c20e661d848a4de99ce2",
+    "account_value": 14591675.57,
+    "month_volume": 1409480538.31,
+    "positions_count": 0,
+    "top_position": null,
+    "value_delta_usd": 19166.01,
+    "value_delta_pct": 0.132
+   },
+   {
+    "address": "0xf58b673c1633ccef0ac58263cdc95ed80f817fc7",
+    "account_value": 3841688.06,
+    "month_volume": 1344939221.09,
+    "positions_count": 4,
+    "top_position": {
+     "coin": "ETH",
+     "side": "short",
+     "szi": -111.6742,
+     "usd": 191130.39
+    },
+    "value_delta_usd": 9625.4,
+    "value_delta_pct": 0.251
+   },
+   {
+    "address": "0x024294c53a69c1e6b39810b3fac87385752fffa1",
+    "account_value": 18542675.63,
+    "month_volume": 1332549641.46,
+    "positions_count": 0,
+    "top_position": null,
+    "value_delta_usd": -355757.56,
+    "value_delta_pct": -1.882
+   },
+   {
+    "address": "0x7717a7a245d9f950e586822b8c9b46863ed7bd7e",
+    "account_value": 7873522.07,
+    "month_volume": 1270901146.74,
+    "positions_count": 174,
+    "top_position": {
+     "coin": "ZEC",
+     "side": "short",
+     "szi": -1016.96,
+     "usd": 858741.36
+    },
+    "value_delta_usd": 33434.76,
+    "value_delta_pct": 0.426
+   },
+   {
+    "address": "0x643b713c5c6b86f74c0bbd77d0fe257acc772801",
+    "account_value": 1292746.14,
+    "month_volume": 1178116249.03,
+    "positions_count": 0,
+    "top_position": null,
+    "value_delta_usd": 2479.22,
+    "value_delta_pct": 0.192
+   },
+   {
+    "address": "0x68bd85dc5c94a5511e959d299617eb19cd26c298",
+    "account_value": 3110787.75,
+    "month_volume": 1052645824.02,
+    "positions_count": 1,
+    "top_position": {
+     "coin": "HYPE",
+     "side": "short",
+     "szi": -1000.0,
+     "usd": 69788.0
+    },
+    "value_delta_usd": 10328.38,
+    "value_delta_pct": 0.333
+   },
+   {
+    "address": "0x524ed67d718b4f62558fd9ac5f977bd5e51c0de0",
+    "account_value": 886176.87,
+    "month_volume": 1040686118.38,
+    "positions_count": 1,
+    "top_position": {
+     "coin": "ETH",
+     "side": "long",
+     "szi": 7500.0,
+     "usd": 12836250.0
+    },
+    "value_delta_usd": 18602.3,
+    "value_delta_pct": 2.144
+   },
+   {
+    "address": "0x24fb6523036ebcb3cc51deff138066dccf6bed0f",
+    "account_value": 1576921.17,
+    "month_volume": 1025828268.76,
+    "positions_count": 1,
+    "top_position": {
+     "coin": "SOL",
+     "side": "long",
+     "szi": 18000.0,
+     "usd": 1326978.0
+    },
+    "value_delta_usd": 5037.38,
+    "value_delta_pct": 0.32
+   },
+   {
+    "address": "0x0b8aa35c28b7c6ab18f11dc168f437a8a69fd4f8",
+    "account_value": 35875045.29,
+    "month_volume": 920255923.57,
+    "positions_count": 1,
+    "top_position": {
+     "coin": "HYPE",
+     "side": "short",
+     "szi": -34244.17,
+     "usd": 2387400.8
+    },
+    "value_delta_usd": -86995.91,
+    "value_delta_pct": -0.242
+   },
+   {
+    "address": "0xb1ec7febea4f841d525785955b7fe0e812d6e86a",
+    "account_value": 9612744.13,
+    "month_volume": 899868663.04,
+    "positions_count": 5,
+    "top_position": {
+     "coin": "HYPE",
+     "side": "long",
+     "szi": 234412.6,
+     "usd": 16347465.9
+    },
+    "value_delta_usd": 45933.36,
+    "value_delta_pct": 0.48
+   },
+   {
+    "address": "0x54dbc1fbf6b1cd59807db61109b1d9eb91fd1a04",
+    "account_value": 189023.69,
+    "month_volume": 889399398.53,
+    "positions_count": 1,
+    "top_position": {
+     "coin": "HYPE",
+     "side": "long",
+     "szi": 22000.0,
+     "usd": 1535336.0
+    },
+    "value_delta_usd": -14588.75,
+    "value_delta_pct": -7.165
+   },
+   {
+    "address": "0x577a00a0ee907ee481791049477a3c1fa1470568",
+    "account_value": 1016051.5,
+    "month_volume": 869741364.73,
+    "positions_count": 1,
+    "top_position": {
+     "coin": "HYPE",
+     "side": "long",
+     "szi": 16001.35,
+     "usd": 1116702.21
+    },
+    "value_delta_usd": 1286.17,
+    "value_delta_pct": 0.127
+   },
+   {
+    "address": "0x7019197d2b2ae7b44eee12a76015eb1fe94abd36",
+    "account_value": 913531.23,
+    "month_volume": 857863302.96,
+    "positions_count": 116,
+    "top_position": {
+     "coin": "ETH",
+     "side": "short",
+     "szi": -13.5,
+     "usd": 23105.25
+    },
+    "value_delta_usd": 1170.69,
+    "value_delta_pct": 0.128
+   },
+   {
+    "address": "0x345e9d43c865d6ba40d2e38194e0ff881b9c292c",
+    "account_value": 5230475.71,
+    "month_volume": 848403664.41,
+    "positions_count": 1,
+    "top_position": {
+     "coin": "HYPE",
+     "side": "short",
+     "szi": -1007.0,
+     "usd": 70282.56
+    },
+    "value_delta_usd": -9672.55,
+    "value_delta_pct": -0.185
+   },
+   {
+    "address": "0xf382f419448b471da26225c4f849bb240be5578c",
+    "account_value": 3532072.04,
+    "month_volume": 828884008.98,
+    "positions_count": 0,
+    "top_position": null,
+    "value_delta_usd": -3827.39,
+    "value_delta_pct": -0.108
+   },
+   {
+    "address": "0xf08193e61aedd3139bcb0c95c773e3c65de9e39e",
+    "account_value": 3651474.07,
+    "month_volume": 774613886.41,
+    "positions_count": 1,
+    "top_position": {
+     "coin": "HYPE",
+     "side": "long",
+     "szi": 219612.31,
+     "usd": 15327621.56
+    },
+    "value_delta_usd": 29708.48,
+    "value_delta_pct": 0.82
+   },
+   {
+    "address": "0x3f5fdb2410cba492b7c3828c811c6662b2894d0b",
+    "account_value": 177401.2,
+    "month_volume": 759510092.43,
+    "positions_count": 0,
+    "top_position": null,
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
+   },
+   {
+    "address": "0xf7f8baf2197adf0c7e1725721f14ce1d53fd770c",
+    "account_value": 3319174.11,
+    "month_volume": 742657219.48,
+    "positions_count": 0,
+    "top_position": null,
+    "value_delta_usd": 11629.88,
+    "value_delta_pct": 0.352
+   },
+   {
+    "address": "0x1ee7a73cb5b0b6b056d8138085b2009e6a6bedf5",
+    "account_value": 1659454.56,
+    "month_volume": 732432996.89,
+    "positions_count": 1,
+    "top_position": {
+     "coin": "ETH",
+     "side": "long",
+     "szi": 6000.0,
+     "usd": 10269000.0
+    },
+    "value_delta_usd": 76320.47,
+    "value_delta_pct": 4.821
+   },
+   {
+    "address": "0x6beffb9bec3364ae579fa7cb864effefa7bf2695",
+    "account_value": 203466.65,
+    "month_volume": 722763379.6,
+    "positions_count": 0,
+    "top_position": null,
+    "value_delta_usd": 632.45,
+    "value_delta_pct": 0.312
+   },
+   {
+    "address": "0x5b5d51203a0f9079f8aeb098a6523a13f298c060",
+    "account_value": 5177.91,
+    "month_volume": 718943182.4,
+    "positions_count": 0,
+    "top_position": null,
+    "value_delta_usd": -0.1,
+    "value_delta_pct": -0.002
+   },
+   {
+    "address": "0xf129e9c78fcdbf02051f87ea0333c121825a1125",
+    "account_value": 5731784.24,
+    "month_volume": 698808838.74,
+    "positions_count": 0,
+    "top_position": null,
+    "value_delta_usd": -8513.4,
+    "value_delta_pct": -0.148
+   },
+   {
+    "address": "0xd4c1f7e8d876c4749228d515473d36f919583d1d",
+    "account_value": 3045646.27,
+    "month_volume": 696633783.66,
+    "positions_count": 28,
+    "top_position": {
+     "coin": "ZEC",
+     "side": "short",
+     "szi": -4739.22,
+     "usd": 4004640.9
+    },
+    "value_delta_usd": 399312.73,
+    "value_delta_pct": 15.089
+   },
+   {
+    "address": "0x64b766b07362405a9cc19c2226490f3015929da9",
+    "account_value": 33253209.17,
+    "month_volume": 696511858.37,
+    "positions_count": 48,
+    "top_position": {
+     "coin": "BTC",
+     "side": "long",
+     "szi": 646.32785,
+     "usd": 39560435.04
+    },
+    "value_delta_usd": 230913.86,
+    "value_delta_pct": 0.699
+   },
+   {
+    "address": "0xcefb139ff6e06ab96dbf361c80fd27510b3b912b",
+    "account_value": 1055312.71,
+    "month_volume": 692668160.4,
+    "positions_count": 5,
+    "top_position": {
+     "coin": "BERA",
+     "side": "long",
+     "szi": 2972651.6,
+     "usd": 273840.67
+    },
+    "value_delta_usd": -4488.2,
+    "value_delta_pct": -0.423
+   },
+   {
+    "address": "0xb83de012dba672c76a7dbbbf3e459cb59d7d6e36",
+    "account_value": 3784.8,
+    "month_volume": 686030129.03,
+    "positions_count": 0,
+    "top_position": null,
+    "value_delta_usd": -9.96,
+    "value_delta_pct": -0.262
+   },
+   {
+    "address": "0xc3ed57a7a8fa374af47eba5dd713bc2946f800dd",
+    "account_value": 11349.09,
+    "month_volume": 684504451.27,
+    "positions_count": 0,
+    "top_position": null,
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
+   },
+   {
+    "address": "0x984ec0b4cae92d1e7377c1bea6fe269c254314c2",
+    "account_value": 0.0,
+    "month_volume": 682921603.07,
+    "positions_count": 0,
+    "top_position": null,
+    "value_delta_usd": 0.0,
+    "value_delta_pct": null
+   },
+   {
     "address": "0xf1abc9dab0ccf1c8b1697668afd328a6e2105748",
     "account_value": 256.86,
-    "month_volume": 682876390.88,
+    "month_volume": 682374646.46,
     "positions_count": 0,
     "top_position": null,
     "value_delta_usd": 0.0,
@@ -2870,250 +2868,232 @@
    },
    {
     "address": "0x9b89b84179fb680d97c7b2ea80ad2e88e0811869",
-    "account_value": 1827031.22,
-    "month_volume": 669214503.33,
+    "account_value": 1903738.46,
+    "month_volume": 673213829.13,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": -953.67,
-    "value_delta_pct": -0.052
-   },
-   {
-    "address": "0xf129e9c78fcdbf02051f87ea0333c121825a1125",
-    "account_value": 5331119.24,
-    "month_volume": 665053664.12,
-    "positions_count": 0,
-    "top_position": null,
-    "value_delta_usd": 8118.09,
-    "value_delta_pct": 0.153
-   },
-   {
-    "address": "0xe31501c472d557bfa145ce105d325fb2dd4cb867",
-    "account_value": 1789628.35,
-    "month_volume": 663617040.78,
-    "positions_count": 0,
-    "top_position": null,
-    "value_delta_usd": -26039.87,
-    "value_delta_pct": -1.434
-   },
-   {
-    "address": "0xae6446c95cc4e455e9cf56f28757ab728d88e81e",
-    "account_value": 12955951.93,
-    "month_volume": 655407186.0,
-    "positions_count": 0,
-    "top_position": null,
-    "value_delta_usd": 46131.97,
-    "value_delta_pct": 0.357
+    "value_delta_usd": -3524.42,
+    "value_delta_pct": -0.185
    },
    {
     "address": "0x434f3e0d9d2e2b880af135a44fe79f786f4a62b0",
-    "account_value": 1744002.07,
-    "month_volume": 652805480.55,
+    "account_value": 1833617.07,
+    "month_volume": 667880541.04,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 15934.01,
-    "value_delta_pct": 0.922
+    "value_delta_usd": 8472.95,
+    "value_delta_pct": 0.464
+   },
+   {
+    "address": "0xae6446c95cc4e455e9cf56f28757ab728d88e81e",
+    "account_value": 12677481.47,
+    "month_volume": 664691306.18,
+    "positions_count": 0,
+    "top_position": null,
+    "value_delta_usd": 39483.68,
+    "value_delta_pct": 0.312
+   },
+   {
+    "address": "0xe31501c472d557bfa145ce105d325fb2dd4cb867",
+    "account_value": 1795752.08,
+    "month_volume": 659514349.95,
+    "positions_count": 0,
+    "top_position": null,
+    "value_delta_usd": -27.34,
+    "value_delta_pct": -0.002
    },
    {
     "address": "0x152e41f0b83e6cad4b5dc730c1d6279b7d67c9dc",
-    "account_value": 8288016.31,
-    "month_volume": 609191772.47,
-    "positions_count": 3,
-    "top_position": {
-     "coin": "ZEC",
-     "side": "long",
-     "szi": 12439.51,
-     "usd": 9363219.18
-    },
-    "value_delta_usd": -38004.26,
-    "value_delta_pct": -0.456
-   },
-   {
-    "address": "0x469e9a7f624b04c24f0e64edf8d8a277e6bf58a5",
-    "account_value": 8506673.06,
-    "month_volume": 595770573.33,
-    "positions_count": 4,
-    "top_position": {
-     "coin": "BTC",
-     "side": "short",
-     "szi": -210.0,
-     "usd": 12503400.0
-    },
-    "value_delta_usd": 84098.91,
-    "value_delta_pct": 0.998
-   },
-   {
-    "address": "0x54c5b295195ffa2613ab4f3893b29afdb8a49558",
-    "account_value": 0.0,
-    "month_volume": 593800700.85,
+    "account_value": 8773465.69,
+    "month_volume": 620208947.04,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 0.0,
-    "value_delta_pct": 0.0
-   },
-   {
-    "address": "0xcefb139ff6e06ab96dbf361c80fd27510b3b912b",
-    "account_value": 1159850.92,
-    "month_volume": 592117065.21,
-    "positions_count": 0,
-    "top_position": null,
-    "value_delta_usd": 0.0,
-    "value_delta_pct": 0.0
+    "value_delta_usd": 34366.73,
+    "value_delta_pct": 0.393
    },
    {
     "address": "0x8e80c4b533dd977cf716b5c24fd9223129272804",
-    "account_value": 202237.85,
-    "month_volume": 588877526.01,
+    "account_value": 202124.3,
+    "month_volume": 613306573.9,
     "positions_count": 1,
     "top_position": {
      "coin": "BTC",
      "side": "short",
-     "szi": -0.19544,
-     "usd": 11637.28
+     "szi": -0.97517,
+     "usd": 59699.91
     },
-    "value_delta_usd": 3319.93,
-    "value_delta_pct": 1.669
+    "value_delta_usd": 68.2,
+    "value_delta_pct": 0.034
    },
    {
     "address": "0xfe7ce058edc7cfcde9ef8262ba51f8d4796ab7ae",
-    "account_value": 24461542.49,
-    "month_volume": 582002779.26,
-    "positions_count": 69,
+    "account_value": 27274864.5,
+    "month_volume": 609715758.83,
+    "positions_count": 68,
     "top_position": {
      "coin": "BTC",
      "side": "short",
      "szi": -64.07313,
-     "usd": 3814273.43
+     "usd": 3921980.36
     },
-    "value_delta_usd": -530959.17,
-    "value_delta_pct": -2.124
+    "value_delta_usd": -95876.02,
+    "value_delta_pct": -0.35
+   },
+   {
+    "address": "0x54c5b295195ffa2613ab4f3893b29afdb8a49558",
+    "account_value": 0.0,
+    "month_volume": 590432704.65,
+    "positions_count": 0,
+    "top_position": null,
+    "value_delta_usd": 0.0,
+    "value_delta_pct": 0.0
    },
    {
     "address": "0x46560b7207bb490a2115c334e36a70d6ad4bdebd",
-    "account_value": 0.57,
-    "month_volume": 576055861.74,
+    "account_value": 0.59,
+    "month_volume": 575007129.39,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 0.01,
-    "value_delta_pct": 2.613
+    "value_delta_usd": -0.0,
+    "value_delta_pct": -0.084
+   },
+   {
+    "address": "0x469e9a7f624b04c24f0e64edf8d8a277e6bf58a5",
+    "account_value": 10018939.5,
+    "month_volume": 566959221.92,
+    "positions_count": 4,
+    "top_position": {
+     "coin": "ETH",
+     "side": "short",
+     "szi": -5000.0,
+     "usd": 8556000.0
+    },
+    "value_delta_usd": -11531.46,
+    "value_delta_pct": -0.115
+   },
+   {
+    "address": "0x50805e660ffc16694363e3273fe921dea3a89247",
+    "account_value": 247141.73,
+    "month_volume": 557078812.18,
+    "positions_count": 1,
+    "top_position": {
+     "coin": "BTC",
+     "side": "long",
+     "szi": 38.4708,
+     "usd": 2355182.38
+    },
+    "value_delta_usd": 11129.47,
+    "value_delta_pct": 4.716
+   },
+   {
+    "address": "0x1367df28c0681431b8a8f3d887576a1cad85560e",
+    "account_value": 1666109.12,
+    "month_volume": 549186073.96,
+    "positions_count": 0,
+    "top_position": null,
+    "value_delta_usd": 2352.28,
+    "value_delta_pct": 0.141
+   },
+   {
+    "address": "0xf6d9174125c78eebf3ce880afd704bd1dcc33e13",
+    "account_value": 78350.54,
+    "month_volume": 548644048.97,
+    "positions_count": 0,
+    "top_position": null,
+    "value_delta_usd": 75.84,
+    "value_delta_pct": 0.097
    },
    {
     "address": "0x874226b22939904f436ff0434e1fd0ab257c8427",
-    "account_value": 5540534.82,
-    "month_volume": 571133106.03,
+    "account_value": 6919287.0,
+    "month_volume": 548635794.58,
     "positions_count": 3,
     "top_position": {
      "coin": "ZEC",
      "side": "long",
      "szi": 15000.0,
-     "usd": 11295600.0
+     "usd": 12675000.0
     },
-    "value_delta_usd": -183348.78,
-    "value_delta_pct": -3.203
+    "value_delta_usd": 6872.48,
+    "value_delta_pct": 0.099
    },
    {
     "address": "0x75c3f4a9f37194d42aa141fe5e7b640c48f9dca3",
     "account_value": 0.0,
-    "month_volume": 549856438.84,
+    "month_volume": 541890947.14,
     "positions_count": 0,
     "top_position": null,
     "value_delta_usd": 0.0,
     "value_delta_pct": null
    },
    {
-    "address": "0x1367df28c0681431b8a8f3d887576a1cad85560e",
-    "account_value": 1709681.87,
-    "month_volume": 547289570.25,
-    "positions_count": 0,
-    "top_position": null,
-    "value_delta_usd": 41643.69,
-    "value_delta_pct": 2.497
-   },
-   {
-    "address": "0xf6d9174125c78eebf3ce880afd704bd1dcc33e13",
-    "account_value": 76770.37,
-    "month_volume": 545574474.22,
-    "positions_count": 0,
-    "top_position": null,
-    "value_delta_usd": 724.27,
-    "value_delta_pct": 0.952
-   },
-   {
     "address": "0x970181c8e347f026da8932b7a9352fafc5bc2a31",
-    "account_value": 1652506.28,
-    "month_volume": 523196055.42,
+    "account_value": 1713599.62,
+    "month_volume": 526790105.58,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 66779.32,
-    "value_delta_pct": 4.211
+    "value_delta_usd": -2590.49,
+    "value_delta_pct": -0.151
    },
    {
     "address": "0xfe40345fdd90c7c629403a81eda76670fd63668b",
-    "account_value": 91624.9,
+    "account_value": 91631.32,
     "month_volume": 522373774.53,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 1.25,
+    "value_delta_usd": 0.57,
     "value_delta_pct": 0.001
    },
    {
-    "address": "0x8def9f50456c6c4e37fa5d3d57f108ed23992dae",
-    "account_value": 27079709.0,
-    "month_volume": 512050506.03,
+    "address": "0x66f889094739dbb7d20aa60f645acd88feba75a9",
+    "account_value": 691081.29,
+    "month_volume": 519075210.62,
     "positions_count": 0,
     "top_position": null,
-    "value_delta_usd": 369957.85,
-    "value_delta_pct": 1.385
+    "value_delta_usd": 215.46,
+    "value_delta_pct": 0.031
    },
    {
     "address": "0xd6e1a6f7bb47aca69aaa511210227d40926ff256",
-    "account_value": 6108286.58,
-    "month_volume": 508391714.83,
+    "account_value": 5819973.17,
+    "month_volume": 517712359.26,
     "positions_count": 5,
     "top_position": {
-     "coin": "DOGE",
+     "coin": "ZEC",
      "side": "short",
-     "szi": -1404039.0,
-     "usd": 80918.98
+     "szi": -852.88,
+     "usd": 720675.07
     },
-    "value_delta_usd": 34702.04,
-    "value_delta_pct": 0.571
-   },
-   {
-    "address": "0x50805e660ffc16694363e3273fe921dea3a89247",
-    "account_value": 242317.31,
-    "month_volume": 507775128.14,
-    "positions_count": 1,
-    "top_position": {
-     "coin": "BTC",
-     "side": "short",
-     "szi": -38.94094,
-     "usd": 2318699.33
-    },
-    "value_delta_usd": -7639.59,
-    "value_delta_pct": -3.056
+    "value_delta_usd": -8881.56,
+    "value_delta_pct": -0.152
    },
    {
     "address": "0x8fb661545816bcb561f280c4501591643c454667",
-    "account_value": 1207828.41,
-    "month_volume": 504335752.5,
+    "account_value": 1216282.06,
+    "month_volume": 514282292.73,
     "positions_count": 4,
     "top_position": {
-     "coin": "BTC",
+     "coin": "ETH",
      "side": "long",
-     "szi": 3.6132,
-     "usd": 215144.38
+     "szi": 224.2364,
+     "usd": 383780.6
     },
-    "value_delta_usd": 1398.45,
-    "value_delta_pct": 0.116
+    "value_delta_usd": -380.38,
+    "value_delta_pct": -0.031
    },
    {
-    "address": "0x9546b9d4103be41ce13483a8f299d0df0eeb181c",
-    "account_value": 6764.49,
-    "month_volume": 497817321.97,
-    "positions_count": 0,
-    "top_position": null,
-    "value_delta_usd": 166.08,
-    "value_delta_pct": 2.517
+    "address": "0x90dbb196cacf24bd212b377a0dd62eaad5e8151b",
+    "account_value": 5488353.05,
+    "month_volume": 507107032.49,
+    "positions_count": 1,
+    "top_position": {
+     "coin": "HYPE",
+     "side": "long",
+     "szi": 150000.82,
+     "usd": 10469082.23
+    },
+    "value_delta_usd": -68658.89,
+    "value_delta_pct": -1.236
    }
   ]
  },
