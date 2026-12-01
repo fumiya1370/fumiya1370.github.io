@@ -19,17 +19,39 @@
     --accent:#111111; --warn:#b96a00; --err:#d92d20; --link:#2563eb;
     --on-accent:#ffffff; --on-bid:#ffffff; --on-ask:#ffffff; --fee-bg:#eff1f3; --fee-line:#c9d0d9;
     --log-bg:#eef1f4; --banner-bg:#fff4e0; --banner-line:#e8a33d; --banner-text:#7a4a00;
+    /* 質感（影・奥行き・グラス）: ライト=白基調に柔らかい影でレイヤーを作る */
+    --shadow-panel:0 1px 2px rgba(16,24,40,.05), 0 12px 32px -20px rgba(16,24,40,.28);
+    --shadow-pop:0 16px 44px -12px rgba(16,24,40,.35);
+    --shadow-btn:0 1px 2px rgba(16,24,40,.10);
+    --inset-hi:inset 0 1px 0 rgba(255,255,255,.65);
+    --inset-input:inset 0 1px 3px rgba(16,24,40,.07);
+    --glass:rgba(255,255,255,.85);
   }
   :root[data-theme="dark"]{
     --bg:#060807; --card:#0d100e; --card2:#151a16; --line:#1f2a22;
-    --text:#e6f0e8; --muted:#8aa392; --accent:#16c784; --warn:#ff9800; --err:#ff5252;
-    --on-accent:#04150c; --fee-bg:#06231a; --fee-line:#0d4d33;
+    --text:#e6f0e8; --muted:#8aa392; --accent:#2dd4bf; --warn:#ff9800; --err:#ff5252;
+    --bid:#2dd4bf; --ask:#f6465d;
+    --on-accent:#03211c; --on-bid:#03211c; --on-ask:#ffffff; --fee-bg:#07231f; --fee-line:#0d4d43;
     --log-bg:#07090d; --banner-bg:#3a2a05; --banner-line:#ff9800; --banner-text:#ffd9a0;
+    /* ダーク=ティール差し色＋深い影 */
+    --shadow-panel:0 1px 2px rgba(0,0,0,.55), 0 14px 34px -18px rgba(0,0,0,.8);
+    --shadow-pop:0 18px 48px -12px rgba(0,0,0,.85);
+    --shadow-btn:0 1px 2px rgba(0,0,0,.5);
+    --inset-hi:inset 0 1px 0 rgba(255,255,255,.07);
+    --inset-input:inset 0 1px 3px rgba(0,0,0,.45);
+    --glass:rgba(9,14,12,.8);
   }
   *{box-sizing:border-box; margin:0; padding:0;}
+  html{-webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+       text-rendering:optimizeLegibility;}
   body{background:var(--bg); color:var(--text);
-       font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;
-       font-size:13px;}
+       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,
+                   "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;
+       font-size:13px; line-height:1.45; letter-spacing:.01em;}
+  /* 数値は桁が揺れない等幅数字に統一（価格・数量・残高・表・入力欄） */
+  .mono, .stat .v, .book, table, input, select, .datastrip, .pf-card .v, .ref-code,
+  .form-acct, .book-mid, .m-coin-px, .acct-rows b, .dh-num{
+    font-variant-numeric:tabular-nums; font-feature-settings:"tnum" 1;}
   /* 入力欄以外の UI テキストはタップ/ドラッグで選択・キャレットが出ないようにする（アプリ的な操作感）。
      本物の入力欄（input/textarea）だけがフォーカスとテキスト選択を受ける。 */
   body{user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent;}
@@ -42,16 +64,27 @@
   .net-toggle button.active{background:var(--accent); color:var(--on-accent);}
   .mono{font-family:ui-monospace,Menlo,monospace;}
   .muted{color:var(--muted);} .ok{color:var(--bid);} .ng{color:var(--err);} .warn{color:var(--warn);}
-  button{background:var(--card2); color:var(--text); border:1px solid var(--line);
-         border-radius:6px; padding:6px 10px; font-size:12px; cursor:pointer;}
+  button{background:var(--card2); background:linear-gradient(180deg, var(--card), var(--card2));
+         color:var(--text); border:1px solid var(--line);
+         border-radius:6px; padding:6px 10px; font-size:12px; cursor:pointer;
+         box-shadow:var(--inset-hi), var(--shadow-btn);
+         transition:transform .05s ease, box-shadow .05s ease, border-color .12s ease;}
   button:hover{border-color:var(--accent);}
+  button:active:not(:disabled){transform:translateY(1px); box-shadow:var(--inset-hi);}
   button:disabled{opacity:.45; cursor:not-allowed;}
-  button.primary{background:var(--accent); color:var(--on-accent); font-weight:700; border-color:var(--accent);}
-  button.buy{background:var(--bid); color:var(--on-bid); font-weight:700; border-color:var(--bid);}
-  button.sell{background:var(--ask); color:var(--on-ask); font-weight:700; border-color:var(--ask);}
+  button.primary{background:var(--accent);
+         background:linear-gradient(180deg, color-mix(in srgb, var(--accent) 78%, #ffffff), var(--accent));
+         color:var(--on-accent); font-weight:700; border-color:var(--accent);}
+  button.buy{background:var(--bid);
+         background:linear-gradient(180deg, color-mix(in srgb, var(--bid) 80%, #ffffff), var(--bid));
+         color:var(--on-bid); font-weight:700; border-color:var(--bid);}
+  button.sell{background:var(--ask);
+         background:linear-gradient(180deg, color-mix(in srgb, var(--ask) 82%, #ffffff), var(--ask));
+         color:var(--on-ask); font-weight:700; border-color:var(--ask);}
   input, select{background:var(--card2); color:var(--text); border:1px solid var(--line);
-        border-radius:6px; padding:6px 8px; font-size:12.5px; width:100%;}
-  label{font-size:11px; color:var(--muted); display:flex; flex-direction:column; gap:3px;}
+        border-radius:6px; padding:6px 8px; font-size:12.5px; width:100%;
+        box-shadow:var(--inset-input);}
+  label{font-size:11px; color:var(--muted); display:flex; flex-direction:column; gap:3px; letter-spacing:.03em;}
   table{width:100%; border-collapse:collapse; font-size:12px;}
   th,td{padding:4px 6px; border-bottom:1px solid var(--line); text-align:right; font-variant-numeric:tabular-nums;}
   th{color:var(--muted); font-weight:500;}
@@ -59,7 +92,8 @@
 
   /* ===== レイアウト ===== */
   .topbar{display:flex; align-items:center; gap:14px; flex-wrap:wrap;
-          padding:8px 12px; border-bottom:1px solid var(--line); background:var(--card);}
+          padding:8px 12px; border-bottom:1px solid var(--line); background:var(--card);
+          box-shadow:0 6px 18px -14px rgba(16,24,40,.35); position:relative; z-index:60;}
   .topbar .brand{font-weight:700; font-size:14px; white-space:nowrap;}
   .brand-logo{width:26px; height:26px; vertical-align:-7px; margin-right:7px;}
   .brand-logo-dark{display:none;}
@@ -79,8 +113,9 @@
   .stat .v{font-size:13px; font-variant-numeric:tabular-nums;}
   .layout{display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:8px; padding:8px;}
   .rightcol{display:flex; flex-direction:column; gap:8px; min-width:0;}
-  .panel{background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px;}
-  .panel h2{font-size:12px; color:var(--muted); font-weight:600; margin-bottom:8px;
+  .panel{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px;
+         box-shadow:var(--shadow-panel);}
+  .panel h2{font-size:12px; color:var(--muted); font-weight:600; margin-bottom:8px; letter-spacing:.05em;
             display:flex; justify-content:space-between; align-items:center;}
   .bottom{padding:0 8px 8px;}
   /* スマホ用レイアウトはスタイル末尾の @media (max-width:900px) ブロックに集約 */
@@ -114,8 +149,12 @@
   .side-toggle button{flex:1; border:none; background:transparent; border-radius:6px;
                       padding:8px 10px; font-weight:700; color:var(--muted);}
   .side-toggle button.buy, .side-toggle button.sell{background:transparent; color:var(--muted);}
-  .side-toggle button.active-buy{background:var(--bid); color:var(--on-bid);}
-  .side-toggle button.active-sell{background:var(--ask); color:var(--on-ask);}
+  .side-toggle button.active-buy{background:var(--bid);
+         background:linear-gradient(180deg, color-mix(in srgb, var(--bid) 80%, #ffffff), var(--bid));
+         color:var(--on-bid); box-shadow:var(--inset-hi), var(--shadow-btn);}
+  .side-toggle button.active-sell{background:var(--ask);
+         background:linear-gradient(180deg, color-mix(in srgb, var(--ask) 82%, #ffffff), var(--ask));
+         color:var(--on-ask); box-shadow:var(--inset-hi), var(--shadow-btn);}
   #btnPlaceOrder{padding:12px 10px; font-size:14px; width:100%;}
   /* TP/SL はチェックで展開 */
   #tpslWrap{display:none; flex-direction:column; gap:8px;}
@@ -152,8 +191,8 @@
                  z-index:1000; align-items:flex-start; justify-content:center; padding:48px 12px 12px;}
   .modal-overlay.open{display:flex;}
   .modal-card{background:var(--card); color:var(--text); border:1px solid var(--line);
-              border-radius:10px; width:100%; max-width:380px; padding:14px;
-              box-shadow:0 12px 40px rgba(0,0,0,.35);}
+              border-radius:14px; width:100%; max-width:380px; padding:14px;
+              box-shadow:var(--shadow-pop);}
   .modal-card h3{font-size:14px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center;}
   .modal-card .x{background:none; border:none; font-size:16px; cursor:pointer; color:var(--muted); padding:2px 6px;}
   .close-tabs{display:flex; gap:6px; margin:10px 0;}
@@ -199,7 +238,8 @@
 
   /* ===== ポートフォリオ ===== */
   .pf-cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px; margin-bottom:10px;}
-  .pf-card{background:var(--card2); border:1px solid var(--line); border-radius:8px; padding:10px;}
+  .pf-card{background:var(--card2); border:1px solid var(--line); border-radius:10px; padding:10px;
+           box-shadow:var(--inset-hi), var(--shadow-btn);}
   .pf-card .k{font-size:11px; color:var(--muted);}
   .pf-card .v{font-size:17px; font-weight:700; font-variant-numeric:tabular-nums; margin-top:2px;}
   .pf-periods{display:flex; gap:4px;}
@@ -229,102 +269,226 @@
   /* ===== 発注フォーム本体（未接続時はモバイルで畳む対象） ===== */
   .order-form{display:flex; flex-direction:column; gap:8px;}
 
-  /* ===== モバイル用 下部固定バー／ボトムシート（PCでは常時非表示） ===== */
-  .mobile-trade-bar{display:none;}
-  .sheet-backdrop{display:none;}
-  .sheet-close{display:none;}
+  /* ===== モバイル専用コンポーネント（PCでは常時非表示。表示は末尾の @media で制御） ===== */
+  .mobile-tabbar{display:none;}
+  .drawer, .drawer-backdrop{display:none;}
+  .m-coinrow{display:none;}
+  #btnDrawer{display:none;}
+  #marketsView, #accountView{display:none;}
+  .book-mid{display:none;}
+  .book-foot{display:none;}
+  .m-avail{display:none;}
+  .m-inforows{display:none;}
+  .m-tp-tools{display:none;}
+  .m-pct-input{display:none;}
+  .m-toprow{display:contents;} /* PCではラッパーを無効化し、従来の並びをそのまま使う */
 
-  /* ===== スマホ最適化（900px以下・1カラム縦積み） ===== */
+  /* ===== データビュー（自前データの見せ場・PC/モバイル共通） ===== */
+  .dh-coins{display:flex; gap:4px; flex-wrap:wrap; margin:8px 0 4px;}
+  .dh-coins button.active{border-color:var(--accent); color:var(--accent); font-weight:700;}
+  .dh-sec{font-size:13px; font-weight:700; margin:16px 0 8px; letter-spacing:.03em;}
+  .dh-note{font-size:11.5px; line-height:1.7;}
+  .cluster{display:flex; flex-direction:column; gap:2px;}
+  .cluster-row{display:grid; grid-template-columns:1fr 118px 1fr; align-items:center; gap:6px; font-size:11px;}
+  .cluster-row .cb{height:13px; border-radius:3px; min-width:0;}
+  .cluster-row .cb-l{display:flex; justify-content:flex-end;}
+  .cluster-row .cb-r{display:flex; justify-content:flex-start;}
+  .cluster-row .cb-fill-l{height:100%; border-radius:3px;
+    background:linear-gradient(90deg, color-mix(in srgb, var(--ask) 55%, transparent), var(--ask));
+    box-shadow:var(--inset-hi);}
+  .cluster-row .cb-fill-r{height:100%; border-radius:3px;
+    background:linear-gradient(90deg, var(--bid), color-mix(in srgb, var(--bid) 55%, transparent));
+    box-shadow:var(--inset-hi);}
+  .cluster-row .cb-val{font-size:10.5px; color:var(--muted); padding:0 4px; white-space:nowrap;}
+  .cluster-row .cb-px{text-align:center; color:var(--muted); font-size:10.5px; white-space:nowrap;}
+  .cluster-now{display:grid; grid-template-columns:1fr 118px 1fr; align-items:center; gap:6px;
+    padding:4px 0; margin:2px 0; border-top:1px dashed var(--accent); border-bottom:1px dashed var(--accent);}
+  .cluster-now .cb-px{text-align:center; font-weight:700; font-size:12px;}
+  .cluster-now .cb-tag{font-size:10.5px; color:var(--accent); font-weight:700;}
+  .dh-gauge{display:flex; height:9px; border-radius:5px; overflow:hidden; min-width:90px;
+    box-shadow:var(--inset-input);}
+  .dh-gauge .g-l{background:linear-gradient(180deg, color-mix(in srgb, var(--bid) 80%, #fff), var(--bid));}
+  .dh-gauge .g-s{background:linear-gradient(180deg, color-mix(in srgb, var(--ask) 82%, #fff), var(--ask));}
+  #dhSpark svg{width:100%; height:64px; display:block;}
+  .dh-cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px; margin-bottom:6px;}
+  .dh-card{background:var(--card2); border:1px solid var(--line); border-radius:10px; padding:10px;
+           box-shadow:var(--inset-hi), var(--shadow-btn);}
+  .dh-card .k{font-size:11px; color:var(--muted);}
+  .dh-card .v{font-size:16px; font-weight:700; margin-top:2px;}
+
+  /* ===== スマホ最適化（900px以下・公式アプリ型: 下部3タブ＋ドロワー） ===== */
   @media (max-width:900px){
-    /* --- 全体: 横はみ出し防止・密度最適化 --- */
-    body{font-size:12.5px;}
+    /* --- 全体: 横はみ出し防止・密度最適化・下部タブバー分の余白 --- */
+    body{font-size:12.5px; padding-bottom:calc(60px + env(safe-area-inset-bottom));}
     button{touch-action:manipulation; padding:5px 8px;}
     input, select, textarea{font-size:16px;} /* iOS Safari の入力時自動ズーム防止 */
-    .panel{padding:8px;}
+    .panel{padding:8px; border-radius:10px;}
     .panel h2{flex-wrap:wrap; gap:6px; margin-bottom:6px;}
     th,td{padding:3px 4px;}
 
-    /* --- ヘッダー: 折り返し。ナビはヘッダー内で1行横スクロール --- */
-    .topbar{gap:6px; padding:6px 8px;}
-    .topbar .brand{font-size:13px;}
-    .topbar button, .topbar select{min-height:40px;}
-    .topbar select{min-width:0;}
-    .net-toggle button{min-height:40px;}
-    .topbar .navtabs{order:5; flex:1 1 100%; flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch;}
+    /* --- 画面切替: Markets / Account はボディクラスで出し分け（メイン画面群を隠す） --- */
+    body.m-screen-markets .screen-main, body.m-screen-account .screen-main{display:none !important;}
+    body.m-screen-markets #marketsView{display:block; margin:6px;}
+    body.m-screen-account #accountView{display:block; margin:6px;}
 
-    /* --- マーケット帯: 銘柄セレクタ＋統計は3列グリッド --- */
-    .marketbar{gap:6px 10px; padding:6px 8px;}
-    #marketSelect{flex:1 1 150px; min-width:0; min-height:40px;}
-    .marketbar .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:6px 10px;
-           width:100%; margin-left:0;}
-    .stat .k{font-size:9.5px;}
-    .stat .v{font-size:12px; word-break:break-all;}
+    /* --- 下部タブバー（固定・グラス感） --- */
+    .mobile-tabbar{display:flex; position:fixed; left:0; right:0; bottom:0; z-index:850;
+      background:var(--glass); -webkit-backdrop-filter:blur(16px) saturate(1.5); backdrop-filter:blur(16px) saturate(1.5);
+      border-top:1px solid var(--line); box-shadow:0 -8px 24px -18px rgba(0,0,0,.45);
+      padding:4px 6px calc(4px + env(safe-area-inset-bottom));}
+    .mobile-tabbar button{flex:1; display:flex; flex-direction:column; align-items:center; gap:1px;
+      background:none; border:none; box-shadow:none; color:var(--muted);
+      font-size:10.5px; font-weight:600; padding:5px 4px; min-height:48px; border-radius:10px;}
+    .mobile-tabbar button svg{width:21px; height:21px;}
+    .mobile-tabbar button.active{color:var(--accent); background:none; box-shadow:none;}
 
-    /* --- ナビタブ: 準備中タブは隠す --- */
-    .nav-tab{min-height:38px; display:inline-flex; align-items:center; white-space:nowrap; flex:none;}
-    .nav-tab:disabled{display:none;}
+    /* --- ヘッダー: ハンバーガー＋ロゴ＋接続ピル＋テーマ（ナビとネットワーク切替はドロワーへ） --- */
+    .topbar{gap:6px; padding:6px 8px; flex-wrap:nowrap;}
+    #btnDrawer{display:inline-flex; align-items:center; justify-content:center;
+      width:40px; height:40px; min-height:40px; border-radius:10px; font-size:17px; padding:0; flex:none;}
+    .topbar .brand{font-size:13px; white-space:nowrap; overflow:hidden;}
+    .topbar .brand .tagline{display:none;}
+    .brand-logo{width:24px; height:24px; vertical-align:-6px; margin-right:5px;}
+    .topbar .navtabs{display:none;}
+    .topbar .net-wrap{display:none !important;}
+    .topbar .spacer{flex:1;}
+    #themeToggle{min-height:40px; flex:none; font-size:11.5px; padding:5px 8px;}
+    #btnConnect{min-height:40px; flex:none; border-radius:999px; padding:6px 14px; font-size:12.5px;
+      max-width:44vw; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
 
-    /* --- 取引ビュー: 1カラム縦積み（チャート→口座タブ→板→発注） --- */
-    .layout{display:flex; flex-direction:column; gap:6px; padding:6px;}
+    /* --- ドロワー（左からスライド・グラス感） --- */
+    .drawer-backdrop{display:block; position:fixed; inset:0; background:rgba(6,10,8,.5);
+      opacity:0; pointer-events:none; transition:opacity .22s ease; z-index:940;}
+    .drawer-backdrop.open{opacity:1; pointer-events:auto;}
+    .drawer{display:flex; flex-direction:column; position:fixed; top:0; left:0; bottom:0;
+      width:80vw; max-width:300px; z-index:950; padding:14px 10px calc(14px + env(safe-area-inset-bottom));
+      background:var(--glass); -webkit-backdrop-filter:blur(20px) saturate(1.5); backdrop-filter:blur(20px) saturate(1.5);
+      border-right:1px solid var(--line); box-shadow:var(--shadow-pop);
+      transform:translateX(-106%); transition:transform .24s ease; overflow-y:auto;}
+    .drawer.open{transform:translateX(0);}
+    .drawer-head{display:flex; align-items:center; gap:8px; font-weight:700; font-size:15px; padding:2px 8px 12px;}
+    .drawer-head .x{margin-left:auto; background:none; border:none; box-shadow:none; font-size:16px; color:var(--muted); padding:4px 8px;}
+    .drawer-nav{display:flex; flex-direction:column; gap:2px;}
+    .drawer-nav button{display:flex; align-items:center; gap:8px; width:100%; text-align:left;
+      background:none; border:none; box-shadow:none; font-size:15px; font-weight:600;
+      padding:12px 10px; border-radius:10px; min-height:48px;}
+    .drawer-nav button.active{color:var(--accent); background:var(--card2);}
+    .drawer-nav button:disabled{opacity:.55; font-weight:500;}
+    .drawer-nav .soon{font-size:10px; color:var(--muted); border:1px solid var(--line);
+      border-radius:8px; padding:1px 6px; margin-left:auto;}
+    .drawer-sep{border-top:1px solid var(--line); margin:12px 4px;}
+    .drawer-net{padding:0 10px;}
+    .drawer-net .net-toggle{display:flex; margin-top:6px;}
+    .drawer-net .net-toggle button{flex:1; min-height:42px;}
+
+    /* --- マーケット帯は隠し、銘柄行（コイン行）に置き換える --- */
+    .marketbar{display:none;}
+    .m-coinrow{display:flex; align-items:center; gap:10px; padding:9px 12px; cursor:pointer;
+      background:var(--card); border-bottom:1px solid var(--line); box-shadow:var(--shadow-panel);}
+    .m-coin-ic{width:34px; height:34px; border-radius:50%; flex:none; display:flex; align-items:center; justify-content:center;
+      color:#fff; font-weight:800; font-size:14px; box-shadow:var(--inset-hi), var(--shadow-btn);}
+    .m-coin-main{display:flex; flex-direction:column; min-width:0;}
+    .m-coin-name{font-size:16.5px; font-weight:700; white-space:nowrap;}
+    .m-coin-name .chev{color:var(--muted); font-size:12px; margin-left:4px;}
+    .m-coin-lev{font-size:11px; color:var(--accent); font-weight:600;}
+    .m-coin-right{margin-left:auto; text-align:right; display:flex; flex-direction:column;}
+    .m-coin-px{font-size:16.5px; font-weight:700;}
+    .m-coin-chg{font-size:11.5px;}
+
+    /* --- 自前データ帯: 細い1行・タップでデータビューへ --- */
+    [data-panel="data"]{padding:6px 10px; gap:6px 10px; flex-wrap:nowrap; overflow-x:auto; cursor:pointer;}
+    .datastrip{gap:6px 12px; font-size:11.5px; flex-wrap:nowrap; white-space:nowrap;}
+    .datastrip .lsbar{width:84px; flex:none;}
+    [data-panel="data"] #dataUpdated{display:none;}
+    .databar-label{font-size:11px;}
+    .databar-go{margin-left:auto; color:var(--accent); font-weight:700; flex:none;}
+
+    /* --- 取引レイアウト: 発注（左）＋板（右）の2カラム → 口座タブ → チャート --- */
+    .layout{display:flex; flex-direction:row; flex-wrap:wrap; gap:6px; padding:6px; align-items:flex-start;}
     .layout > div{display:contents !important;} /* 左右カラムのラッパーを無効化し、パネルを直接並べ替える */
     .layout .panel{min-width:0; max-width:100%;}
-    [data-panel="chart"]{order:1;}
-    [data-panel="account"]{order:2;}
-    [data-panel="book"]{order:3;}
-    [data-panel="order"]{order:4;}
-    #tradeView{padding-bottom:74px;} /* 下部固定バーに隠れないように */
-
-    /* --- 自前データ帯 --- */
-    .datastrip{gap:6px 12px; font-size:11.5px;}
-    .datastrip .lsbar{width:110px;}
-    [data-panel="data"]{padding:5px 8px; gap:6px 10px;}
+    [data-panel="order"]{order:1; flex:0 0 56.5%;}
+    [data-panel="book"]{order:1; flex:1 1 0;}
+    [data-panel="account"]{order:2; flex:1 1 100%;}
+    [data-panel="chart"]{order:3; flex:1 1 100%;}
 
     /* --- チャート --- */
-    #chartContainer{height:300px;}
+    #chartContainer{height:230px;}
     .tf-group{justify-content:flex-start;}
     .tf-btn{padding:4px 7px;}
 
-    /* --- 発注パネル: 未接続時は接続ボタン＋ガイドだけ --- */
+    /* --- 発注フォーム（公式型に圧縮） --- */
+    [data-panel="order"]{padding:7px;}
+    [data-panel="order"] .order-grid{gap:6px;}
     [data-panel="order"].nc #orderFormBody{display:none;}
     [data-panel="order"].nc .connect-in-panel{display:block; width:100%; min-height:54px; font-size:15px;}
-    [data-panel="order"] button,
-    [data-panel="order"] input,
-    [data-panel="order"] select{min-height:40px;}
-    .side-toggle button{min-height:46px; font-size:13px;}
-    #btnPlaceOrder{min-height:48px; font-size:13px;}
+    [data-panel="order"] button, [data-panel="order"] select{min-height:40px;}
+    [data-panel="order"] input{min-height:40px;}
+    .m-toprow{display:flex; gap:5px; align-items:stretch;}
+    #orderFormBody .m-toprow > label{flex:1.05; font-size:0; gap:0;}
+    .m-toprow > label select{font-size:13.5px; height:100%;}
+    .m-toprow .row{flex:2; display:flex; gap:5px; margin:0 !important;}
+    .m-toprow .row > select{flex:1.25; min-width:74px;}
+    .m-toprow .row > span{flex:.85; display:flex; align-items:center; gap:2px;}
+    .m-toprow #btnSetLeverage{display:none;} /* モバイルは変更時に自動適用（agent承認済みの時だけ発火） */
+    .side-toggle button{min-height:44px; font-size:11.5px; padding:6px 2px; white-space:nowrap;}
+    .m-avail{display:flex; justify-content:space-between; align-items:center; font-size:11.5px; color:var(--muted);}
+    .m-avail b{color:var(--text); font-size:12.5px;}
+    #orderFormBody label{font-size:10.5px;}
+    #orderFormBody .row{gap:5px;}
+    .m-pct-input{display:block; width:58px; min-height:34px !important; text-align:right; padding:3px 6px;}
+    #sizePct{min-height:28px;}
+    .m-tp-tools{display:block;}
+    .m-inforows{display:flex; flex-direction:column; gap:2px; border-top:1px solid var(--line);
+      padding-top:6px; font-size:11.5px;}
+    .m-inforows > div{display:flex; justify-content:space-between;}
+    .m-inforows span{color:var(--muted);}
+    .m-inforows b{font-weight:600;}
+    #btnPlaceOrder{min-height:48px; font-size:13.5px;}
+    #levStatus:empty{display:none;}
+    .guide-box{font-size:11.5px;}
 
-    /* --- 発注ボトムシート --- */
-    .sheet-backdrop.open{display:block; position:fixed; inset:0; background:rgba(10,14,20,.5); z-index:890;}
-    [data-panel="order"].sheet-open{
-      position:fixed; left:0; right:0; bottom:0; top:auto; z-index:900;
-      max-height:88dvh; overflow-y:auto; -webkit-overflow-scrolling:touch;
-      border-radius:14px 14px 0 0; margin:0; box-shadow:0 -8px 30px rgba(0,0,0,.35);}
-    [data-panel="order"].sheet-open .sheet-close{
-      display:flex; align-items:center; justify-content:center;
-      position:absolute; top:6px; right:6px; z-index:2;
-      width:36px; height:36px; min-height:36px; border-radius:50%; font-size:15px; padding:0;}
-    body.sheet-lock{overflow:hidden;}
+    /* --- 板（公式型: Price/Size のみ・中央に現在値大きく） --- */
+    [data-panel="book"]{padding:7px;}
+    [data-panel="book"] h2{font-size:11px; margin-bottom:4px;}
+    .book{font-size:10.8px;}
+    .book .row{grid-template-columns:1fr 1fr; padding:1.2px 2px;}
+    .book .row span:nth-child(3){display:none;}
+    .book .row.head span:nth-child(3){display:none;}
+    #bookAsks .row:nth-child(-n+6){display:none;} /* 売り板は直近6段だけ（公式の密度） */
+    #bookBids .row:nth-child(n+7){display:none;} /* 買い板も直近6段だけ */
+    #bookSpread{display:none;}
+    .book-mid{display:block; text-align:center; padding:5px 0 3px; border-top:1px dashed var(--line);
+      border-bottom:1px dashed var(--line); margin:3px 0;}
+    .book-mid .bm-px{font-size:16.5px; font-weight:800;}
+    .book-mid .bm-sp{font-size:10px; color:var(--muted);}
+    .book-foot{display:flex; justify-content:space-between; align-items:center; margin-top:5px;}
+    .book-foot label{flex-direction:row; align-items:center; gap:5px; font-size:10.5px;}
+    .book-foot select{width:auto; min-height:32px; font-size:12px; padding:3px 6px;}
 
-    /* --- 下部固定の買い／売りバー --- */
-    .mobile-trade-bar{display:flex; position:fixed; left:0; right:0; bottom:0; z-index:800;
-      gap:8px; padding:8px 10px calc(8px + env(safe-area-inset-bottom));
-      background:var(--card); border-top:1px solid var(--line);}
-    .mobile-trade-bar button{flex:1; min-height:50px; font-size:14px; border-radius:8px; padding:6px 10px;}
-    .mobile-trade-bar button.buy{background:var(--bid); color:var(--on-bid); font-weight:700; border-color:var(--bid);}
-    .mobile-trade-bar button.sell{background:var(--ask); color:var(--on-ask); font-weight:700; border-color:var(--ask);}
-
-    /* --- テーブル類: コンテナ内で横スクロール（ページ自体ははみ出さない） --- */
-    #tabPositions, #tabOrders, #tabFills, #tabOrderHistory, #tabLedger, #pfSpot, #refReferralList, #lbTableWrap{
+    /* --- 口座タブ（取引画面下部）: タブは横スクロール、建玉はカード化 --- */
+    [data-panel="account"] .tabs{flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch;}
+    .acct-tab{flex:none; min-height:38px;}
+    #tabOrders, #tabFills, #tabOrderHistory, #tabLedger, #pfSpot, #refReferralList, #lbTableWrap{
       overflow-x:auto; -webkit-overflow-scrolling:touch; max-width:100%;}
     #lbTableWrap table{min-width:680px;}
-    #tabPositions table, #tabOrders table{min-width:620px;}
+    #tabOrders table{min-width:560px;}
     #tabFills table{min-width:680px;}
     #tabOrderHistory table{min-width:760px;}
     #tabLedger table{min-width:560px;}
     #refReferralList table{min-width:560px;}
-    #btnClaimRewards, #btnCreateCode, #btnRefreshReferral{min-height:40px;}
     #pfSpot table{min-width:400px;}
-    #tabPositions button, #tabOrders button{min-height:36px;}
+    #tabPositions{overflow-x:visible;}
+    #tabPositions table{min-width:0; display:block;}
+    #tabPositions tbody{display:block;}
+    #tabPositions tr{display:block; border:1px solid var(--line); border-radius:10px;
+      padding:6px 8px; margin-bottom:6px; background:var(--card2); box-shadow:var(--inset-hi), var(--shadow-btn);}
+    #tabPositions tr:first-child{display:none;} /* 見出し行は隠す（カード表示） */
+    #tabPositions td{display:inline-block; border-bottom:none; padding:1px 8px 1px 0; text-align:left;}
+    #tabPositions td:first-child{font-weight:700;}
+    #tabPositions button{min-height:36px;}
+    #btnRefreshAccount{min-height:38px;}
+    #btnClaimRewards, #btnCreateCode, #btnRefreshReferral{min-height:40px;}
 
     /* --- ポートフォリオ建玉表: 列を絞って画面幅に収める（横スクロールに逃げない） --- */
     #pfPositions{overflow-x:visible; max-width:100%;}
@@ -340,7 +504,37 @@
     .pf-card .v{font-size:15px;}
     #pfChartContainer{height:220px;}
     #pfLoadBtn{min-height:40px; padding-left:20px; padding-right:20px;}
-    [data-panel="portfolio"], [data-panel="referral"], [data-panel="leaderboard"]{margin:6px !important;}
+    [data-panel="portfolio"], [data-panel="referral"], [data-panel="leaderboard"], [data-panel="datahub"]{margin:6px !important;}
+
+    /* --- Markets 画面（銘柄リスト） --- */
+    .mk-row{display:flex; align-items:center; gap:10px; width:100%; text-align:left;
+      padding:10px 8px; min-height:56px; border:none; border-bottom:1px solid var(--line);
+      background:none; box-shadow:none; border-radius:0;}
+    .mk-row:active{transform:none;}
+    .mk-ic{width:32px; height:32px; border-radius:50%; flex:none; display:flex; align-items:center; justify-content:center;
+      color:#fff; font-weight:800; font-size:13px;}
+    .mk-main{display:flex; flex-direction:column; min-width:0;}
+    .mk-name{font-size:14.5px; font-weight:700;}
+    .mk-sub{font-size:10.5px; color:var(--muted);}
+    .mk-right{margin-left:auto; text-align:right; display:flex; flex-direction:column;}
+    .mk-px{font-size:14px; font-weight:600;}
+    .mk-chg{font-size:11px;}
+
+    /* --- Account 画面（口座サマリ＋入出金ボタン） --- */
+    .acct-rows{display:flex; flex-direction:column;}
+    .acct-rows > div{display:flex; justify-content:space-between; align-items:center;
+      padding:9px 2px; border-bottom:1px solid var(--line); font-size:13px;}
+    .acct-rows span{color:var(--muted);}
+    .acct-rows b{font-weight:600;}
+    .fund-btns{display:flex; gap:8px; margin-top:16px;}
+    .fund-btns button{flex:1; min-height:50px; font-size:14.5px; border-radius:10px;}
+
+    /* --- データビュー --- */
+    .cluster-row{grid-template-columns:1fr 92px 1fr;}
+    .cluster-now{grid-template-columns:1fr 92px 1fr;}
+    #dhLsTable, #dhMovers{overflow-x:auto; -webkit-overflow-scrolling:touch; max-width:100%;}
+    #dhLsTable table{min-width:520px;}
+    #dhMovers table{min-width:480px;}
 
     /* --- モーダル: 画面幅いっぱい・縦スクロール可 --- */
     .modal-overlay{padding:12px 8px;}
@@ -353,18 +547,20 @@
 
 <!-- ================= パネル: ヘッダー（ロゴ＋ナビ／ネットワーク・テーマ・接続） ================= -->
 <header class="topbar panel-head" data-panel="header">
-  <span class="brand"><svg class="brand-logo brand-logo-light" viewBox="0 0 240 240" aria-hidden="true"><rect x="8" y="8" width="224" height="224" rx="52" fill="#111111"/><path d="M38 82 C74 74 100 86 120 100 C140 86 166 74 202 82 C188 116 160 132 134 130 L134 178 L106 178 L106 130 C80 132 52 116 38 82 Z" fill="#ffffff"/></svg><svg class="brand-logo brand-logo-dark" viewBox="0 0 240 240" aria-hidden="true"><path d="M38 82 C74 74 100 86 120 100 C140 86 166 74 202 82 C188 116 160 132 134 130 L134 178 L106 178 L106 130 C80 132 52 116 38 82 Z" fill="#ffffff"/></svg>ひらきボード <span class="muted" style="font-weight:400;">はじめてのHLデータ</span></span>
+  <button id="btnDrawer" type="button" aria-label="メニューを開く">☰</button>
+  <span class="brand"><svg class="brand-logo brand-logo-light" viewBox="0 0 240 240" aria-hidden="true"><rect x="8" y="8" width="224" height="224" rx="52" fill="#111111"/><path d="M38 82 C74 74 100 86 120 100 C140 86 166 74 202 82 C188 116 160 132 134 130 L134 178 L106 178 L106 130 C80 132 52 116 38 82 Z" fill="#ffffff"/></svg><svg class="brand-logo brand-logo-dark" viewBox="0 0 240 240" aria-hidden="true"><path d="M38 82 C74 74 100 86 120 100 C140 86 166 74 202 82 C188 116 160 132 134 130 L134 178 L106 178 L106 130 C80 132 52 116 38 82 Z" fill="#ffffff"/></svg>ひらきボード <span class="muted tagline" style="font-weight:400;">はじめてのHLデータ</span></span>
   <!-- 画面遷移ナビ（取引／ポートフォリオ＋準備中項目） -->
   <nav class="navtabs" data-panel="nav">
     <button class="nav-tab active" data-view="trade" type="button">取引</button>
     <button class="nav-tab" data-view="portfolio" type="button">ポートフォリオ</button>
     <button class="nav-tab" data-view="leaderboard" type="button">Leaderboard</button>
     <button class="nav-tab" data-view="referral" type="button">Referral</button>
+    <button class="nav-tab" data-view="data" type="button">データ</button>
     <button class="nav-tab" type="button" disabled title="準備中">Staking<span class="soon">準備中</span></button>
     <button class="nav-tab" type="button" disabled title="準備中">Vaults<span class="soon">準備中</span></button>
   </nav>
   <span class="spacer"></span>
-  <span style="display:flex; align-items:center; gap:6px;">
+  <span class="net-wrap" style="display:flex; align-items:center; gap:6px;">
     <span class="muted" style="font-size:11px;">ネットワーク</span>
     <span class="net-toggle" role="group" aria-label="ネットワーク切替">
       <button id="netBtnTestnet" type="button">テストネット</button>
@@ -397,7 +593,46 @@
   <span id="netBannerLead"></span>
 </div>
 
-<div id="tradeView">
+<!-- ================= モバイル: ハンバーガードロワー（公式アプリ型） ================= -->
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="drawer" id="drawer" aria-label="メニュー">
+  <div class="drawer-head">ひらきボード
+    <button class="x" id="drawerClose" type="button" aria-label="メニューを閉じる">✕</button>
+  </div>
+  <nav class="drawer-nav">
+    <button type="button" data-dview="trade">Trade（取引）</button>
+    <button type="button" data-dview="portfolio">Portfolio</button>
+    <button type="button" data-dview="leaderboard">Leaderboard</button>
+    <button type="button" data-dview="referral">Referrals</button>
+    <button type="button" data-dview="data">データ（自前・実測）</button>
+    <button type="button" disabled>Vaults<span class="soon">準備中</span></button>
+    <button type="button" disabled>Staking<span class="soon">準備中</span></button>
+    <button type="button" disabled>Sub-Accounts<span class="soon">準備中</span></button>
+  </nav>
+  <div class="drawer-sep"></div>
+  <div class="drawer-net">
+    <span class="muted" style="font-size:11.5px;">ネットワーク</span>
+    <span class="net-toggle" role="group" aria-label="ネットワーク切替（ドロワー）">
+      <button id="dNetBtnTestnet" type="button">テストネット</button>
+      <button id="dNetBtnMainnet" type="button">メインネット</button>
+    </span>
+    <p class="muted" style="font-size:11px; margin-top:8px; line-height:1.6;">切替するとページを再読み込みします。テストネットは本物のお金を使いません。</p>
+  </div>
+</aside>
+
+<div id="tradeView" class="screen-main">
+<!-- ================= モバイル: 銘柄行（コイン行・タップで Markets へ） ================= -->
+<div class="m-coinrow" id="mCoinRow" role="button" aria-label="銘柄一覧を開く">
+  <span class="m-coin-ic" id="mCoinIcon">B</span>
+  <span class="m-coin-main">
+    <span class="m-coin-name"><span id="mCoinName">BTC-USDC</span><span class="chev">▾</span></span>
+    <span class="m-coin-lev" id="mCoinLev">最大 40x</span>
+  </span>
+  <span class="m-coin-right">
+    <span class="m-coin-px" id="mCoinPx">—</span>
+    <span class="m-coin-chg" id="mCoinChg">—</span>
+  </span>
+</div>
 <!-- ================= パネル: マーケット帯（銘柄セレクタ＋統計の細い1行） ================= -->
 <div class="marketbar" data-panel="marketbar">
   <select id="marketSelect" aria-label="銘柄選択"></select>
@@ -418,6 +653,7 @@
   <span class="databar-label">自前データ（クジラ／清算・実測）</span>
   <div class="datastrip" id="dataStrip"><span class="muted">読み込み中…</span></div>
   <span id="dataUpdated" class="muted" style="font-size:11px;"></span>
+  <span class="databar-go" aria-hidden="true">詳しく ›</span>
 </section>
 
 <div class="layout">
@@ -472,7 +708,6 @@
   <div class="rightcol">
     <!-- ================= パネル: 発注（右レール先頭・公式形フォーム） ================= -->
     <section class="panel nc" data-panel="order">
-      <button id="sheetCloseBtn" class="sheet-close" type="button" aria-label="発注シートを閉じる">✕</button>
       <div class="order-grid">
         <button id="btnConnectPanel" class="primary connect-in-panel" type="button">ウォレット接続</button>
         <div class="mono muted" id="accountLabel" style="font-size:11px; word-break:break-all;">未接続</div>
@@ -486,6 +721,7 @@
           <button id="btnSideBuy" class="buy">買い（ロング）</button>
           <button id="btnSideSell" class="sell">売り（ショート）</button>
         </div>
+        <div class="m-avail"><span>取引可能額（Avail. to Trade）</span><b id="mAvailVal">—</b></div>
         <div class="statusline">
           <div>ビルダー承認: <span id="builderStatus">—</span><br>
             <button id="btnApproveBuilder" disabled>メインウォレットで承認する</button></div>
@@ -538,7 +774,10 @@
         <div>
           <label style="flex-direction:row; justify-content:space-between; align-items:center;">
             <span>サイズ割合（出金可能額に対する％）</span>
-            <span id="sizePctLabel" class="mono" style="color:var(--text);">0%</span>
+            <span style="display:flex; align-items:center; gap:4px;">
+              <input id="sizePctInput" class="m-pct-input" type="number" min="0" max="100" step="1" value="0" aria-label="サイズ割合（％入力）">
+              <span id="sizePctLabel" class="mono" style="color:var(--text);">0%</span>
+            </span>
           </label>
           <input id="sizePct" type="range" min="0" max="100" step="25" value="0" style="width:100%;" aria-label="サイズ割合（％）">
           <div class="pct-marks"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
@@ -559,6 +798,23 @@
             </label>
           </div>
           <span class="muted" style="font-size:11px;">TP/SL を付けると入口と同時に normalTpsl で発注します（各1つまで）。Reduce Only と TP/SL、逆指値と TP/SL は同時には使えません。</span>
+          <div class="m-tp-tools">
+            <div class="row">
+              <label>TP 利益額（Gain $）
+                <input id="inputTpGain" type="number" step="any" min="0" placeholder="利益 $ で指定">
+              </label>
+              <label>SL 損失額（Loss $）
+                <input id="inputSlLoss" type="number" step="any" min="0" placeholder="損失 $ で指定">
+              </label>
+            </div>
+            <span class="muted" id="tpGainHint" style="font-size:11px;">$ で指定すると、現在価格と数量から価格に換算して上の TP/SL 欄へ入ります。</span>
+          </div>
+        </div>
+        <div class="m-inforows">
+          <div><span>清算価格（現在の建玉）</span><b id="mInfoLiq">—</b></div>
+          <div><span>注文額（Order Value）</span><b id="mInfoValue">—</b></div>
+          <div><span>必要証拠金（Margin Required）</span><b id="mInfoMargin">—</b></div>
+          <div><span>スリッページ</span><b>成行は最大 5% まで許容</b></div>
         </div>
         <button id="btnPlaceOrder" class="primary" disabled>発注する（agent署名）</button>
         <span id="orderResult" style="font-size:12px; line-height:1.6;"></span>
@@ -585,7 +841,19 @@
         <div class="row" style="color:var(--muted);"><span>価格</span><span>数量</span><span>累計</span></div>
         <div class="asks" id="bookAsks"></div>
         <div class="spread" id="bookSpread">スプレッド —</div>
+        <div class="book-mid" id="bookMid"><span class="bm-px">—</span><br><span class="bm-sp"></span></div>
         <div class="bids" id="bookBids"></div>
+        <div class="book-foot">
+          <label>刻み
+            <select id="bookStep" aria-label="板の価格刻み">
+              <option value="0">そのまま</option>
+              <option value="0.1">0.1</option>
+              <option value="1">1</option>
+              <option value="10">10</option>
+              <option value="100">100</option>
+            </select>
+          </label>
+        </div>
       </div>
       <div class="book" id="tradesBody" style="display:none;">
         <div class="row" style="color:var(--muted);"><span>価格</span><span>数量</span><span>時刻</span></div>
@@ -594,15 +862,10 @@
     </section>
   </div>
 </div>
-<div class="sheet-backdrop" id="sheetBackdrop"></div>
-<div class="mobile-trade-bar" id="mobileTradeBar">
-  <button id="mBtnBuy" class="buy" type="button">買い（ロング）</button>
-  <button id="mBtnSell" class="sell" type="button">売り（ショート）</button>
-</div>
 </div><!-- /#tradeView -->
 
 <!-- ================= パネル: ポートフォリオ（公式HL Portfolio 相当・読み取り専用） ================= -->
-<section class="panel" data-panel="portfolio" id="portfolioView" style="display:none; margin:8px;">
+<section class="panel screen-main" data-panel="portfolio" id="portfolioView" style="display:none; margin:8px;">
   <h2>ポートフォリオ <span class="muted">閲覧専用（発注・署名はしません）</span></h2>
   <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
     <label style="flex:1; min-width:280px;">アドレス（0x…）
@@ -640,7 +903,7 @@
 </section>
 
 <!-- ================= パネル: Referral（紹介コード・報酬。公式HL Referrals 相当） ================= -->
-<section class="panel" data-panel="referral" id="referralView" style="display:none; margin:8px;">
+<section class="panel screen-main" data-panel="referral" id="referralView" style="display:none; margin:8px;">
   <h2>Referral（紹介） <span class="muted">接続中アカウントの情報です</span>
     <button id="btnRefreshReferral" type="button" disabled>更新</button>
   </h2>
@@ -707,7 +970,7 @@
 </section>
 
 <!-- ================= パネル: Leaderboard（自前観測クジラランキング・読み取り専用） ================= -->
-<section class="panel" data-panel="leaderboard" id="leaderboardView" style="display:none; margin:8px;">
+<section class="panel screen-main" data-panel="leaderboard" id="leaderboardView" style="display:none; margin:8px;">
   <h2>Leaderboard <span class="muted">自前観測データ（読み取り専用）</span></h2>
   <div id="lbMeta" style="font-size:12px; line-height:1.6; margin-bottom:8px;"></div>
   <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:8px;">
@@ -723,6 +986,79 @@
     口座価値・出来高は観測対象アドレス集合の中での実測値であり、市場全体の順位ではありません。
   </p>
 </section>
+
+<!-- ================= パネル: データビュー（自前データの見せ場・清算クラスター/クジラL/S/ムーバー） ================= -->
+<section class="panel screen-main" data-panel="datahub" id="dataView" style="display:none; margin:8px;">
+  <h2>自前データ（実測） <span class="muted">数値は観測対象アドレスの実測値で、市場全体ではなく下限値です</span></h2>
+  <div id="dhMeta" class="muted" style="font-size:11.5px; line-height:1.7;">読み込み中…</div>
+  <div class="dh-coins" id="dhCoins"></div>
+  <div class="dh-cards" id="dhCards"></div>
+  <div class="dh-sec">清算クラスター（価格帯 1% 刻み・±15%）</div>
+  <p class="muted" style="font-size:11.5px; line-height:1.6;">下のロング清算＝価格が下がった時に強制決済（売り）されうる額／上のショート清算＝価格が上がった時に強制決済（買い）されうる額。中央が現在価格です。</p>
+  <div class="cluster" id="dhCluster" style="margin-top:8px;"><p class="muted">読み込み中…</p></div>
+  <div class="dh-sec">クジラ ロング／ショート（銘柄別）</div>
+  <div id="dhLsTable"><p class="muted">読み込み中…</p></div>
+  <div class="dh-sec">クジラの大きな動き（前回スナップショット比 ±$500k 以上）</div>
+  <div id="dhMovers"><p class="muted">読み込み中…</p></div>
+  <div class="dh-sec">L/S 比率の推移（この端末で記録）</div>
+  <div id="dhSpark"><p class="muted">記録が貯まると、ここに推移グラフが出ます。</p></div>
+  <p class="muted dh-note" style="margin-top:12px;">注記: クジラは口座額・出来高上位アドレス集合の 30 分ごとのスナップショット、清算はポーリング対象アドレスの建玉から推計した実測値です。どちらも観測範囲内の下限値であり、市場全体の値ではありません。推移グラフは、この端末でデータを見たタイミングの記録（最大 30 分に 1 回）です。</p>
+</section>
+
+<!-- ================= モバイル: Markets 画面（銘柄リスト） ================= -->
+<section class="panel" data-panel="markets" id="marketsView">
+  <h2>銘柄（Markets） <span class="muted">タップで取引画面へ</span></h2>
+  <div id="marketsList"><p class="muted">読み込み中…</p></div>
+</section>
+
+<!-- ================= モバイル: Account 画面（口座サマリ＋入出金の案内） ================= -->
+<section class="panel" data-panel="maccount" id="accountView">
+  <h2>口座サマリ <span class="muted" id="maAddr"></span></h2>
+  <div class="acct-rows">
+    <div><span>証拠金使用率</span><b id="maRatio">—</b></div>
+    <div><span>ポートフォリオ価値</span><b id="maValue">—</b></div>
+    <div><span>未実現損益（建玉）</span><b id="maUpnl">—</b></div>
+    <div><span>使用証拠金</span><b id="maMargin">—</b></div>
+    <div><span>口座レバレッジ</span><b id="maLev">—</b></div>
+    <div><span>出金可能額</span><b id="maWithdrawable">—</b></div>
+  </div>
+  <div id="maNotConn" style="margin-top:12px;">
+    <p class="muted" style="font-size:12px; line-height:1.7;">ウォレットを接続すると、あなたの口座サマリが表示されます。</p>
+    <button id="maConnect" class="primary" type="button" style="width:100%; min-height:48px; margin-top:8px;">ウォレット接続</button>
+  </div>
+  <div class="fund-btns">
+    <button id="btnDeposit" class="primary" type="button">入金</button>
+    <button id="btnWithdraw" type="button">出金</button>
+  </div>
+  <p class="muted" style="font-size:11px; line-height:1.6; margin-top:8px;">入金・出金の実行はこのアプリ内では行いません。ボタンから公式の手順を確認できます。</p>
+</section>
+
+<!-- ================= モバイル: 下部タブバー（Markets / Trade / Account） ================= -->
+<nav class="mobile-tabbar" id="mobileTabbar" data-panel="mobile" aria-label="画面切替">
+  <button type="button" data-mtab="markets">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+    Markets
+  </button>
+  <button type="button" data-mtab="trade" class="active">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h13M13 3l4 4-4 4M20 17H7M11 13l-4 4 4 4"/></svg>
+    Trade
+  </button>
+  <button type="button" data-mtab="account">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+    Account
+  </button>
+</nav>
+
+<!-- ================= モーダル: 入出金の案内（実行はせず公式手順を正直に案内） ================= -->
+<div class="modal-overlay" id="fundDialog">
+  <div class="modal-card">
+    <h3><span id="fundTitle">入金</span><button class="x" id="btnFundX" type="button" aria-label="閉じる">✕</button></h3>
+    <div id="fundBody" style="font-size:12.5px; line-height:1.8;"></div>
+    <div style="display:flex; gap:8px; margin-top:12px;">
+      <button id="btnFundClose" type="button" style="flex:1;">閉じる</button>
+    </div>
+  </div>
+</div>
 
 <!-- ================= モーダル: 建玉決済（公式HLの Close と同じ形） ================= -->
 <div class="modal-overlay" id="closeDialog">
@@ -6329,13 +6665,14 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
    * 単一ファイル配布を維持するため別ページにはせず、表示ブロックを切り替える。
    * 状態は location.hash（#portfolio / #trade）にも残す。 */
   function setView(v) {
-    const next = (v === "portfolio" || v === "referral" || v === "leaderboard") ? v : "trade";
+    const next = (v === "portfolio" || v === "referral" || v === "leaderboard" || v === "data") ? v : "trade";
     S.view = next;
-    const tv = $("tradeView"), pv = $("portfolioView"), rv = $("referralView"), lv = $("leaderboardView");
+    const tv = $("tradeView"), pv = $("portfolioView"), rv = $("referralView"), lv = $("leaderboardView"), dv = $("dataView");
     if (tv) tv.style.display = next === "trade" ? "" : "none";
     if (pv) pv.style.display = next === "portfolio" ? "" : "none";
     if (rv) rv.style.display = next === "referral" ? "" : "none";
     if (lv) lv.style.display = next === "leaderboard" ? "" : "none";
+    if (dv) dv.style.display = next === "data" ? "" : "none";
     document.querySelectorAll(".nav-tab[data-view]").forEach((b) => {
       b.classList.toggle("active", b.getAttribute("data-view") === next);
     });
@@ -6685,6 +7022,29 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
     if (!asksEl || !bidsEl) return;
     let currentSubKey = null;
     const LEVELS = 12;
+    let bookStep = 0;        // 価格刻み（0=そのまま。表示側で集約するだけ・購読は変えない）
+    let lastBookData = null;
+    const midEl = $("bookMid");
+
+    // 刻み集約: asks は切り上げ、bids は切り捨てでバケット化し数量を合算する
+    function aggregate(levels, isAsk) {
+      if (!bookStep) return levels;
+      const map = new Map();
+      for (const lv of levels) {
+        const px = Number(lv.px);
+        const b = isAsk ? Math.ceil(px / bookStep) * bookStep : Math.floor(px / bookStep) * bookStep;
+        const key = Math.round(b * 1e8) / 1e8;
+        map.set(key, (map.get(key) || 0) + Number(lv.sz));
+      }
+      const out = [...map.entries()].map(([px, sz]) => ({ px, sz }));
+      out.sort((a, b2) => isAsk ? a.px - b2.px : b2.px - a.px);
+      return out;
+    }
+    const stepSel = $("bookStep");
+    if (stepSel) stepSel.addEventListener("change", () => {
+      bookStep = parseFloat(stepSel.value) || 0;
+      if (lastBookData) render(lastBookData);
+    });
 
     function rows(levels, isAsk) {
       let cum = 0;
@@ -6704,18 +7064,20 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
 
     function render(data) {
       if (!data || !data.levels) return;
-      const bids = data.levels[0] || [];
-      const asks = data.levels[1] || [];
+      lastBookData = data;
+      const bids = aggregate(data.levels[0] || [], false);
+      const asks = aggregate(data.levels[1] || [], true);
       asksEl.innerHTML = rows(asks.slice(0, LEVELS).slice().reverse(), true);
       bidsEl.innerHTML = rows(bids.slice(0, LEVELS), false);
-      if (spreadEl) {
-        if (asks.length && bids.length) {
-          const sp = Number(asks[0].px) - Number(bids[0].px);
-          const mid = (Number(asks[0].px) + Number(bids[0].px)) / 2;
-          spreadEl.textContent = "スプレッド " + fmtPx(sp) + (mid > 0 ? "（" + ((sp / mid) * 100).toFixed(3) + "%）" : "");
-        } else {
-          spreadEl.textContent = "スプレッド —";
-        }
+      const rawAsks = data.levels[1] || [], rawBids = data.levels[0] || [];
+      if (rawAsks.length && rawBids.length) {
+        const sp = Number(rawAsks[0].px) - Number(rawBids[0].px);
+        const mid = (Number(rawAsks[0].px) + Number(rawBids[0].px)) / 2;
+        if (spreadEl) spreadEl.textContent = "スプレッド " + fmtPx(sp) + (mid > 0 ? "（" + ((sp / mid) * 100).toFixed(3) + "%）" : "");
+        if (midEl) midEl.innerHTML = '<span class="bm-px">' + fmtPx(mid) + '</span><br><span class="bm-sp">スプレッド ' + fmtPx(sp) + (mid > 0 ? "（" + ((sp / mid) * 100).toFixed(3) + "%）" : "") + "</span>";
+      } else {
+        if (spreadEl) spreadEl.textContent = "スプレッド —";
+        if (midEl) midEl.innerHTML = '<span class="bm-px">—</span>';
       }
     }
 
@@ -7746,24 +8108,6 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
     $("btnPlaceOrder").addEventListener("click", placeOrder);
     $("btnSideBuy").addEventListener("click", () => { S.isBuy = true; syncSide(); });
     $("btnSideSell").addEventListener("click", () => { S.isBuy = false; syncSide(); });
-    // モバイル用: 下部固定バーから発注パネルをボトムシートとして開く（PCではバー自体が非表示）
-    const orderPanelEl = document.querySelector('[data-panel="order"]');
-    function openOrderSheet(isBuy) {
-      S.isBuy = isBuy; syncSide();
-      if (orderPanelEl) orderPanelEl.classList.add("sheet-open");
-      const bd = $("sheetBackdrop"); if (bd) bd.classList.add("open");
-      document.body.classList.add("sheet-lock");
-      if (orderPanelEl) orderPanelEl.scrollTop = 0;
-    }
-    function closeOrderSheet() {
-      if (orderPanelEl) orderPanelEl.classList.remove("sheet-open");
-      const bd = $("sheetBackdrop"); if (bd) bd.classList.remove("open");
-      document.body.classList.remove("sheet-lock");
-    }
-    if ($("mBtnBuy")) $("mBtnBuy").addEventListener("click", () => openOrderSheet(true));
-    if ($("mBtnSell")) $("mBtnSell").addEventListener("click", () => openOrderSheet(false));
-    if ($("sheetBackdrop")) $("sheetBackdrop").addEventListener("click", closeOrderSheet);
-    if ($("sheetCloseBtn")) $("sheetCloseBtn").addEventListener("click", closeOrderSheet);
     $("inputType").addEventListener("change", () => {
       const t = $("inputType").value;
       $("limitPxWrap").style.display = (t === "limit" || t === "stopLimit") ? "" : "none";
@@ -8129,6 +8473,7 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
     if (location.hash === "#portfolio") setView("portfolio");
     else if (location.hash === "#referral") setView("referral");
     else if (location.hash === "#leaderboard") setView("leaderboard");
+    else if (location.hash === "#data") setView("data");
   }
 
   /* ================================================================
@@ -8159,7 +8504,7 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
     /* ---- テーマ（取引チャートと同じ配色。CHART_THEMES はチャートパネル内にあるため同値を再定義） ---- */
     const PF_THEMES = {
       light: { bg: "#ffffff", text: "#64707f", grid: "#e3e8ee", border: "#d9dee5", line: "#111111" },
-      dark: { bg: "#0d100e", text: "#8aa392", grid: "#182019", border: "#1f2a22", line: "#16c784" },
+      dark: { bg: "#0d100e", text: "#8aa392", grid: "#182019", border: "#1f2a22", line: "#2dd4bf" },
     };
     function pfTheme() {
       return document.documentElement.getAttribute("data-theme") === "dark" ? PF_THEMES.dark : PF_THEMES.light;
@@ -8701,6 +9046,466 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       .catch((e) => { wrapEl.innerHTML = '<p class="muted">' + e.message + "（build_summary.py を実行してください）</p>"; });
   }
 
+  // 数値のカンマ区切り（モバイル補助表示・データビュー共通の小物）
+  const fmtNum = (v) => (Number(v) || 0).toLocaleString("en-US", { maximumFractionDigits: 2 });
+
+  /* ================================================================
+   * パネル: データビュー（自前データの見せ場）
+   * summary.json の実測データで、清算クラスター（価格帯バー）・クジラL/S表・
+   * ムーバー表・L/S比率の推移（端末内記録）を描く。外部CDNは使わず div/SVG のみ。
+   * ================================================================ */
+  function initDataHubPanel() {
+    const root = $("dataView");
+    if (!root) return;
+    let summary = null;
+    let dhCoin = "BTC";
+    const LS_KEY = "hiraki-ls-history";
+    const fmtSigned = (v) => (Number(v) < 0 ? "−" : "+") + fmtUsd(Math.abs(Number(v) || 0));
+    const coinList = () => (summary ? Object.keys(summary.coins || {}) : []);
+
+    // L/S 比率の推移は端末内にだけ記録する（サーバー側の履歴は無いため、見た時点の記録）
+    function recordHistory() {
+      if (!summary) return;
+      let hist = {};
+      try { hist = JSON.parse(localStorage.getItem(LS_KEY) || "{}"); } catch (e) { hist = {}; }
+      const now = Date.now();
+      let changed = false;
+      for (const c of coinList()) {
+        const w = summary.coins[c].whale || {};
+        const tot = (w.long_usd || 0) + (w.short_usd || 0);
+        if (!tot) continue;
+        const pct = (w.long_usd / tot) * 100;
+        const arr = hist[c] || [];
+        const last = arr[arr.length - 1];
+        if (!last || now - last[0] > 25 * 60 * 1000) {
+          arr.push([now, Math.round(pct * 10) / 10]);
+          hist[c] = arr.slice(-120);
+          changed = true;
+        }
+      }
+      if (changed) { try { localStorage.setItem(LS_KEY, JSON.stringify(hist)); } catch (e) { /* 保存不可でも表示は続行 */ } }
+    }
+
+    function renderMeta() {
+      const wm = summary.whale_meta || {}, lm = summary.liq_meta || {};
+      const t = (s) => s ? new Date(s).toLocaleString("ja-JP", { timeZone: "Asia/Tokyo" }) + " JST" : "—";
+      $("dhMeta").innerHTML =
+        "クジラ: 観測 " + (wm.sample_size || "—") + " アドレス（取得 " + t(wm.taken_at_utc) + "）<br>" +
+        "清算: ポーリング " + (lm.addresses_polled || "—") + " アドレス / ウォッチリスト " + (lm.watchlist_count || "—") + " 件（取得 " + t(lm.collected_at_utc) + "）";
+    }
+    function renderCoins() {
+      $("dhCoins").innerHTML = coinList().map((c) =>
+        '<button type="button" data-dh="' + c + '"' + (c === dhCoin ? ' class="active"' : "") + ">" + c + "</button>").join("");
+      $("dhCoins").querySelectorAll("[data-dh]").forEach((b) =>
+        b.addEventListener("click", () => { dhCoin = b.getAttribute("data-dh"); render(); }));
+    }
+    function renderCards() {
+      const d = summary.coins[dhCoin];
+      if (!d) { $("dhCards").innerHTML = ""; return; }
+      const w = d.whale || {}, liq = d.liq;
+      const tot = (w.long_usd || 0) + (w.short_usd || 0);
+      const lpct = tot ? (w.long_usd / tot) * 100 : 50;
+      let html =
+        '<div class="dh-card"><div class="k">' + dhCoin + ' クジラ ロング比率</div><div class="v">' + lpct.toFixed(1) + '%</div></div>' +
+        '<div class="dh-card"><div class="k">クジラ建玉 合計</div><div class="v">' + fmtUsd(tot) + '</div></div>';
+      if (liq) {
+        html +=
+          '<div class="dh-card"><div class="k">清算クラスター（±15%内 合計）</div><div class="v">' + fmtUsd((liq.long_within_usd || 0) + (liq.short_within_usd || 0)) + '</div></div>' +
+          '<div class="dh-card"><div class="k">現在価格（実測時点）</div><div class="v">' + fmtPx(liq.mark_px) + '</div></div>';
+      }
+      $("dhCards").innerHTML = html;
+    }
+    function renderCluster() {
+      const el = $("dhCluster");
+      const d = summary.coins[dhCoin];
+      if (!d || !d.liq || !Array.isArray(d.liq.buckets) || !d.liq.buckets.length) {
+        el.innerHTML = '<p class="muted">清算クラスターのデータなし</p>';
+        return;
+      }
+      const buckets = d.liq.buckets.slice().sort((a, b) => b.from_pct - a.from_pct);
+      let max = 1;
+      buckets.forEach((b) => { max = Math.max(max, b.long_usd || 0, b.short_usd || 0); });
+      const mark = d.liq.mark_px;
+      let html = "", nowIn = false;
+      for (const b of buckets) {
+        if (!nowIn && b.to_pct <= 0) {
+          html += '<div class="cluster-now"><span class="cb-tag" style="text-align:right;">現在価格</span>' +
+            '<span class="cb-px dh-num">' + fmtPx(mark) + '</span><span class="cb-tag">' + dhCoin + '</span></div>';
+          nowIn = true;
+        }
+        const lw = ((b.long_usd || 0) / max) * 100, sw = ((b.short_usd || 0) / max) * 100;
+        const midPx = mark * (1 + (b.from_pct + b.to_pct) / 200);
+        html += '<div class="cluster-row">' +
+          '<span class="cb cb-l">' + (b.long_usd ? '<span class="cb-val dh-num">' + fmtUsd(b.long_usd) + '</span><span class="cb-fill-l" style="width:' + lw.toFixed(1) + '%"></span>' : "") + '</span>' +
+          '<span class="cb-px dh-num">' + (b.from_pct > 0 ? "+" : "") + b.from_pct + '% ・ ' + fmtPx(midPx) + '</span>' +
+          '<span class="cb cb-r">' + (b.short_usd ? '<span class="cb-fill-r" style="width:' + sw.toFixed(1) + '%"></span><span class="cb-val dh-num">' + fmtUsd(b.short_usd) + '</span>' : "") + '</span></div>';
+      }
+      el.innerHTML = html;
+    }
+    function renderLs() {
+      const rows = coinList().map((c) => {
+        const w = summary.coins[c].whale || {};
+        const tot = (w.long_usd || 0) + (w.short_usd || 0);
+        const lpct = tot ? (w.long_usd / tot) * 100 : 50;
+        return "<tr" + (c === dhCoin ? ' style="font-weight:700;"' : "") + "><td>" + c + "</td>" +
+          '<td class="pos">' + fmtUsd(w.long_usd) + '</td><td class="neg">' + fmtUsd(w.short_usd) + "</td>" +
+          '<td><span class="dh-gauge"><span class="g-l" style="width:' + lpct.toFixed(1) + '%"></span><span class="g-s" style="width:' + (100 - lpct).toFixed(1) + '%"></span></span></td>' +
+          "<td>" + lpct.toFixed(1) + "%</td><td>" + (w.long_accounts || 0) + " / " + (w.short_accounts || 0) + "</td></tr>";
+      }).join("");
+      $("dhLsTable").innerHTML = "<table><tr><th>銘柄</th><th>ロング</th><th>ショート</th><th>比率</th><th>L%</th><th>口座数 L/S</th></tr>" + rows + "</table>";
+    }
+    function renderMovers() {
+      const el = $("dhMovers");
+      const d = summary.coins[dhCoin];
+      const mv = ((d && d.whale && d.whale.movers) || [])
+        .filter((m) => Math.abs(m.delta_usd) >= 500000)
+        .sort((a, b) => Math.abs(b.delta_usd) - Math.abs(a.delta_usd));
+      if (!mv.length) { el.innerHTML = '<p class="muted">' + dhCoin + ' では ±$500k 以上の動きはありませんでした</p>'; return; }
+      el.innerHTML = "<table><tr><th>アドレス</th><th>建玉の変化（前回→今回）</th><th>方向</th><th>増減</th></tr>" +
+        mv.map((m) =>
+          '<tr><td class="mono">' + m.address.slice(0, 6) + "…" + m.address.slice(-4) + "</td>" +
+          '<td class="dh-num">' + fmtUsd(m.from_usd) + " → " + fmtUsd(m.to_usd) + "</td>" +
+          "<td>" + (m.delta_usd >= 0 ? '<span class="pos">ロング方向</span>' : '<span class="neg">ショート方向</span>') + "</td>" +
+          '<td class="dh-num ' + (m.delta_usd >= 0 ? "pos" : "neg") + '">' + fmtSigned(m.delta_usd) + "</td></tr>").join("") + "</table>" +
+        '<p class="muted" style="font-size:11px; margin-top:4px;">符号付き建玉額（マイナス=ショート）の前回スナップショット（約30分前）との差です。</p>';
+    }
+    function renderSpark() {
+      const el = $("dhSpark");
+      let hist = {};
+      try { hist = JSON.parse(localStorage.getItem(LS_KEY) || "{}"); } catch (e) { hist = {}; }
+      const arr = hist[dhCoin] || [];
+      if (arr.length < 2) {
+        el.innerHTML = '<p class="muted">記録が貯まると、ここに推移グラフが出ます（この端末でデータを見たタイミング・最大30分に1回記録）。現在の記録: ' + arr.length + ' 件</p>';
+        return;
+      }
+      const vals = arr.map((p) => p[1]);
+      const min = Math.min.apply(null, vals), max = Math.max.apply(null, vals), span = (max - min) || 1;
+      const W = 600, H = 64, PAD = 6;
+      const pts = arr.map((p, i) => {
+        const x = PAD + (i * (W - 2 * PAD)) / (arr.length - 1);
+        const y = H - PAD - ((p[1] - min) / span) * (H - 2 * PAD);
+        return x.toFixed(1) + "," + y.toFixed(1);
+      }).join(" ");
+      el.innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="none"><polyline points="' + pts + '" fill="none" stroke="var(--accent)" stroke-width="2"/></svg>' +
+        '<p class="muted" style="font-size:11px;">' + dhCoin + ' ロング比率: 最小 ' + min.toFixed(1) + '% / 最大 ' + max.toFixed(1) + '% / 最新 ' + vals[vals.length - 1].toFixed(1) + '%（' + arr.length + ' 件の記録）</p>';
+    }
+    function render() {
+      if (!summary) return;
+      renderMeta(); renderCoins(); renderCards(); renderCluster(); renderLs(); renderMovers(); renderSpark();
+    }
+    function load(s) { summary = s; recordHistory(); render(); }
+    if (window.__SUMMARY_JSON__) load(window.__SUMMARY_JSON__);
+    else fetch("summary.json").then((r) => r.json()).then(load)
+      .catch(() => { const m = $("dhMeta"); if (m) m.textContent = "summary.json を読み込めませんでした"; });
+    Bus.on("coinChanged", (m) => {
+      if (m && summary && summary.coins && summary.coins[m.coin] && dhCoin !== m.coin) { dhCoin = m.coin; render(); }
+    });
+    // Trade 画面の自前データ帯タップ → データビューへ
+    const stripPanel = document.querySelector('[data-panel="data"]');
+    if (stripPanel) stripPanel.addEventListener("click", () => {
+      setView("data");
+      if (window.__setMobileTab) window.__setMobileTab("trade");
+    });
+  }
+
+  /* ================================================================
+   * パネル: モバイル基盤（下部タブバー／ドロワー／銘柄行／発注フォームのモバイル整形）
+   * PC では要素自体が非表示で、整形処理もモバイル幅の時だけ行う。
+   * ================================================================ */
+  function initMobilePanel() {
+    const tabbar = $("mobileTabbar");
+    if (!tabbar) return;
+    const mqMobile = window.matchMedia("(max-width: 900px)");
+
+    /* ---- 下部タブバー: Markets / Trade / Account の3画面切替 ---- */
+    function setMobileTab(t) {
+      document.body.classList.toggle("m-screen-markets", t === "markets");
+      document.body.classList.toggle("m-screen-account", t === "account");
+      tabbar.querySelectorAll("button[data-mtab]").forEach((b) =>
+        b.classList.toggle("active", b.getAttribute("data-mtab") === t));
+      if (t === "account") Bus.emit("mobileAccountShown");
+      if (t === "markets") Bus.emit("mobileMarketsShown");
+      window.scrollTo(0, 0);
+    }
+    window.__setMobileTab = setMobileTab;
+    tabbar.querySelectorAll("button[data-mtab]").forEach((b) =>
+      b.addEventListener("click", () => setMobileTab(b.getAttribute("data-mtab"))));
+
+    /* ---- ハンバーガードロワー ---- */
+    const drawer = $("drawer"), backdrop = $("drawerBackdrop");
+    function openDrawer() { if (drawer) drawer.classList.add("open"); if (backdrop) backdrop.classList.add("open"); }
+    function closeDrawer() { if (drawer) drawer.classList.remove("open"); if (backdrop) backdrop.classList.remove("open"); }
+    if ($("btnDrawer")) $("btnDrawer").addEventListener("click", openDrawer);
+    if ($("drawerClose")) $("drawerClose").addEventListener("click", closeDrawer);
+    if (backdrop) backdrop.addEventListener("click", closeDrawer);
+    if (drawer) drawer.querySelectorAll("button[data-dview]").forEach((b) =>
+      b.addEventListener("click", () => { setView(b.getAttribute("data-dview")); setMobileTab("trade"); closeDrawer(); }));
+    Bus.on("viewChanged", (v) => {
+      if (!drawer) return;
+      drawer.querySelectorAll("button[data-dview]").forEach((b) =>
+        b.classList.toggle("active", b.getAttribute("data-dview") === v));
+    });
+    // ドロワー内のネットワーク切替（ヘッダー側と同じ保存キー＋リロード方式）
+    for (const net of ["testnet", "mainnet"]) {
+      const b = $(net === "mainnet" ? "dNetBtnMainnet" : "dNetBtnTestnet");
+      if (!b) continue;
+      b.classList.toggle("active", cfg.network === net);
+      b.addEventListener("click", () => {
+        if (net === cfg.network) { closeDrawer(); return; }
+        try { localStorage.setItem("hiraki-network", net); } catch (e) { /* 保存できなくても切替は続行 */ }
+        location.reload();
+      });
+    }
+
+    /* ---- 銘柄行（コイン行）: 現在の銘柄・価格・変動をミラー表示。タップで Markets へ ---- */
+    const hue = (name) => { let h = 0; for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) % 360; return h; };
+    function updateCoinRow() {
+      const m = S.market;
+      if (!m || !$("mCoinName")) return;
+      $("mCoinName").textContent = m.coin + "-USDC";
+      const ic = $("mCoinIcon");
+      ic.textContent = m.coin.replace("xyz:", "").slice(0, 1);
+      ic.style.background = "hsl(" + hue(m.coin) + " 65% 45%)";
+      $("mCoinLev").textContent = m.maxLeverage ? ("最大 " + m.maxLeverage + "x") :
+        (m.dex === "spot" ? "スポット（表示のみ）" : "");
+    }
+    Bus.on("coinChanged", updateCoinRow);
+    setInterval(() => {
+      const sp = $("statPrice"), sc = $("statChange");
+      if (sp && $("mCoinPx")) $("mCoinPx").textContent = sp.textContent;
+      if (sc && $("mCoinChg")) { $("mCoinChg").textContent = sc.textContent; $("mCoinChg").style.color = sc.style.color || ""; }
+    }, 1500);
+    if ($("mCoinRow")) $("mCoinRow").addEventListener("click", () => setMobileTab("markets"));
+
+    /* ---- 接続ピル: 接続後は短縮アドレスを表示 ---- */
+    Bus.on("accountChanged", () => {
+      const b = $("btnConnect");
+      if (!b) return;
+      b.textContent = S.mainAddress ? (S.mainAddress.slice(0, 6) + "…" + S.mainAddress.slice(-4)) : "ウォレット接続";
+    });
+
+    /* ---- 発注フォームのモバイル用補助表示（取引可能額・情報行・TP/SL の $ 換算・% 入力） ---- */
+    let availUsdM = 0;
+    async function refreshAcctBits() {
+      const av = $("mAvailVal"), liqEl = $("mInfoLiq");
+      if (!S.mainAddress) { availUsdM = 0; if (av) av.textContent = "—"; if (liqEl) liqEl.textContent = "—"; return; }
+      try {
+        const st = await HLClient.Info.clearinghouseState(S.mainAddress);
+        availUsdM = Number(st.withdrawable) || 0;
+        if (av) av.textContent = "$" + fmtNum(availUsdM);
+        let liqText = "建玉なし";
+        const m = S.market;
+        if (m) {
+          const ap = (st.assetPositions || []).find((x) => x.position && x.position.coin === m.coin);
+          if (ap && ap.position.liquidationPx) liqText = fmtPx(Number(ap.position.liquidationPx));
+          else if (ap) liqText = "—";
+        }
+        if (liqEl) liqEl.textContent = liqText;
+      } catch (e) { /* 次回の accountChanged で再試行 */ }
+    }
+    Bus.on("accountChanged", refreshAcctBits);
+    Bus.on("coinChanged", refreshAcctBits);
+    function updInfoRows() {
+      const usd = parseFloat(($("inputSizeUsd") || {}).value) || 0;
+      const lev = parseFloat(($("levValue") || {}).value) || 0;
+      if ($("mInfoValue")) $("mInfoValue").textContent = usd ? "$" + fmtNum(usd) : "—";
+      if ($("mInfoMargin")) $("mInfoMargin").textContent = (usd && lev) ? "$" + fmtNum(usd / lev) : "—";
+    }
+    ["inputSizeUsd", "inputSizeCoin", "levValue"].forEach((id) => {
+      const el = $(id);
+      if (el) el.addEventListener("input", updInfoRows);
+    });
+    function convGain() {
+      const hint = $("tpGainHint");
+      if (!hint) return;
+      const sz = parseFloat(($("inputSizeCoin") || {}).value) || 0;
+      const px = S.lastPrice || 0;
+      const g = parseFloat(($("inputTpGain") || {}).value);
+      const l = parseFloat(($("inputSlLoss") || {}).value);
+      let text = "";
+      if (px && sz) {
+        if (isFinite(g) && g > 0) {
+          const tp = S.isBuy ? px + g / sz : px - g / sz;
+          $("inputTp").value = String(Math.round(tp * 1e6) / 1e6);
+          text += "TP ≈ " + fmtPx(tp) + " ";
+        }
+        if (isFinite(l) && l > 0) {
+          const sl = S.isBuy ? px - l / sz : px + l / sz;
+          $("inputSl").value = String(Math.round(sl * 1e6) / 1e6);
+          text += "SL ≈ " + fmtPx(sl);
+        }
+      }
+      hint.textContent = text || "$ で指定すると、現在価格と数量から価格に換算して上の TP/SL 欄へ入ります。";
+    }
+    ["inputTpGain", "inputSlLoss", "inputSizeCoin"].forEach((id) => {
+      const el = $(id);
+      if (el) el.addEventListener("input", convGain);
+    });
+    const pctInput = $("sizePctInput");
+    if (pctInput && $("sizePct")) $("sizePct").addEventListener("input", () => { pctInput.value = $("sizePct").value; });
+    if (pctInput) pctInput.addEventListener("change", () => {
+      let pct = parseFloat(pctInput.value);
+      if (!isFinite(pct)) return;
+      pct = Math.max(0, Math.min(100, pct));
+      if (availUsdM > 0) {
+        const usdEl = $("inputSizeUsd");
+        usdEl.value = (availUsdM * pct / 100).toFixed(2);
+        usdEl.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+      const slider = $("sizePct");
+      if (slider) slider.value = String(pct);
+      if ($("sizePctLabel")) $("sizePctLabel").textContent = pct + "%";
+      updInfoRows();
+    });
+
+    /* ---- モバイル時だけ: フォームの並びを公式型へ組み替える＋レバレッジ自動適用 ---- */
+    if (mqMobile.matches) {
+      const form = $("orderFormBody");
+      if (form) {
+        const top = document.createElement("div");
+        top.className = "m-toprow";
+        const typeLabel = $("inputType") ? $("inputType").closest("label") : null;
+        const levRow = $("levMode") ? $("levMode").closest(".row") : null;
+        const levStatus = $("levStatus");
+        if (typeLabel) top.appendChild(typeLabel);
+        if (levRow) top.appendChild(levRow);
+        form.insertBefore(top, form.firstChild);
+        if (levStatus) form.insertBefore(levStatus, form.children[1] || null);
+        const levDiv = $("levSlider") ? $("levSlider").closest("div") : null;
+        if (levDiv) levDiv.style.display = "none"; // ラベル＋スライダーは畳む（数値入力は上段に残す）
+        for (const id of ["accountLabel", "guideBox"]) { const el = $(id); if (el) form.appendChild(el); }
+        const sl = form.querySelector(".statusline"); if (sl) form.appendChild(sl);
+        const fn = form.querySelector(".fee-note"); if (fn) form.appendChild(fn);
+      }
+      const autoApplyLev = () => {
+        const b = $("btnSetLeverage");
+        if (b && !b.disabled && S.agentWallet) b.click();
+      };
+      if ($("levMode")) $("levMode").addEventListener("change", autoApplyLev);
+      if ($("levValue")) $("levValue").addEventListener("change", autoApplyLev);
+    }
+  }
+
+  /* ================================================================
+   * パネル: Markets 画面（モバイル・銘柄リスト。タップで取引画面へ遷移）
+   * ================================================================ */
+  function initMarketsPanel() {
+    const list = $("marketsList");
+    if (!list) return;
+    const ctxMap = new Map();
+    const hue = (name) => { let h = 0; for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) % 360; return h; };
+    async function load() {
+      try {
+        const res = await HLClient.info({ type: "metaAndAssetCtxs" });
+        const meta = res[0], ctxs = res[1] || [];
+        (meta.universe || []).forEach((u, i) => {
+          const c = ctxs[i] || {};
+          ctxMap.set(u.name, { px: Number(c.markPx) || 0, prev: Number(c.prevDayPx) || 0, vol: Number(c.dayNtlVlm) || 0 });
+        });
+        try {
+          const res2 = await HLClient.info({ type: "metaAndAssetCtxs", dex: "xyz" });
+          const meta2 = res2[0], ctxs2 = res2[1] || [];
+          (meta2.universe || []).forEach((u, i) => {
+            const c = ctxs2[i] || {};
+            ctxMap.set("xyz:" + u.name, { px: Number(c.markPx) || 0, prev: Number(c.prevDayPx) || 0, vol: Number(c.dayNtlVlm) || 0 });
+          });
+        } catch (e) { /* xyz が取れなくても本体リストは出す */ }
+        render();
+      } catch (e) {
+        list.innerHTML = '<p class="muted">銘柄の取得に失敗しました（通信環境を確認してください）</p>';
+      }
+    }
+    function render() {
+      const items = S.markets.filter((m) => m.tradable);
+      items.sort((a, b) => ((ctxMap.get(b.coin) || {}).vol || 0) - ((ctxMap.get(a.coin) || {}).vol || 0));
+      if (!items.length) { list.innerHTML = '<p class="muted">読み込み中…</p>'; return; }
+      list.innerHTML = items.slice(0, 120).map((m) => {
+        const c = ctxMap.get(m.coin) || {};
+        const chg = (c.px && c.prev) ? ((c.px - c.prev) / c.prev) * 100 : null;
+        return '<button type="button" class="mk-row" data-mk="' + m.key + '">' +
+          '<span class="mk-ic" style="background:hsl(' + hue(m.coin) + ' 65% 45%)">' + m.coin.replace("xyz:", "").slice(0, 1) + "</span>" +
+          '<span class="mk-main"><span class="mk-name">' + m.coin + '</span>' +
+          '<span class="mk-sub">' + (m.dex === "xyz" ? "HIP-3" : "パーペチュアル") + " ・ 最大 " + (m.maxLeverage || "—") + 'x</span></span>' +
+          '<span class="mk-right"><span class="mk-px">' + (c.px ? fmtPx(c.px) : "—") + "</span>" +
+          '<span class="mk-chg' + (chg == null ? "" : (chg >= 0 ? " pos" : " neg")) + '">' + (chg == null ? "—" : ((chg >= 0 ? "+" : "") + chg.toFixed(2) + "%")) + "</span></span></button>";
+      }).join("");
+      list.querySelectorAll("[data-mk]").forEach((b) => b.addEventListener("click", () => {
+        setMarket(b.getAttribute("data-mk"));
+        const sel = $("marketSelect");
+        if (sel) sel.value = b.getAttribute("data-mk");
+        setView("trade");
+        if (window.__setMobileTab) window.__setMobileTab("trade");
+      }));
+    }
+    Bus.on("mobileMarketsShown", load);
+    Bus.on("marketsReady", () => { if (ctxMap.size) render(); });
+  }
+
+  /* ================================================================
+   * パネル: Account 画面（モバイル・口座サマリ＋入出金の正直な案内モーダル）
+   * 入出金の実行はしない。公式の手順を案内するだけ（見た目だけの偽装はしない）。
+   * ================================================================ */
+  function initMobileAccountPanel() {
+    const root = $("accountView");
+    if (!root) return;
+    async function refresh() {
+      const addr = S.mainAddress;
+      if ($("maAddr")) $("maAddr").textContent = addr ? addr.slice(0, 6) + "…" + addr.slice(-4) : "";
+      if ($("maNotConn")) $("maNotConn").style.display = addr ? "none" : "";
+      if (!addr) {
+        ["maRatio", "maValue", "maUpnl", "maMargin", "maLev", "maWithdrawable"].forEach((id) => { if ($(id)) $(id).textContent = "—"; });
+        return;
+      }
+      try {
+        const st = await HLClient.Info.clearinghouseState(addr);
+        const ms = st.marginSummary || {};
+        const av = Number(ms.accountValue) || 0, mu = Number(ms.totalMarginUsed) || 0, ntl = Number(ms.totalNtlPos) || 0;
+        let upnl = 0;
+        (st.assetPositions || []).forEach((ap) => { upnl += Number(ap.position.unrealizedPnl) || 0; });
+        if ($("maRatio")) $("maRatio").textContent = av ? ((mu / av) * 100).toFixed(2) + "%" : "—";
+        if ($("maValue")) $("maValue").textContent = "$" + fmtNum(av);
+        const up = $("maUpnl");
+        if (up) { up.textContent = (upnl < 0 ? "−$" : "$") + fmtNum(Math.abs(upnl)); up.className = upnl > 0 ? "pos" : (upnl < 0 ? "neg" : ""); }
+        if ($("maMargin")) $("maMargin").textContent = "$" + fmtNum(mu);
+        if ($("maLev")) $("maLev").textContent = av ? (ntl / av).toFixed(2) + "x" : "—";
+        if ($("maWithdrawable")) $("maWithdrawable").textContent = "$" + fmtNum(Number(st.withdrawable) || 0);
+      } catch (e) { /* 次回表示時に再試行 */ }
+    }
+    Bus.on("accountChanged", refresh);
+    Bus.on("mobileAccountShown", refresh);
+    if ($("maConnect")) $("maConnect").addEventListener("click", () => { const b = $("btnConnect"); if (b) b.click(); });
+
+    const dlg = $("fundDialog");
+    function openFund(kind) {
+      if (!dlg) return;
+      const isDep = kind === "deposit";
+      $("fundTitle").textContent = isDep ? "入金（Deposit）" : "出金（Withdraw）";
+      let body = "";
+      if (isDep) {
+        body = cfg.network === "testnet"
+          ? "<p>テストネットでは本物のお金は動きません。テスト用 USDC は公式テストネットの Faucet（蛇口）から受け取れます。</p>" +
+            "<p style='margin-top:8px;'>手順: 公式テストネット（app.hyperliquid-testnet.xyz）を開く → ウォレットを接続 → Faucet からテスト USDC を受け取る。</p>"
+          : "<p>このアプリ内では入金処理を実行しません。資金は常に、あなたのウォレットと Hyperliquid 公式の管理下にあります。</p>" +
+            "<p style='margin-top:8px;'>手順:</p><p>1. Arbitrum ネットワークで USDC を用意する<br>2. 公式アプリ（app.hyperliquid.xyz）の Deposit を開く<br>3. 接続中のウォレットから USDC を送金する（最小入金額・手数料は公式画面で確認）<br>4. 着金すると、この画面の残高に反映されます</p>";
+      } else {
+        body = "<p>このアプリ内では出金処理を実行しません。</p>" +
+          "<p style='margin-top:8px;'>手順:</p><p>1. 公式アプリ（app.hyperliquid.xyz）の Withdraw を開く<br>2. 出金額と Arbitrum の宛先を確認して実行する<br>3. 出金には公式の手数料がかかります（金額は公式画面で確認）</p>" +
+          (cfg.network === "testnet" ? "<p style='margin-top:8px;'>テストネットの資金に実価値はありません。</p>" : "");
+      }
+      $("fundBody").innerHTML = body;
+      dlg.classList.add("open");
+    }
+    if ($("btnDeposit")) $("btnDeposit").addEventListener("click", () => openFund("deposit"));
+    if ($("btnWithdraw")) $("btnWithdraw").addEventListener("click", () => openFund("withdraw"));
+    if (dlg) {
+      const close = () => dlg.classList.remove("open");
+      if ($("btnFundClose")) $("btnFundClose").addEventListener("click", close);
+      if ($("btnFundX")) $("btnFundX").addEventListener("click", close);
+      dlg.addEventListener("click", (e) => { if (e.target === dlg) close(); });
+    }
+    refresh();
+  }
+
   /* ================================================================
    * 起動: 存在するパネルだけを初期化する（1つ壊れても他は止めない）
    * ================================================================ */
@@ -8715,6 +9520,10 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
     ["referral", initReferralPanel],
     ["leaderboard", initLeaderboardPanel],
     ["nav", initNavPanel],
+    ["datahub", initDataHubPanel],
+    ["mobile", initMobilePanel],
+    ["markets", initMarketsPanel],
+    ["maccount", initMobileAccountPanel],
   ];
 
   // バナー文言とタイトルをネットワークに合わせて切り替える（バナーはパネル外なので起動処理で扱う）
