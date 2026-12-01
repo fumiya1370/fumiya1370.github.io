@@ -184,58 +184,95 @@
   /* ===== ログ ===== */
   #log{background:var(--log-bg); border-radius:6px; padding:8px; font-family:ui-monospace,Menlo,monospace;
        font-size:11px; line-height:1.6; max-height:150px; overflow:auto; white-space:pre-wrap; word-break:break-all;}
-  .banner{background:var(--banner-bg); border:1px solid var(--banner-line); color:var(--banner-text); border-radius:8px;
-          padding:8px 12px; font-size:12px; line-height:1.6; margin:8px 8px 0;}
+  .banner{background:var(--banner-bg); border:1px solid var(--banner-line); color:var(--banner-text); border-radius:6px;
+          padding:4px 12px; font-size:11.5px; line-height:1.4; margin:6px 8px 0; text-align:center;}
+
+  /* ===== 発注フォーム本体（未接続時はモバイルで畳む対象） ===== */
+  .order-form{display:flex; flex-direction:column; gap:8px;}
+
+  /* ===== モバイル用 下部固定バー／ボトムシート（PCでは常時非表示） ===== */
+  .mobile-trade-bar{display:none;}
+  .sheet-backdrop{display:none;}
+  .sheet-close{display:none;}
 
   /* ===== スマホ最適化（900px以下・1カラム縦積み） ===== */
   @media (max-width:900px){
-    /* --- 全体: 横はみ出し防止とタップ操作の基本 --- */
-    button{touch-action:manipulation;}
+    /* --- 全体: 横はみ出し防止・密度最適化 --- */
+    body{font-size:12.5px;}
+    button{touch-action:manipulation; padding:5px 8px;}
     input, select, textarea{font-size:16px;} /* iOS Safari の入力時自動ズーム防止 */
-    .panel h2{flex-wrap:wrap; gap:6px;}
+    .panel{padding:8px;}
+    .panel h2{flex-wrap:wrap; gap:6px; margin-bottom:6px;}
+    th,td{padding:3px 4px;}
 
     /* --- ヘッダー: 折り返し＋統計は3列×2行グリッド --- */
-    .topbar{gap:8px; padding:8px;}
+    .topbar{gap:6px; padding:6px 8px;}
     .topbar .brand{font-size:13px;}
-    .topbar button, .topbar select{min-height:44px;}
+    .topbar button, .topbar select{min-height:40px;}
     .topbar select{min-width:0;}
     #marketSelect{flex:1 1 150px;}
     #networkSelect{min-width:104px !important;}
-    .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:8px 10px;
+    .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:6px 10px;
            width:100%; margin-left:0;}
-    .stat .v{font-size:12.5px; word-break:break-all;}
+    .stat .k{font-size:9.5px;}
+    .stat .v{font-size:12px; word-break:break-all;}
 
-    /* --- ナビタブ: タップ高さ確保 --- */
-    .navtabs{padding:8px 8px 0;}
-    .nav-tab{min-height:44px; display:inline-flex; align-items:center;}
+    /* --- ナビタブ: 1行横スクロール、準備中タブは隠す --- */
+    .navtabs{padding:6px 8px 0; flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch;}
+    .nav-tab{min-height:38px; display:inline-flex; align-items:center; white-space:nowrap; flex:none;}
+    .nav-tab:disabled{display:none;}
 
-    /* --- 取引ビュー: 1カラム縦積み（チャート→発注→板→口座→ログ） --- */
-    .layout{display:flex; flex-direction:column; gap:8px;}
+    /* --- 取引ビュー: 1カラム縦積み（チャート→発注→板→口座） --- */
+    .layout{display:flex; flex-direction:column; gap:6px; padding:6px;}
     .layout > div{display:contents !important;} /* 左右カラムのラッパーを無効化し、パネルを直接並べ替える */
     .layout .panel{min-width:0; max-width:100%;}
     [data-panel="chart"]{order:1;}
     [data-panel="order"]{order:2;}
     [data-panel="book"]{order:3;}
     [data-panel="account"]{order:4;}
-    [data-panel="log"]{order:5;}
+    #tradeView{padding-bottom:74px;} /* 下部固定バーに隠れないように */
 
     /* --- 自前データ帯 --- */
-    .datastrip{gap:8px 12px; font-size:11.5px;}
+    .datastrip{gap:6px 12px; font-size:11.5px;}
     .datastrip .lsbar{width:110px;}
+    [data-panel="data"]{margin:6px 6px 0 !important;}
 
     /* --- チャート --- */
-    #chartContainer{height:330px;}
+    #chartContainer{height:300px;}
     .tf-group{justify-content:flex-start;}
+    .tf-btn{padding:4px 7px;}
 
-    /* --- 発注パネル: 入力・ボタンを大きく、横幅いっぱいに --- */
+    /* --- 発注パネル: 未接続時は接続ボタン＋ガイドだけ --- */
+    [data-panel="order"].nc #orderFormBody{display:none;}
+    [data-panel="order"].nc #btnConnect{min-height:54px; font-size:15px;}
     [data-panel="order"] button,
     [data-panel="order"] input,
-    [data-panel="order"] select{min-height:44px;}
-    .side-toggle button{min-height:48px; font-size:13px;}
+    [data-panel="order"] select{min-height:40px;}
+    .side-toggle button{min-height:46px; font-size:13px;}
     #btnPlaceOrder{min-height:48px; font-size:13px;}
 
+    /* --- 発注ボトムシート --- */
+    .sheet-backdrop.open{display:block; position:fixed; inset:0; background:rgba(10,14,20,.5); z-index:890;}
+    [data-panel="order"].sheet-open{
+      position:fixed; left:0; right:0; bottom:0; top:auto; z-index:900;
+      max-height:88dvh; overflow-y:auto; -webkit-overflow-scrolling:touch;
+      border-radius:14px 14px 0 0; margin:0; box-shadow:0 -8px 30px rgba(0,0,0,.35);}
+    [data-panel="order"].sheet-open .sheet-close{
+      display:flex; align-items:center; justify-content:center;
+      position:absolute; top:6px; right:6px; z-index:2;
+      width:36px; height:36px; min-height:36px; border-radius:50%; font-size:15px; padding:0;}
+    body.sheet-lock{overflow:hidden;}
+
+    /* --- 下部固定の買い／売りバー --- */
+    .mobile-trade-bar{display:flex; position:fixed; left:0; right:0; bottom:0; z-index:800;
+      gap:8px; padding:8px 10px calc(8px + env(safe-area-inset-bottom));
+      background:var(--card); border-top:1px solid var(--line);}
+    .mobile-trade-bar button{flex:1; min-height:50px; font-size:14px; border-radius:8px; padding:6px 10px;}
+    .mobile-trade-bar button.buy{background:var(--bid); color:var(--on-bid); font-weight:700; border-color:var(--bid);}
+    .mobile-trade-bar button.sell{background:var(--ask); color:var(--on-ask); font-weight:700; border-color:var(--ask);}
+
     /* --- テーブル類: コンテナ内で横スクロール（ページ自体ははみ出さない） --- */
-    #tabPositions, #tabOrders, #tabFills, #tabOrderHistory, #tabLedger, #pfPositions, #pfSpot, #refReferralList, #lbTableWrap{
+    #tabPositions, #tabOrders, #tabFills, #tabOrderHistory, #tabLedger, #pfSpot, #refReferralList, #lbTableWrap{
       overflow-x:auto; -webkit-overflow-scrolling:touch; max-width:100%;}
     #lbTableWrap table{min-width:680px;}
     #tabPositions table, #tabOrders table{min-width:620px;}
@@ -243,21 +280,30 @@
     #tabOrderHistory table{min-width:760px;}
     #tabLedger table{min-width:560px;}
     #refReferralList table{min-width:560px;}
-    #btnClaimRewards, #btnCreateCode, #btnRefreshReferral{min-height:44px;}
-    #pfPositions table{min-width:640px;}
+    #btnClaimRewards, #btnCreateCode, #btnRefreshReferral{min-height:40px;}
     #pfSpot table{min-width:400px;}
     #tabPositions button, #tabOrders button{min-height:36px;}
 
+    /* --- ポートフォリオ建玉表: 列を絞って画面幅に収める（横スクロールに逃げない） --- */
+    #pfPositions{overflow-x:visible; max-width:100%;}
+    #pfPositions table{min-width:0;}
+    .pf-pos-table th:nth-child(4), .pf-pos-table td:nth-child(4),
+    .pf-pos-table th:nth-child(5), .pf-pos-table td:nth-child(5),
+    .pf-pos-table th:nth-child(7), .pf-pos-table td:nth-child(7){display:none;}
+    .pf-pos-table th, .pf-pos-table td{padding:3px 3px; font-size:11.5px;}
+
     /* --- ポートフォリオ: 概要カードは2列、グラフは低く --- */
-    .pf-cards{grid-template-columns:repeat(2,1fr);}
+    .pf-cards{grid-template-columns:repeat(2,1fr); gap:6px;}
+    .pf-card{padding:8px;}
     .pf-card .v{font-size:15px;}
     #pfChartContainer{height:220px;}
-    #pfLoadBtn{min-height:44px; padding-left:20px; padding-right:20px;}
+    #pfLoadBtn{min-height:40px; padding-left:20px; padding-right:20px;}
+    [data-panel="portfolio"], [data-panel="referral"], [data-panel="leaderboard"]{margin:6px !important;}
 
     /* --- モーダル: 画面幅いっぱい・縦スクロール可 --- */
     .modal-overlay{padding:12px 8px;}
     .modal-card{max-width:none; width:100%; max-height:calc(100dvh - 24px); overflow-y:auto;}
-    .modal-card button, .modal-card input, .modal-card select{min-height:44px;}
+    .modal-card button, .modal-card input, .modal-card select{min-height:40px;}
   }
 </style>
 </head>
@@ -302,11 +348,8 @@
   </div>
 </header>
 
-<div class="banner">
-  <span id="netBannerLead">⚠️ これは <b>testnet</b> の社内ベンチマーク試作です。実際の資金は動きません。</span>
-  データ表示は <a href="index.html" style="color:var(--link)">index.html</a>、
-  旧試作は <a href="trade.html" style="color:var(--link)">trade.html</a> を参照。
-  agent 鍵はブラウザのメモリ内でのみ生成・保持され、サーバーには送信されません。
+<div class="banner" id="netBanner" style="display:none;">
+  <span id="netBannerLead"></span>
 </div>
 
 <!-- ================= パネル: 画面遷移ナビ（取引／ポートフォリオ＋準備中項目） ================= -->
@@ -397,8 +440,9 @@
     </section>
 
     <!-- ================= パネル: 発注 ================= -->
-    <section class="panel" data-panel="order">
+    <section class="panel nc" data-panel="order">
       <h2>発注</h2>
+      <button id="sheetCloseBtn" class="sheet-close" type="button" aria-label="発注シートを閉じる">✕</button>
       <div class="order-grid">
         <div class="row">
           <button id="btnConnect" class="primary">ウォレット接続</button>
@@ -409,6 +453,7 @@
           <div id="guideText">まずウォレットを接続してください。</div>
           <div id="guideStatus" style="font-size:12px; line-height:1.6;"></div>
         </div>
+        <div class="order-form" id="orderFormBody">
         <div class="statusline">
           <div>ビルダー承認: <span id="builderStatus">—</span><br>
             <button id="btnApproveBuilder" disabled>メインウォレットで承認する</button></div>
@@ -482,15 +527,16 @@
         <span id="posExceedNote" class="warn" style="font-size:11.5px;"></span>
         <span id="orderEstimate" class="muted" style="font-size:11.5px;"></span>
         <span id="orderPanelNote" class="warn" style="font-size:11.5px;"></span>
+        </div><!-- /#orderFormBody -->
       </div>
     </section>
 
-    <!-- ================= パネル: ログ ================= -->
-    <section class="panel" data-panel="log">
-      <h2>ログ</h2>
-      <div id="log"></div>
-    </section>
   </div>
+</div>
+<div class="sheet-backdrop" id="sheetBackdrop"></div>
+<div class="mobile-trade-bar" id="mobileTradeBar">
+  <button id="mBtnBuy" class="buy" type="button">買い（ロング）</button>
+  <button id="mBtnSell" class="sell" type="button">売り（ショート）</button>
 </div>
 </div><!-- /#tradeView -->
 
@@ -6909,7 +6955,7 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
         showQrModal: true, // QR モーダルはライブラリ標準 UI（同梱の @walletconnect/modal）
         metadata: {
           name: "ひらきボード",
-          description: "Hyperliquid のデータ表示と取引（社内ベンチマーク試作）",
+          description: "Hyperliquid のデータ表示と取引",
           url: (location.origin && location.origin !== "null") ? location.origin : "https://hirakiboard.app",
           icons: [],
         },
@@ -6958,6 +7004,9 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
     function updateGuide(agentOk) {
       const title = $("guideTitle"), text = $("guideText");
       if (!title || !text) return;
+      // 未接続なら発注パネルを畳む（モバイルCSSが .nc を見てフォーム本体を隠す。PCでは無効）
+      const op = document.querySelector('[data-panel="order"]');
+      if (op) op.classList.toggle("nc", !S.mainAddress);
       for (const id of ["btnConnect", "btnApproveBuilder", "btnApproveAgent"]) {
         const b = $(id); if (b) b.classList.remove("guide-next");
       }
@@ -7614,6 +7663,24 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
     $("btnPlaceOrder").addEventListener("click", placeOrder);
     $("btnSideBuy").addEventListener("click", () => { S.isBuy = true; syncSide(); });
     $("btnSideSell").addEventListener("click", () => { S.isBuy = false; syncSide(); });
+    // モバイル用: 下部固定バーから発注パネルをボトムシートとして開く（PCではバー自体が非表示）
+    const orderPanelEl = document.querySelector('[data-panel="order"]');
+    function openOrderSheet(isBuy) {
+      S.isBuy = isBuy; syncSide();
+      if (orderPanelEl) orderPanelEl.classList.add("sheet-open");
+      const bd = $("sheetBackdrop"); if (bd) bd.classList.add("open");
+      document.body.classList.add("sheet-lock");
+      if (orderPanelEl) orderPanelEl.scrollTop = 0;
+    }
+    function closeOrderSheet() {
+      if (orderPanelEl) orderPanelEl.classList.remove("sheet-open");
+      const bd = $("sheetBackdrop"); if (bd) bd.classList.remove("open");
+      document.body.classList.remove("sheet-lock");
+    }
+    if ($("mBtnBuy")) $("mBtnBuy").addEventListener("click", () => openOrderSheet(true));
+    if ($("mBtnSell")) $("mBtnSell").addEventListener("click", () => openOrderSheet(false));
+    if ($("sheetBackdrop")) $("sheetBackdrop").addEventListener("click", closeOrderSheet);
+    if ($("sheetCloseBtn")) $("sheetCloseBtn").addEventListener("click", closeOrderSheet);
     $("inputType").addEventListener("change", () => {
       const t = $("inputType").value;
       $("limitPxWrap").style.display = (t === "limit" || t === "stopLimit") ? "" : "none";
@@ -8546,14 +8613,17 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
   ];
 
   // バナー文言とタイトルをネットワークに合わせて切り替える（バナーはパネル外なので起動処理で扱う）
+  // バナーは testnet の時だけ出す細い1行通知。mainnet では出さない。
   function applyNetworkTexts() {
     const lead = $("netBannerLead");
+    const banner = $("netBanner");
     if (cfg.network === "mainnet") {
-      if (lead) lead.innerHTML = "⚠️ これは <b>mainnet（本番）</b> です。実際の資金が動きます。";
+      if (banner) banner.style.display = "none";
       document.title = "ひらきボード（mainnet・本番）";
     } else {
-      if (lead) lead.innerHTML = "⚠️ これは <b>testnet</b> の社内ベンチマーク試作です。実際の資金は動きません。";
-      document.title = "ひらきボード（試作・testnet）";
+      if (banner) banner.style.display = "";
+      if (lead) lead.textContent = "testnet（検証用）— 実際の資金は動きません";
+      document.title = "ひらきボード（testnet）";
     }
   }
 
@@ -8578,7 +8648,7 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
  "generated_from": {
   "whale_snapshot": "snapshot_2026-11-30T08-59-13Z.json",
   "whale_prev_snapshot": "snapshot_2026-11-30T03-30-19Z.json",
-  "liq_snapshot": "snapshot_2026-11-30T02-57-25Z.json"
+  "liq_snapshot": "snapshot_2026-11-30T08-57-17Z.json"
  },
  "whale_meta": {
   "taken_at_utc": "2026-11-30T08:59:13.724045+00:00",
@@ -8586,9 +8656,9 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
   "errors": 0
  },
  "liq_meta": {
-  "collected_at_utc": "2026-11-30T02:57:25.035166+00:00",
+  "collected_at_utc": "2026-11-30T08:57:17.072505+00:00",
   "addresses_polled": 8757,
-  "watchlist_count": 536,
+  "watchlist_count": 559,
   "range_pct": 15.0
  },
  "coins": {
@@ -8640,232 +8710,238 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
     }
    },
    "liq": {
-    "mark_px": 60453.0,
-    "long_within_usd": 241144077.4,
-    "short_within_usd": 92655958.58,
-    "long_beyond_usd": 453124156.62,
-    "short_beyond_usd": 659419429.35,
-    "positions_found": 1191,
+    "mark_px": 59525.0,
+    "long_within_usd": 209652016.39,
+    "short_within_usd": 214477911.23,
+    "long_beyond_usd": 437629955.83,
+    "short_beyond_usd": 640020067.77,
+    "positions_found": 1197,
     "top_long_clusters": [
      {
-      "from_pct": -9,
-      "to_pct": -8,
-      "price_from": 55012.23,
-      "price_to": 55616.76,
-      "usd": 88268653.02
+      "from_pct": -8,
+      "to_pct": -7,
+      "price_from": 54763.0,
+      "price_to": 55358.25,
+      "usd": 60810374.87
+     },
+     {
+      "from_pct": -5,
+      "to_pct": -4,
+      "price_from": 56548.75,
+      "price_to": 57144.0,
+      "usd": 27639630.06
      },
      {
       "from_pct": -6,
       "to_pct": -5,
-      "price_from": 56825.82,
-      "price_to": 57430.35,
-      "usd": 29282270.33
-     },
-     {
-      "from_pct": -7,
-      "to_pct": -6,
-      "price_from": 56221.29,
-      "price_to": 56825.82,
-      "usd": 22313745.25
+      "price_from": 55953.5,
+      "price_to": 56548.75,
+      "usd": 19586995.26
      }
     ],
     "top_short_clusters": [
      {
-      "from_pct": 3,
-      "to_pct": 4,
-      "price_from": 62266.59,
-      "price_to": 62871.12,
-      "usd": 40582105.72
-     },
-     {
       "from_pct": 1,
       "to_pct": 2,
-      "price_from": 61057.53,
-      "price_to": 61662.06,
-      "usd": 12090853.91
+      "price_from": 60120.25,
+      "price_to": 60715.5,
+      "usd": 91394307.35
      },
      {
       "from_pct": 8,
       "to_pct": 9,
-      "price_from": 65289.24,
-      "price_to": 65893.77,
-      "usd": 9138311.79
+      "price_from": 64287.0,
+      "price_to": 64882.25,
+      "usd": 62563026.51
+     },
+     {
+      "from_pct": 5,
+      "to_pct": 6,
+      "price_from": 62501.25,
+      "price_to": 63096.5,
+      "usd": 12023330.78
      }
     ],
     "buckets": [
      {
       "from_pct": -15,
       "to_pct": -14,
-      "long_usd": 1002533.39,
+      "long_usd": 4485286.45,
       "short_usd": 0.0
      },
      {
       "from_pct": -14,
       "to_pct": -13,
-      "long_usd": 15939738.84,
+      "long_usd": 1700356.97,
       "short_usd": 0.0
      },
      {
       "from_pct": -13,
       "to_pct": -12,
-      "long_usd": 3100628.0,
+      "long_usd": 13351646.12,
       "short_usd": 0.0
      },
      {
       "from_pct": -12,
       "to_pct": -11,
-      "long_usd": 14887126.22,
+      "long_usd": 2808547.65,
       "short_usd": 0.0
      },
      {
       "from_pct": -11,
       "to_pct": -10,
-      "long_usd": 8140758.89,
+      "long_usd": 772464.2,
       "short_usd": 0.0
      },
      {
       "from_pct": -10,
       "to_pct": -9,
-      "long_usd": 12587748.94,
+      "long_usd": 18456763.18,
       "short_usd": 0.0
      },
      {
       "from_pct": -9,
       "to_pct": -8,
-      "long_usd": 88268653.02,
+      "long_usd": 9899194.58,
       "short_usd": 0.0
      },
      {
       "from_pct": -8,
       "to_pct": -7,
-      "long_usd": 6837257.32,
+      "long_usd": 60810374.87,
       "short_usd": 0.0
      },
      {
       "from_pct": -7,
       "to_pct": -6,
-      "long_usd": 22313745.25,
+      "long_usd": 14116561.74,
       "short_usd": 0.0
      },
      {
       "from_pct": -6,
       "to_pct": -5,
-      "long_usd": 29282270.33,
+      "long_usd": 19586995.26,
       "short_usd": 0.0
      },
      {
       "from_pct": -5,
       "to_pct": -4,
-      "long_usd": 14711439.31,
+      "long_usd": 27639630.06,
       "short_usd": 0.0
      },
      {
       "from_pct": -4,
       "to_pct": -3,
-      "long_usd": 9094058.58,
+      "long_usd": 17145063.5,
       "short_usd": 0.0
      },
      {
       "from_pct": -3,
       "to_pct": -2,
-      "long_usd": 6401392.19,
+      "long_usd": 4729500.4,
       "short_usd": 0.0
      },
      {
       "from_pct": -2,
       "to_pct": -1,
-      "long_usd": 8576727.13,
+      "long_usd": 11126976.68,
+      "short_usd": 0.0
+     },
+     {
+      "from_pct": -1,
+      "to_pct": 0,
+      "long_usd": 3022654.74,
       "short_usd": 0.0
      },
      {
       "from_pct": 0,
       "to_pct": 1,
       "long_usd": 0.0,
-      "short_usd": 2756520.25
+      "short_usd": 71143.23
      },
      {
       "from_pct": 1,
       "to_pct": 2,
       "long_usd": 0.0,
-      "short_usd": 12090853.91
+      "short_usd": 91394307.35
      },
      {
       "from_pct": 2,
       "to_pct": 3,
       "long_usd": 0.0,
-      "short_usd": 2872239.44
+      "short_usd": 3403548.12
      },
      {
       "from_pct": 3,
       "to_pct": 4,
       "long_usd": 0.0,
-      "short_usd": 40582105.72
+      "short_usd": 10609998.03
      },
      {
       "from_pct": 4,
       "to_pct": 5,
       "long_usd": 0.0,
-      "short_usd": 7592118.2
+      "short_usd": 1971799.88
      },
      {
       "from_pct": 5,
       "to_pct": 6,
       "long_usd": 0.0,
-      "short_usd": 4197123.5
+      "short_usd": 12023330.78
      },
      {
       "from_pct": 6,
       "to_pct": 7,
       "long_usd": 0.0,
-      "short_usd": 4202487.45
+      "short_usd": 5982088.32
      },
      {
       "from_pct": 7,
       "to_pct": 8,
       "long_usd": 0.0,
-      "short_usd": 1831242.7
+      "short_usd": 2074748.63
      },
      {
       "from_pct": 8,
       "to_pct": 9,
       "long_usd": 0.0,
-      "short_usd": 9138311.79
+      "short_usd": 62563026.51
      },
      {
       "from_pct": 9,
       "to_pct": 10,
       "long_usd": 0.0,
-      "short_usd": 66160.46
+      "short_usd": 6423305.64
      },
      {
       "from_pct": 10,
       "to_pct": 11,
       "long_usd": 0.0,
-      "short_usd": 3549785.87
+      "short_usd": 4865505.08
      },
      {
       "from_pct": 11,
       "to_pct": 12,
       "long_usd": 0.0,
-      "short_usd": 1142430.7
+      "short_usd": 1667487.28
      },
      {
       "from_pct": 12,
       "to_pct": 13,
       "long_usd": 0.0,
-      "short_usd": 490789.04
+      "short_usd": 5799149.38
      },
      {
       "from_pct": 13,
       "to_pct": 14,
       "long_usd": 0.0,
-      "short_usd": 2039323.9
+      "short_usd": 1520951.7
      },
      {
       "from_pct": 14,
       "to_pct": 15,
       "long_usd": 0.0,
-      "short_usd": 104465.65
+      "short_usd": 4107521.29
      }
     ]
    }
@@ -8918,196 +8994,208 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
     }
    },
    "liq": {
-    "mark_px": 1672.7,
-    "long_within_usd": 43760867.58,
-    "short_within_usd": 34675329.87,
-    "long_beyond_usd": 342273894.13,
-    "short_beyond_usd": 371145486.77,
-    "positions_found": 610,
+    "mark_px": 1658.5,
+    "long_within_usd": 53750271.77,
+    "short_within_usd": 31145963.95,
+    "long_beyond_usd": 364016247.31,
+    "short_beyond_usd": 370363576.48,
+    "positions_found": 603,
     "top_long_clusters": [
      {
-      "from_pct": -6,
-      "to_pct": -5,
-      "price_from": 1572.338,
-      "price_to": 1589.065,
-      "usd": 14061964.67
+      "from_pct": -5,
+      "to_pct": -4,
+      "price_from": 1575.575,
+      "price_to": 1592.16,
+      "usd": 13503366.75
      },
      {
-      "from_pct": -15,
-      "to_pct": -14,
-      "price_from": 1421.795,
-      "price_to": 1438.522,
-      "usd": 11789802.3
+      "from_pct": -14,
+      "to_pct": -13,
+      "price_from": 1426.31,
+      "price_to": 1442.895,
+      "usd": 12547000.63
      },
      {
-      "from_pct": -12,
-      "to_pct": -11,
-      "price_from": 1471.976,
-      "price_to": 1488.703,
-      "usd": 10274955.4
+      "from_pct": -4,
+      "to_pct": -3,
+      "price_from": 1592.16,
+      "price_to": 1608.745,
+      "usd": 10628389.12
      }
     ],
     "top_short_clusters": [
      {
-      "from_pct": 9,
-      "to_pct": 10,
-      "price_from": 1823.243,
-      "price_to": 1839.97,
-      "usd": 21624285.69
+      "from_pct": 10,
+      "to_pct": 11,
+      "price_from": 1824.35,
+      "price_to": 1840.935,
+      "usd": 21414232.52
      },
      {
-      "from_pct": 3,
-      "to_pct": 4,
-      "price_from": 1722.881,
-      "price_to": 1739.608,
-      "usd": 5730064.22
+      "from_pct": 4,
+      "to_pct": 5,
+      "price_from": 1724.84,
+      "price_to": 1741.425,
+      "usd": 5672332.66
      },
      {
-      "from_pct": 8,
-      "to_pct": 9,
-      "price_from": 1806.516,
-      "price_to": 1823.243,
-      "usd": 2968931.96
+      "from_pct": 6,
+      "to_pct": 7,
+      "price_from": 1758.01,
+      "price_to": 1774.595,
+      "usd": 2474003.11
      }
     ],
     "buckets": [
      {
       "from_pct": -15,
       "to_pct": -14,
-      "long_usd": 11789802.3,
+      "long_usd": 2548944.75,
       "short_usd": 0.0
      },
      {
       "from_pct": -14,
       "to_pct": -13,
-      "long_usd": 37566.65,
+      "long_usd": 12547000.63,
       "short_usd": 0.0
      },
      {
       "from_pct": -13,
       "to_pct": -12,
-      "long_usd": 207338.35,
+      "long_usd": 1656.52,
       "short_usd": 0.0
      },
      {
       "from_pct": -12,
       "to_pct": -11,
-      "long_usd": 10274955.4,
+      "long_usd": 204930.79,
       "short_usd": 0.0
      },
      {
       "from_pct": -11,
       "to_pct": -10,
-      "long_usd": 2334611.2,
+      "long_usd": 9954312.17,
       "short_usd": 0.0
      },
      {
       "from_pct": -10,
       "to_pct": -9,
-      "long_usd": 208245.51,
+      "long_usd": 2697165.55,
       "short_usd": 0.0
      },
      {
       "from_pct": -9,
       "to_pct": -8,
-      "long_usd": 2254628.26,
+      "long_usd": 601811.0,
       "short_usd": 0.0
      },
      {
       "from_pct": -8,
       "to_pct": -7,
-      "long_usd": 1332285.43,
+      "long_usd": 389792.34,
       "short_usd": 0.0
      },
      {
       "from_pct": -7,
       "to_pct": -6,
-      "long_usd": 522214.73,
+      "long_usd": 262646.84,
       "short_usd": 0.0
      },
      {
       "from_pct": -6,
       "to_pct": -5,
-      "long_usd": 14061964.67,
+      "long_usd": 49396.46,
       "short_usd": 0.0
      },
      {
       "from_pct": -5,
       "to_pct": -4,
-      "long_usd": 370959.46,
+      "long_usd": 13503366.75,
       "short_usd": 0.0
      },
      {
       "from_pct": -4,
       "to_pct": -3,
-      "long_usd": 340318.89,
+      "long_usd": 10628389.12,
       "short_usd": 0.0
      },
      {
       "from_pct": -3,
       "to_pct": -2,
-      "long_usd": 25976.72,
+      "long_usd": 292987.21,
       "short_usd": 0.0
      },
      {
-      "from_pct": 0,
-      "to_pct": 1,
-      "long_usd": 0.0,
-      "short_usd": 1752.69
+      "from_pct": -2,
+      "to_pct": -1,
+      "long_usd": 67871.64,
+      "short_usd": 0.0
      },
      {
       "from_pct": 1,
       "to_pct": 2,
       "long_usd": 0.0,
-      "short_usd": 75125.94
+      "short_usd": 86332.74
+     },
+     {
+      "from_pct": 2,
+      "to_pct": 3,
+      "long_usd": 0.0,
+      "short_usd": 53099.34
      },
      {
       "from_pct": 3,
       "to_pct": 4,
       "long_usd": 0.0,
-      "short_usd": 5730064.22
+      "short_usd": 104697.64
      },
      {
       "from_pct": 4,
       "to_pct": 5,
       "long_usd": 0.0,
-      "short_usd": 2344020.0
+      "short_usd": 5672332.66
      },
      {
       "from_pct": 5,
       "to_pct": 6,
       "long_usd": 0.0,
-      "short_usd": 85578.92
+      "short_usd": 489680.19
      },
      {
       "from_pct": 6,
       "to_pct": 7,
       "long_usd": 0.0,
-      "short_usd": 156491.84
+      "short_usd": 2474003.11
      },
      {
-      "from_pct": 8,
-      "to_pct": 9,
+      "from_pct": 7,
+      "to_pct": 8,
       "long_usd": 0.0,
-      "short_usd": 2968931.96
+      "short_usd": 53077.59
      },
      {
       "from_pct": 9,
       "to_pct": 10,
       "long_usd": 0.0,
-      "short_usd": 21624285.69
+      "short_usd": 53341.16
      },
      {
       "from_pct": 10,
       "to_pct": 11,
       "long_usd": 0.0,
-      "short_usd": 66976.0
+      "short_usd": 21414232.52
      },
      {
       "from_pct": 11,
       "to_pct": 12,
       "long_usd": 0.0,
-      "short_usd": 1622102.61
+      "short_usd": 678919.0
+     },
+     {
+      "from_pct": 14,
+      "to_pct": 15,
+      "long_usd": 0.0,
+      "short_usd": 66248.0
      }
     ]
    }
@@ -9160,178 +9248,160 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
     }
    },
    "liq": {
-    "mark_px": 768.72,
-    "long_within_usd": 20574945.41,
-    "short_within_usd": 11104406.2,
-    "long_beyond_usd": 79307567.92,
-    "short_beyond_usd": 110564223.08,
-    "positions_found": 525,
+    "mark_px": 753.03,
+    "long_within_usd": 23771904.34,
+    "short_within_usd": 9208545.75,
+    "long_beyond_usd": 72348759.87,
+    "short_beyond_usd": 109528179.74,
+    "positions_found": 514,
     "top_long_clusters": [
      {
-      "from_pct": -14,
-      "to_pct": -13,
-      "price_from": 661.0992,
-      "price_to": 668.7864,
-      "usd": 15990783.8
+      "from_pct": -9,
+      "to_pct": -8,
+      "price_from": 685.2573,
+      "price_to": 692.7876,
+      "usd": 16107082.02
      },
      {
-      "from_pct": -15,
-      "to_pct": -14,
-      "price_from": 653.412,
-      "price_to": 661.0992,
-      "usd": 2907635.63
+      "from_pct": -7,
+      "to_pct": -6,
+      "price_from": 700.3179,
+      "price_to": 707.8482,
+      "usd": 6147547.45
      },
      {
-      "from_pct": -12,
-      "to_pct": -11,
-      "price_from": 676.4736,
-      "price_to": 684.1608,
-      "usd": 579457.18
+      "from_pct": -10,
+      "to_pct": -9,
+      "price_from": 677.727,
+      "price_to": 685.2573,
+      "usd": 428512.31
      }
     ],
     "top_short_clusters": [
      {
-      "from_pct": 8,
-      "to_pct": 9,
-      "price_from": 830.2176,
-      "price_to": 837.9048,
-      "usd": 6283472.15
+      "from_pct": 9,
+      "to_pct": 10,
+      "price_from": 820.8027,
+      "price_to": 828.333,
+      "usd": 6603311.09
      },
      {
-      "from_pct": 3,
-      "to_pct": 4,
-      "price_from": 791.7816,
-      "price_to": 799.4688,
-      "usd": 1848049.5
+      "from_pct": 14,
+      "to_pct": 15,
+      "price_from": 858.4542,
+      "price_to": 865.9845,
+      "usd": 1646625.11
      },
      {
       "from_pct": 11,
       "to_pct": 12,
-      "price_from": 853.2792,
-      "price_to": 860.9664,
-      "usd": 1278880.77
+      "price_from": 835.8633,
+      "price_to": 843.3936,
+      "usd": 361664.7
      }
     ],
     "buckets": [
      {
       "from_pct": -15,
       "to_pct": -14,
-      "long_usd": 2907635.63,
+      "long_usd": 93660.61,
       "short_usd": 0.0
      },
      {
       "from_pct": -14,
       "to_pct": -13,
-      "long_usd": 15990783.8,
+      "long_usd": 158135.25,
       "short_usd": 0.0
      },
      {
       "from_pct": -13,
       "to_pct": -12,
-      "long_usd": 66250.81,
+      "long_usd": 209199.47,
       "short_usd": 0.0
      },
      {
       "from_pct": -12,
       "to_pct": -11,
-      "long_usd": 579457.18,
+      "long_usd": 166067.73,
       "short_usd": 0.0
      },
      {
       "from_pct": -11,
       "to_pct": -10,
-      "long_usd": 46.14,
+      "long_usd": 64530.45,
       "short_usd": 0.0
      },
      {
       "from_pct": -10,
       "to_pct": -9,
-      "long_usd": 405472.52,
+      "long_usd": 428512.31,
       "short_usd": 0.0
      },
      {
       "from_pct": -9,
       "to_pct": -8,
-      "long_usd": 169075.5,
+      "long_usd": 16107082.02,
       "short_usd": 0.0
      },
      {
       "from_pct": -8,
       "to_pct": -7,
-      "long_usd": 50163.31,
+      "long_usd": 397169.04,
       "short_usd": 0.0
      },
      {
       "from_pct": -7,
       "to_pct": -6,
-      "long_usd": 12293.09,
+      "long_usd": 6147547.45,
       "short_usd": 0.0
-     },
-     {
-      "from_pct": -6,
-      "to_pct": -5,
-      "long_usd": 393767.42,
-      "short_usd": 0.0
-     },
-     {
-      "from_pct": 3,
-      "to_pct": 4,
-      "long_usd": 0.0,
-      "short_usd": 1848049.5
      },
      {
       "from_pct": 4,
       "to_pct": 5,
       "long_usd": 0.0,
-      "short_usd": 78810.28
+      "short_usd": 150413.81
      },
      {
       "from_pct": 6,
       "to_pct": 7,
       "long_usd": 0.0,
-      "short_usd": 379091.47
+      "short_usd": 55109.7
      },
      {
       "from_pct": 7,
       "to_pct": 8,
       "long_usd": 0.0,
-      "short_usd": 159778.28
+      "short_usd": 224161.42
      },
      {
       "from_pct": 8,
       "to_pct": 9,
       "long_usd": 0.0,
-      "short_usd": 6283472.15
+      "short_usd": 3550.1
      },
      {
       "from_pct": 9,
       "to_pct": 10,
       "long_usd": 0.0,
-      "short_usd": 62000.22
-     },
-     {
-      "from_pct": 10,
-      "to_pct": 11,
-      "long_usd": 0.0,
-      "short_usd": 582648.87
+      "short_usd": 6603311.09
      },
      {
       "from_pct": 11,
       "to_pct": 12,
       "long_usd": 0.0,
-      "short_usd": 1278880.77
+      "short_usd": 361664.7
      },
      {
       "from_pct": 12,
       "to_pct": 13,
       "long_usd": 0.0,
-      "short_usd": 30686.4
+      "short_usd": 163709.82
      },
      {
       "from_pct": 14,
       "to_pct": 15,
       "long_usd": 0.0,
-      "short_usd": 400988.27
+      "short_usd": 1646625.11
      }
     ]
    }
@@ -9384,196 +9454,184 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
     }
    },
    "liq": {
-    "mark_px": 65.913,
-    "long_within_usd": 10105814.27,
-    "short_within_usd": 28578879.58,
-    "long_beyond_usd": 421608048.88,
-    "short_beyond_usd": 372696979.73,
-    "positions_found": 972,
+    "mark_px": 66.395,
+    "long_within_usd": 107155028.09,
+    "short_within_usd": 46131272.73,
+    "long_beyond_usd": 331310502.91,
+    "short_beyond_usd": 359503807.77,
+    "positions_found": 975,
     "top_long_clusters": [
      {
-      "from_pct": -11,
-      "to_pct": -10,
-      "price_from": 58.6626,
-      "price_to": 59.3217,
-      "usd": 6183905.84
+      "from_pct": -14,
+      "to_pct": -13,
+      "price_from": 57.0997,
+      "price_to": 57.7636,
+      "usd": 91638972.75
      },
      {
-      "from_pct": -8,
-      "to_pct": -7,
-      "price_from": 60.64,
-      "price_to": 61.2991,
-      "usd": 2249322.33
+      "from_pct": -6,
+      "to_pct": -5,
+      "price_from": 62.4113,
+      "price_to": 63.0752,
+      "usd": 4688724.72
      },
      {
-      "from_pct": -15,
-      "to_pct": -14,
-      "price_from": 56.026,
-      "price_to": 56.6852,
-      "usd": 729151.62
+      "from_pct": -12,
+      "to_pct": -11,
+      "price_from": 58.4276,
+      "price_to": 59.0915,
+      "usd": 3505880.36
      }
     ],
     "top_short_clusters": [
      {
-      "from_pct": 13,
-      "to_pct": 14,
-      "price_from": 74.4817,
-      "price_to": 75.1408,
-      "usd": 15372568.65
-     },
-     {
-      "from_pct": 7,
-      "to_pct": 8,
-      "price_from": 70.5269,
-      "price_to": 71.186,
-      "usd": 6693844.11
-     },
-     {
       "from_pct": 14,
       "to_pct": 15,
-      "price_from": 75.1408,
-      "price_to": 75.7999,
-      "usd": 3135068.56
+      "price_from": 75.6903,
+      "price_to": 76.3542,
+      "usd": 31477609.44
+     },
+     {
+      "from_pct": 9,
+      "to_pct": 10,
+      "price_from": 72.3705,
+      "price_to": 73.0345,
+      "usd": 6798792.76
+     },
+     {
+      "from_pct": 13,
+      "to_pct": 14,
+      "price_from": 75.0263,
+      "price_to": 75.6903,
+      "usd": 3238603.0
      }
     ],
     "buckets": [
      {
       "from_pct": -15,
       "to_pct": -14,
-      "long_usd": 729151.62,
+      "long_usd": 98784.57,
       "short_usd": 0.0
      },
      {
       "from_pct": -14,
       "to_pct": -13,
-      "long_usd": 240048.16,
+      "long_usd": 91638972.75,
       "short_usd": 0.0
      },
      {
       "from_pct": -13,
       "to_pct": -12,
-      "long_usd": 104658.49,
+      "long_usd": 548480.88,
       "short_usd": 0.0
      },
      {
       "from_pct": -12,
       "to_pct": -11,
-      "long_usd": 24612.43,
+      "long_usd": 3505880.36,
       "short_usd": 0.0
      },
      {
       "from_pct": -11,
       "to_pct": -10,
-      "long_usd": 6183905.84,
+      "long_usd": 211872.4,
       "short_usd": 0.0
      },
      {
       "from_pct": -10,
       "to_pct": -9,
-      "long_usd": 258401.31,
+      "long_usd": 134846.91,
       "short_usd": 0.0
      },
      {
       "from_pct": -9,
       "to_pct": -8,
-      "long_usd": 101029.05,
+      "long_usd": 2715092.25,
       "short_usd": 0.0
      },
      {
       "from_pct": -8,
       "to_pct": -7,
-      "long_usd": 2249322.33,
+      "long_usd": 53248.0,
       "short_usd": 0.0
      },
      {
       "from_pct": -7,
       "to_pct": -6,
-      "long_usd": 12584.46,
+      "long_usd": 823666.85,
       "short_usd": 0.0
      },
      {
       "from_pct": -6,
       "to_pct": -5,
-      "long_usd": 128819.49,
+      "long_usd": 4688724.72,
       "short_usd": 0.0
      },
      {
       "from_pct": -5,
       "to_pct": -4,
-      "long_usd": 73281.08,
+      "long_usd": 2704289.08,
       "short_usd": 0.0
      },
      {
-      "from_pct": 1,
-      "to_pct": 2,
-      "long_usd": 0.0,
-      "short_usd": 22836.04
-     },
-     {
-      "from_pct": 2,
-      "to_pct": 3,
-      "long_usd": 0.0,
-      "short_usd": 29166.18
+      "from_pct": -4,
+      "to_pct": -3,
+      "long_usd": 31169.31,
+      "short_usd": 0.0
      },
      {
       "from_pct": 4,
       "to_pct": 5,
       "long_usd": 0.0,
-      "short_usd": 143407.78
+      "short_usd": 170164.99
      },
      {
       "from_pct": 6,
       "to_pct": 7,
       "long_usd": 0.0,
-      "short_usd": 72966.04
+      "short_usd": 15541.86
      },
      {
       "from_pct": 7,
       "to_pct": 8,
       "long_usd": 0.0,
-      "short_usd": 6693844.11
+      "short_usd": 8240.64
      },
      {
       "from_pct": 8,
       "to_pct": 9,
       "long_usd": 0.0,
-      "short_usd": 1987110.0
+      "short_usd": 2433685.61
      },
      {
       "from_pct": 9,
       "to_pct": 10,
       "long_usd": 0.0,
-      "short_usd": 365882.16
-     },
-     {
-      "from_pct": 10,
-      "to_pct": 11,
-      "long_usd": 0.0,
-      "short_usd": 77948.44
+      "short_usd": 6798792.76
      },
      {
       "from_pct": 11,
       "to_pct": 12,
       "long_usd": 0.0,
-      "short_usd": 6626.06
+      "short_usd": 730456.86
      },
      {
       "from_pct": 12,
       "to_pct": 13,
       "long_usd": 0.0,
-      "short_usd": 671455.57
+      "short_usd": 1258177.57
      },
      {
       "from_pct": 13,
       "to_pct": 14,
       "long_usd": 0.0,
-      "short_usd": 15372568.65
+      "short_usd": 3238603.0
      },
      {
       "from_pct": 14,
       "to_pct": 15,
       "long_usd": 0.0,
-      "short_usd": 3135068.56
+      "short_usd": 31477609.44
      }
     ]
    }
