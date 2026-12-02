@@ -673,7 +673,7 @@
     .databar-go{margin-left:auto; color:var(--accent); font-weight:700; flex:none;}
 
     /* --- 取引レイアウト: 上部タブ（Chart/Order Book/Trades/Funding）→ 発注（左）＋板（右）→ 口座タブ --- */
-    .layout{display:flex; flex-direction:row; flex-wrap:wrap; gap:6px; padding:6px; align-items:flex-start;}
+    .layout{display:flex; flex-direction:row; flex-wrap:wrap; gap:6px; padding:6px; align-items:stretch;}
     .layout > div{display:contents !important;} /* 左右カラムのラッパーを無効化し、パネルを直接並べ替える */
     .layout .panel{min-width:0; max-width:100%;}
     [data-panel="order"]{order:2; flex:0 0 56.5%;}
@@ -700,8 +700,8 @@
     /* ステージ表示の板は全段＋累計列まで出す（通常の2カラム表示より広いため） */
     .layout[data-mstage="book"] .book .row{grid-template-columns:1fr 1fr 1fr;}
     .layout[data-mstage="book"] .book .row span:nth-child(3){display:block;}
-    .layout[data-mstage="book"] #bookAsks .row:nth-child(-n+6){display:grid;}
-    .layout[data-mstage="book"] #bookBids .row:nth-child(n+7){display:grid;}
+    .layout[data-mstage="book"] #bookAsks .row:nth-child(-n+2){display:grid;}
+    .layout[data-mstage="book"] #bookBids .row:nth-child(n+11){display:grid;}
 
     /* --- チャート --- */
     #chartContainer{height:230px;}
@@ -760,8 +760,13 @@
     .book .row{grid-template-columns:1fr 1fr; padding:1.2px 2px;}
     .book .row span:nth-child(3){display:none;}
     .book .row.head span:nth-child(3){display:none;}
-    #bookAsks .row:nth-child(-n+6){display:none;} /* 売り板は直近6段だけ（公式の密度） */
-    #bookBids .row:nth-child(n+7){display:none;} /* 買い板も直近6段だけ */
+    #bookAsks .row:nth-child(-n+2){display:none;} /* 売り板は直近10段（発注フォームと高さを揃え、下の空欄を無くす） */
+    #bookBids .row:nth-child(n+11){display:none;} /* 買い板も直近10段 */
+    /* 板パネルを発注フォームと同じ高さまで伸ばし、行を均等に広げて空欄を埋める */
+    [data-panel="book"]{display:flex; flex-direction:column;}
+    [data-panel="book"] .book{flex:1; display:flex; flex-direction:column;}
+    [data-panel="book"] .asks, [data-panel="book"] .bids{flex:1; display:flex; flex-direction:column;}
+    [data-panel="book"] .asks .row, [data-panel="book"] .bids .row{flex:1; align-items:center; min-height:16px;}
     #bookSpread{display:none;}
     .book-mid{display:block; text-align:center; padding:5px 0 3px; border-top:1px dashed var(--line);
       border-bottom:1px dashed var(--line); margin:3px 0;}
@@ -1598,6 +1603,10 @@
   <button type="button" data-mtab="trade" class="active">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h13M13 3l4 4-4 4M20 17H7M11 13l-4 4 4 4"/></svg>
     Trade
+  </button>
+  <button type="button" data-mtab="ranking">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M8.8 13.2 6.5 21l3-1.6L12 21l2.5-1.6 3 1.6-2.3-7.8"/></svg>
+    Ranking
   </button>
   <button type="button" data-mtab="account">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
@@ -14578,7 +14587,13 @@ window.COIN_LOGOS = {
     }
     window.__setMobileTab = setMobileTab;
     tabbar.querySelectorAll("button[data-mtab]").forEach((b) =>
-      b.addEventListener("click", () => setMobileTab(b.getAttribute("data-mtab"))));
+      b.addEventListener("click", () => {
+        const t = b.getAttribute("data-mtab");
+        if (t === "ranking") { setView("ranking"); setMobileTab("ranking"); return; }
+        if (S.view === "ranking") setView("trade");
+        setMobileTab(t);
+      }));
+    Bus.on("viewChanged", (v) => { if (v === "ranking") setMobileTab("ranking"); });
 
     /* ---- ハンバーガードロワー ---- */
     const drawer = $("drawer"), backdrop = $("drawerBackdrop");
@@ -14588,7 +14603,12 @@ window.COIN_LOGOS = {
     if ($("drawerClose")) $("drawerClose").addEventListener("click", closeDrawer);
     if (backdrop) backdrop.addEventListener("click", closeDrawer);
     if (drawer) drawer.querySelectorAll("button[data-dview]").forEach((b) =>
-      b.addEventListener("click", () => { setView(b.getAttribute("data-dview")); setMobileTab("trade"); closeDrawer(); }));
+      b.addEventListener("click", () => {
+        const dv = b.getAttribute("data-dview");
+        setView(dv);
+        setMobileTab(dv === "ranking" ? "ranking" : "trade");
+        closeDrawer();
+      }));
     Bus.on("viewChanged", (v) => {
       if (!drawer) return;
       drawer.querySelectorAll("button[data-dview]").forEach((b) =>
