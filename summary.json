@@ -2,7 +2,7 @@
  "generated_from": {
   "whale_snapshot": "fast/snapshot_2026-12-03T10-45-16Z.json",
   "whale_prev_snapshot": "fast/snapshot_2026-12-03T10-34-59Z.json",
-  "liq_snapshot": "snapshot_2026-12-03T10-42-15Z.json"
+  "liq_snapshot": "snapshot_2026-12-03T10-47-15Z.json"
  },
  "whale_meta": {
   "taken_at_utc": "2026-12-03T10:45:16.789347+00:00",
@@ -14,7 +14,7 @@
   "full_sample_size": 916
  },
  "liq_meta": {
-  "collected_at_utc": "2026-12-03T10:42:15.504584+00:00",
+  "collected_at_utc": "2026-12-03T10:47:15.805013+00:00",
   "addresses_polled": 665,
   "watchlist_count": 665,
   "range_pct": 15.0,
@@ -70,9 +70,9 @@
     }
    },
    "liq": {
-    "mark_px": 53042.0,
-    "long_within_usd": 200893079.02,
-    "short_within_usd": 86958325.03,
+    "mark_px": 53050.0,
+    "long_within_usd": 219863012.53,
+    "short_within_usd": 82489764.05,
     "long_beyond_usd": 392593994.02,
     "short_beyond_usd": 690309498.16,
     "positions_found": 1351,
@@ -80,222 +80,228 @@
      {
       "from_pct": -6,
       "to_pct": -5,
-      "price_from": 49859.48,
-      "price_to": 50389.9,
-      "usd": 47215969.64
+      "price_from": 49867.0,
+      "price_to": 50397.5,
+      "usd": 47628960.29
+     },
+     {
+      "from_pct": -3,
+      "to_pct": -2,
+      "price_from": 51458.5,
+      "price_to": 51989.0,
+      "usd": 30388455.84
      },
      {
       "from_pct": -13,
       "to_pct": -12,
-      "price_from": 46146.54,
-      "price_to": 46676.96,
-      "usd": 20831581.02
-     },
-     {
-      "from_pct": -11,
-      "to_pct": -10,
-      "price_from": 47207.38,
-      "price_to": 47737.8,
-      "usd": 19256374.21
+      "price_from": 46153.5,
+      "price_to": 46684.0,
+      "usd": 20499328.11
      }
     ],
     "top_short_clusters": [
      {
       "from_pct": 5,
       "to_pct": 6,
-      "price_from": 55694.1,
-      "price_to": 56224.52,
-      "usd": 21397096.95
+      "price_from": 55702.5,
+      "price_to": 56233.0,
+      "usd": 21433614.41
      },
      {
       "from_pct": 12,
       "to_pct": 13,
-      "price_from": 59407.04,
-      "price_to": 59937.46,
-      "usd": 16516877.34
+      "price_from": 59416.0,
+      "price_to": 59946.5,
+      "usd": 18047236.92
      },
      {
       "from_pct": 7,
       "to_pct": 8,
-      "price_from": 56754.94,
-      "price_to": 57285.36,
-      "usd": 10697245.38
+      "price_from": 56763.5,
+      "price_to": 57294.0,
+      "usd": 9846551.38
      }
     ],
     "buckets": [
      {
       "from_pct": -15,
       "to_pct": -14,
-      "long_usd": 18916948.85,
+      "long_usd": 18141716.83,
       "short_usd": 0.0
      },
      {
       "from_pct": -14,
       "to_pct": -13,
-      "long_usd": 1960400.5,
+      "long_usd": 2767531.08,
       "short_usd": 0.0
      },
      {
       "from_pct": -13,
       "to_pct": -12,
-      "long_usd": 20831581.02,
+      "long_usd": 20499328.11,
       "short_usd": 0.0
      },
      {
       "from_pct": -12,
       "to_pct": -11,
-      "long_usd": 6371968.58,
+      "long_usd": 10656021.7,
       "short_usd": 0.0
      },
      {
       "from_pct": -11,
       "to_pct": -10,
-      "long_usd": 19256374.21,
+      "long_usd": 15029029.64,
       "short_usd": 0.0
      },
      {
       "from_pct": -10,
       "to_pct": -9,
-      "long_usd": 5143919.7,
+      "long_usd": 7020351.19,
       "short_usd": 0.0
      },
      {
       "from_pct": -9,
       "to_pct": -8,
-      "long_usd": 13219367.56,
+      "long_usd": 11367811.22,
       "short_usd": 0.0
      },
      {
       "from_pct": -8,
       "to_pct": -7,
-      "long_usd": 13073757.62,
+      "long_usd": 7794223.84,
       "short_usd": 0.0
      },
      {
       "from_pct": -7,
       "to_pct": -6,
-      "long_usd": 13552306.48,
+      "long_usd": 19069607.19,
       "short_usd": 0.0
      },
      {
       "from_pct": -6,
       "to_pct": -5,
-      "long_usd": 47215969.64,
+      "long_usd": 47628960.29,
       "short_usd": 0.0
      },
      {
       "from_pct": -5,
       "to_pct": -4,
-      "long_usd": 4079164.16,
+      "long_usd": 4336113.15,
       "short_usd": 0.0
      },
      {
       "from_pct": -4,
       "to_pct": -3,
-      "long_usd": 14586281.75,
+      "long_usd": 13937623.75,
       "short_usd": 0.0
      },
      {
       "from_pct": -3,
       "to_pct": -2,
-      "long_usd": 10590119.86,
+      "long_usd": 30388455.84,
       "short_usd": 0.0
      },
      {
       "from_pct": -2,
       "to_pct": -1,
-      "long_usd": 8981131.49,
+      "long_usd": 8438632.8,
       "short_usd": 0.0
      },
      {
       "from_pct": -1,
       "to_pct": 0,
-      "long_usd": 3113787.6,
+      "long_usd": 2787605.9,
       "short_usd": 0.0
+     },
+     {
+      "from_pct": 0,
+      "to_pct": 1,
+      "long_usd": 0.0,
+      "short_usd": 60147.6
      },
      {
       "from_pct": 1,
       "to_pct": 2,
       "long_usd": 0.0,
-      "short_usd": 314280.46
+      "short_usd": 1761832.61
      },
      {
       "from_pct": 2,
       "to_pct": 3,
       "long_usd": 0.0,
-      "short_usd": 2815251.22
+      "short_usd": 511611.69
      },
      {
       "from_pct": 3,
       "to_pct": 4,
       "long_usd": 0.0,
-      "short_usd": 7954127.32
+      "short_usd": 5955530.28
      },
      {
       "from_pct": 4,
       "to_pct": 5,
       "long_usd": 0.0,
-      "short_usd": 1702215.97
+      "short_usd": 3264907.84
      },
      {
       "from_pct": 5,
       "to_pct": 6,
       "long_usd": 0.0,
-      "short_usd": 21397096.95
+      "short_usd": 21433614.41
      },
      {
       "from_pct": 6,
       "to_pct": 7,
       "long_usd": 0.0,
-      "short_usd": 2346709.51
+      "short_usd": 3308020.72
      },
      {
       "from_pct": 7,
       "to_pct": 8,
       "long_usd": 0.0,
-      "short_usd": 10697245.38
+      "short_usd": 9846551.38
      },
      {
       "from_pct": 8,
       "to_pct": 9,
       "long_usd": 0.0,
-      "short_usd": 4725092.08
+      "short_usd": 2091794.01
      },
      {
       "from_pct": 9,
       "to_pct": 10,
       "long_usd": 0.0,
-      "short_usd": 6340336.09
+      "short_usd": 6358150.89
      },
      {
       "from_pct": 10,
       "to_pct": 11,
       "long_usd": 0.0,
-      "short_usd": 5582398.74
+      "short_usd": 5593225.2
      },
      {
       "from_pct": 11,
       "to_pct": 12,
       "long_usd": 0.0,
-      "short_usd": 1208859.31
+      "short_usd": 679492.66
      },
      {
       "from_pct": 12,
       "to_pct": 13,
       "long_usd": 0.0,
-      "short_usd": 16516877.34
+      "short_usd": 18047236.92
      },
      {
       "from_pct": 13,
       "to_pct": 14,
       "long_usd": 0.0,
-      "short_usd": 4731599.53
+      "short_usd": 2948188.72
      },
      {
       "from_pct": 14,
       "to_pct": 15,
       "long_usd": 0.0,
-      "short_usd": 626235.14
+      "short_usd": 629459.1
      }
     ]
    }
@@ -342,202 +348,214 @@
     }
    },
    "liq": {
-    "mark_px": 1526.9,
-    "long_within_usd": 93297202.43,
-    "short_within_usd": 31174392.28,
+    "mark_px": 1529.5,
+    "long_within_usd": 93742435.44,
+    "short_within_usd": 31027843.11,
     "long_beyond_usd": 383384487.51,
     "short_beyond_usd": 406691429.3,
     "positions_found": 662,
     "top_long_clusters": [
      {
-      "from_pct": -9,
-      "to_pct": -8,
-      "price_from": 1389.479,
-      "price_to": 1404.748,
-      "usd": 21884224.48
-     },
-     {
       "from_pct": -3,
       "to_pct": -2,
-      "price_from": 1481.093,
-      "price_to": 1496.362,
-      "usd": 19901836.65
+      "price_from": 1483.615,
+      "price_to": 1498.91,
+      "usd": 20381208.79
      },
      {
-      "from_pct": -7,
-      "to_pct": -6,
-      "price_from": 1420.017,
-      "price_to": 1435.286,
-      "usd": 15576219.69
+      "from_pct": -10,
+      "to_pct": -9,
+      "price_from": 1376.55,
+      "price_to": 1391.845,
+      "usd": 13020985.21
+     },
+     {
+      "from_pct": -8,
+      "to_pct": -7,
+      "price_from": 1407.14,
+      "price_to": 1422.435,
+      "usd": 11891967.2
      }
     ],
     "top_short_clusters": [
      {
       "from_pct": 7,
       "to_pct": 8,
-      "price_from": 1633.783,
-      "price_to": 1649.052,
-      "usd": 9272622.69
-     },
-     {
-      "from_pct": 14,
-      "to_pct": 15,
-      "price_from": 1740.666,
-      "price_to": 1755.935,
-      "usd": 6980093.95
+      "price_from": 1636.565,
+      "price_to": 1651.86,
+      "usd": 9237422.96
      },
      {
       "from_pct": 6,
       "to_pct": 7,
-      "price_from": 1618.514,
-      "price_to": 1633.783,
-      "usd": 5383249.6
+      "price_from": 1621.27,
+      "price_to": 1636.565,
+      "usd": 5396295.8
+     },
+     {
+      "from_pct": 14,
+      "to_pct": 15,
+      "price_from": 1743.63,
+      "price_to": 1758.925,
+      "usd": 4329621.58
      }
     ],
     "buckets": [
      {
       "from_pct": -15,
       "to_pct": -14,
-      "long_usd": 137353.0,
+      "long_usd": 57984.8,
       "short_usd": 0.0
      },
      {
       "from_pct": -14,
       "to_pct": -13,
-      "long_usd": 4799841.41,
+      "long_usd": 4995160.33,
       "short_usd": 0.0
      },
      {
       "from_pct": -13,
       "to_pct": -12,
-      "long_usd": 103647.0,
+      "long_usd": 4799.01,
       "short_usd": 0.0
      },
      {
       "from_pct": -12,
       "to_pct": -11,
-      "long_usd": 5300384.49,
+      "long_usd": 5303804.35,
       "short_usd": 0.0
      },
      {
       "from_pct": -11,
       "to_pct": -10,
-      "long_usd": 886360.84,
+      "long_usd": 887580.31,
       "short_usd": 0.0
      },
      {
       "from_pct": -10,
       "to_pct": -9,
-      "long_usd": 500005.85,
+      "long_usd": 13020985.21,
       "short_usd": 0.0
      },
      {
       "from_pct": -9,
       "to_pct": -8,
-      "long_usd": 21884224.48,
+      "long_usd": 9859356.5,
       "short_usd": 0.0
      },
      {
       "from_pct": -8,
       "to_pct": -7,
-      "long_usd": 12836778.94,
+      "long_usd": 11891967.2,
       "short_usd": 0.0
      },
      {
       "from_pct": -7,
       "to_pct": -6,
-      "long_usd": 15576219.69,
+      "long_usd": 5657335.09,
       "short_usd": 0.0
      },
      {
       "from_pct": -6,
       "to_pct": -5,
-      "long_usd": 896333.22,
+      "long_usd": 11360561.52,
       "short_usd": 0.0
      },
      {
       "from_pct": -5,
       "to_pct": -4,
-      "long_usd": 8197815.82,
+      "long_usd": 8371165.75,
       "short_usd": 0.0
      },
      {
       "from_pct": -4,
       "to_pct": -3,
-      "long_usd": 675640.18,
+      "long_usd": 1643711.23,
       "short_usd": 0.0
      },
      {
       "from_pct": -3,
       "to_pct": -2,
-      "long_usd": 19901836.65,
+      "long_usd": 20381208.79,
       "short_usd": 0.0
      },
      {
       "from_pct": -2,
       "to_pct": -1,
-      "long_usd": 1600760.88,
+      "long_usd": 306815.34,
       "short_usd": 0.0
+     },
+     {
+      "from_pct": 2,
+      "to_pct": 3,
+      "long_usd": 0.0,
+      "short_usd": 21775.08
      },
      {
       "from_pct": 3,
       "to_pct": 4,
       "long_usd": 0.0,
-      "short_usd": 232430.82
+      "short_usd": 30616.0
+     },
+     {
+      "from_pct": 4,
+      "to_pct": 5,
+      "long_usd": 0.0,
+      "short_usd": 78246.11
      },
      {
       "from_pct": 5,
       "to_pct": 6,
       "long_usd": 0.0,
-      "short_usd": 2429384.51
+      "short_usd": 2355650.36
      },
      {
       "from_pct": 6,
       "to_pct": 7,
       "long_usd": 0.0,
-      "short_usd": 5383249.6
+      "short_usd": 5396295.8
      },
      {
       "from_pct": 7,
       "to_pct": 8,
       "long_usd": 0.0,
-      "short_usd": 9272622.69
+      "short_usd": 9237422.96
      },
      {
       "from_pct": 8,
       "to_pct": 9,
       "long_usd": 0.0,
-      "short_usd": 2754723.83
+      "short_usd": 2784577.99
      },
      {
       "from_pct": 9,
       "to_pct": 10,
       "long_usd": 0.0,
-      "short_usd": 1342034.04
+      "short_usd": 1749290.18
      },
      {
       "from_pct": 10,
       "to_pct": 11,
       "long_usd": 0.0,
-      "short_usd": 911394.81
+      "short_usd": 506738.33
      },
      {
       "from_pct": 11,
       "to_pct": 12,
       "long_usd": 0.0,
-      "short_usd": 1210529.54
+      "short_usd": 1211836.12
      },
      {
       "from_pct": 13,
       "to_pct": 14,
       "long_usd": 0.0,
-      "short_usd": 657928.49
+      "short_usd": 3325772.6
      },
      {
       "from_pct": 14,
       "to_pct": 15,
       "long_usd": 0.0,
-      "short_usd": 6980093.95
+      "short_usd": 4329621.58
      }
     ]
    }
@@ -566,9 +584,9 @@
     }
    },
    "liq": {
-    "mark_px": 715.9,
-    "long_within_usd": 24475170.6,
-    "short_within_usd": 1973755.22,
+    "mark_px": 716.7,
+    "long_within_usd": 24346497.85,
+    "short_within_usd": 1976794.88,
     "long_beyond_usd": 61888804.56,
     "short_beyond_usd": 99935812.26,
     "positions_found": 507,
@@ -576,156 +594,162 @@
      {
       "from_pct": -11,
       "to_pct": -10,
-      "price_from": 637.151,
-      "price_to": 644.31,
-      "usd": 9634543.2
+      "price_from": 637.863,
+      "price_to": 645.03,
+      "usd": 9692844.91
      },
      {
       "from_pct": -10,
       "to_pct": -9,
-      "price_from": 644.31,
-      "price_to": 651.469,
-      "usd": 4576158.67
+      "price_from": 645.03,
+      "price_to": 652.197,
+      "usd": 5771559.12
      },
      {
-      "from_pct": -8,
-      "to_pct": -7,
-      "price_from": 658.628,
-      "price_to": 665.787,
-      "usd": 1668032.22
+      "from_pct": -6,
+      "to_pct": -5,
+      "price_from": 673.698,
+      "price_to": 680.865,
+      "usd": 1984759.77
      }
     ],
     "top_short_clusters": [
      {
+      "from_pct": 12,
+      "to_pct": 13,
+      "price_from": 802.704,
+      "price_to": 809.871,
+      "usd": 777706.41
+     },
+     {
       "from_pct": 13,
       "to_pct": 14,
-      "price_from": 808.967,
-      "price_to": 816.126,
-      "usd": 1553496.67
+      "price_from": 809.871,
+      "price_to": 817.038,
+      "usd": 777349.54
      },
      {
       "from_pct": 14,
       "to_pct": 15,
-      "price_from": 816.126,
-      "price_to": 823.285,
-      "usd": 213589.73
-     },
-     {
-      "from_pct": 6,
-      "to_pct": 7,
-      "price_from": 758.854,
-      "price_to": 766.013,
-      "usd": 163344.41
+      "price_from": 817.038,
+      "price_to": 824.205,
+      "usd": 214319.85
      }
     ],
     "buckets": [
      {
       "from_pct": -15,
       "to_pct": -14,
-      "long_usd": 1053597.93,
+      "long_usd": 1058243.4,
       "short_usd": 0.0
      },
      {
       "from_pct": -14,
       "to_pct": -13,
-      "long_usd": 1576014.0,
+      "long_usd": 1615606.74,
       "short_usd": 0.0
      },
      {
       "from_pct": -13,
       "to_pct": -12,
-      "long_usd": 118872.12,
+      "long_usd": 668653.94,
       "short_usd": 0.0
      },
      {
       "from_pct": -12,
       "to_pct": -11,
-      "long_usd": 765646.03,
+      "long_usd": 215934.0,
       "short_usd": 0.0
      },
      {
       "from_pct": -11,
       "to_pct": -10,
-      "long_usd": 9634543.2,
+      "long_usd": 9692844.91,
       "short_usd": 0.0
      },
      {
       "from_pct": -10,
       "to_pct": -9,
-      "long_usd": 4576158.67,
+      "long_usd": 5771559.12,
       "short_usd": 0.0
      },
      {
       "from_pct": -9,
       "to_pct": -8,
-      "long_usd": 1642729.57,
+      "long_usd": 201399.35,
       "short_usd": 0.0
      },
      {
       "from_pct": -8,
       "to_pct": -7,
-      "long_usd": 1668032.22,
+      "long_usd": 1718027.22,
       "short_usd": 0.0
      },
      {
       "from_pct": -7,
       "to_pct": -6,
-      "long_usd": 606302.52,
+      "long_usd": 560659.07,
       "short_usd": 0.0
      },
      {
       "from_pct": -6,
       "to_pct": -5,
-      "long_usd": 1571146.44,
+      "long_usd": 1984759.77,
       "short_usd": 0.0
      },
      {
       "from_pct": -5,
       "to_pct": -4,
-      "long_usd": 1252474.07,
+      "long_usd": 849124.27,
       "short_usd": 0.0
      },
      {
       "from_pct": -4,
       "to_pct": -3,
-      "long_usd": 9653.83,
+      "long_usd": 9686.05,
       "short_usd": 0.0
      },
      {
       "from_pct": 4,
       "to_pct": 5,
       "long_usd": 0.0,
-      "short_usd": 16844.22
+      "short_usd": 16909.95
      },
      {
       "from_pct": 5,
       "to_pct": 6,
       "long_usd": 0.0,
-      "short_usd": 4176.79
+      "short_usd": 4301.84
      },
      {
       "from_pct": 6,
       "to_pct": 7,
       "long_usd": 0.0,
-      "short_usd": 163344.41
+      "short_usd": 163830.09
+     },
+     {
+      "from_pct": 11,
+      "to_pct": 12,
+      "long_usd": 0.0,
+      "short_usd": 22377.2
      },
      {
       "from_pct": 12,
       "to_pct": 13,
       "long_usd": 0.0,
-      "short_usd": 22303.4
+      "short_usd": 777706.41
      },
      {
       "from_pct": 13,
       "to_pct": 14,
       "long_usd": 0.0,
-      "short_usd": 1553496.67
+      "short_usd": 777349.54
      },
      {
       "from_pct": 14,
       "to_pct": 15,
       "long_usd": 0.0,
-      "short_usd": 213589.73
+      "short_usd": 214319.85
      }
     ]
    }
@@ -766,9 +790,9 @@
     }
    },
    "liq": {
-    "mark_px": 60.078,
-    "long_within_usd": 158525396.17,
-    "short_within_usd": 13670195.2,
+    "mark_px": 60.1045,
+    "long_within_usd": 159213631.31,
+    "short_within_usd": 14085735.31,
     "long_beyond_usd": 258499821.75,
     "short_beyond_usd": 363506733.74,
     "positions_found": 978,
@@ -776,156 +800,156 @@
      {
       "from_pct": -8,
       "to_pct": -7,
-      "price_from": 55.2718,
-      "price_to": 55.8725,
-      "usd": 87920631.27
+      "price_from": 55.2961,
+      "price_to": 55.8972,
+      "usd": 88382903.15
      },
      {
       "from_pct": -9,
       "to_pct": -8,
-      "price_from": 54.671,
-      "price_to": 55.2718,
-      "usd": 28974535.06
+      "price_from": 54.6951,
+      "price_to": 55.2961,
+      "usd": 29100914.55
      },
      {
       "from_pct": -7,
       "to_pct": -6,
-      "price_from": 55.8725,
-      "price_to": 56.4733,
-      "usd": 17347529.52
+      "price_from": 55.8972,
+      "price_to": 56.4982,
+      "usd": 18042308.53
      }
     ],
     "top_short_clusters": [
      {
-      "from_pct": 10,
-      "to_pct": 11,
-      "price_from": 66.0858,
-      "price_to": 66.6866,
-      "usd": 12862769.85
+      "from_pct": 11,
+      "to_pct": 12,
+      "price_from": 66.716,
+      "price_to": 67.317,
+      "usd": 13290886.42
      },
      {
       "from_pct": 13,
       "to_pct": 14,
-      "price_from": 67.8881,
-      "price_to": 68.4889,
-      "usd": 436281.0
+      "price_from": 67.9181,
+      "price_to": 68.5191,
+      "usd": 438462.41
      },
      {
-      "from_pct": 11,
-      "to_pct": 12,
-      "price_from": 66.6866,
-      "price_to": 67.2874,
-      "usd": 360222.0
+      "from_pct": 14,
+      "to_pct": 15,
+      "price_from": 68.5191,
+      "price_to": 69.1202,
+      "usd": 345403.59
      }
     ],
     "buckets": [
      {
       "from_pct": -15,
       "to_pct": -14,
-      "long_usd": 181250.6,
+      "long_usd": 137020.07,
       "short_usd": 0.0
      },
      {
       "from_pct": -14,
       "to_pct": -13,
-      "long_usd": 3383526.79,
+      "long_usd": 3352675.05,
       "short_usd": 0.0
      },
      {
       "from_pct": -13,
       "to_pct": -12,
-      "long_usd": 173690.96,
+      "long_usd": 4146876.53,
       "short_usd": 0.0
      },
      {
       "from_pct": -12,
       "to_pct": -11,
-      "long_usd": 7855108.68,
+      "long_usd": 3972395.82,
       "short_usd": 0.0
      },
      {
       "from_pct": -11,
       "to_pct": -10,
-      "long_usd": 1249838.6,
+      "long_usd": 1194627.6,
       "short_usd": 0.0
      },
      {
       "from_pct": -10,
       "to_pct": -9,
-      "long_usd": 125000.72,
+      "long_usd": 125532.21,
       "short_usd": 0.0
      },
      {
       "from_pct": -9,
       "to_pct": -8,
-      "long_usd": 28974535.06,
+      "long_usd": 29100914.55,
       "short_usd": 0.0
      },
      {
       "from_pct": -8,
       "to_pct": -7,
-      "long_usd": 87920631.27,
+      "long_usd": 88382903.15,
       "short_usd": 0.0
      },
      {
       "from_pct": -7,
       "to_pct": -6,
-      "long_usd": 17347529.52,
+      "long_usd": 18042308.53,
       "short_usd": 0.0
      },
      {
       "from_pct": -6,
       "to_pct": -5,
-      "long_usd": 767925.24,
+      "long_usd": 175128.63,
       "short_usd": 0.0
      },
      {
       "from_pct": -5,
       "to_pct": -4,
-      "long_usd": 2328942.3,
+      "long_usd": 2335996.25,
       "short_usd": 0.0
      },
      {
       "from_pct": -4,
       "to_pct": -3,
-      "long_usd": 5450127.3,
+      "long_usd": 5957649.45,
       "short_usd": 0.0
      },
      {
       "from_pct": -3,
       "to_pct": -2,
-      "long_usd": 2767289.13,
+      "long_usd": 2289603.48,
       "short_usd": 0.0
      },
      {
       "from_pct": 4,
       "to_pct": 5,
       "long_usd": 0.0,
-      "short_usd": 4540.23
+      "short_usd": 4560.87
      },
      {
       "from_pct": 8,
       "to_pct": 9,
       "long_usd": 0.0,
-      "short_usd": 6382.11
-     },
-     {
-      "from_pct": 10,
-      "to_pct": 11,
-      "long_usd": 0.0,
-      "short_usd": 12862769.85
+      "short_usd": 6422.02
      },
      {
       "from_pct": 11,
       "to_pct": 12,
       "long_usd": 0.0,
-      "short_usd": 360222.0
+      "short_usd": 13290886.42
      },
      {
       "from_pct": 13,
       "to_pct": 14,
       "long_usd": 0.0,
-      "short_usd": 436281.0
+      "short_usd": 438462.41
+     },
+     {
+      "from_pct": 14,
+      "to_pct": 15,
+      "long_usd": 0.0,
+      "short_usd": 345403.59
      }
     ]
    }
@@ -7736,10 +7760,10 @@
  "market": {
   "BTC": {
    "hl": {
-    "oi_usd": 2190171918.84,
-    "funding": -3.5686e-06,
+    "oi_usd": 2184226794.78,
+    "funding": -5.0297e-06,
     "funding_interval_h": 1,
-    "mark_px": 53133.0
+    "mark_px": 52980.0
    },
    "cex": {
     "okx": {
@@ -7767,14 +7791,14 @@
      "ts_ms": 1796293957366
     }
    },
-   "total_oi_usd": 6918238529.38
+   "total_oi_usd": 6912293405.32
   },
   "ETH": {
    "hl": {
-    "oi_usd": 1220608777.31,
+    "oi_usd": 1215225871.98,
     "funding": 1.25e-05,
     "funding_interval_h": 1,
-    "mark_px": 1529.4
+    "mark_px": 1524.5
    },
    "cex": {
     "okx": {
@@ -7802,63 +7826,63 @@
      "ts_ms": 1796293957366
     }
    },
-   "total_oi_usd": 3630478354.62
+   "total_oi_usd": 3625095449.29
   },
   "HYPE": {
    "hl": {
-    "oi_usd": 1145871500.51,
-    "funding": 8.16248e-05,
+    "oi_usd": 1142237981.24,
+    "funding": 7.33325e-05,
     "funding_interval_h": 1,
-    "mark_px": 60.305
+    "mark_px": 60.1022
    },
    "cex": {},
-   "total_oi_usd": 1145871500.51
+   "total_oi_usd": 1142237981.24
   },
   "ZEC": {
    "hl": {
-    "oi_usd": 274736033.66,
+    "oi_usd": 273554511.8,
     "funding": 1.25e-05,
     "funding_interval_h": 1,
-    "mark_px": 719.08
+    "mark_px": 716.63
    },
    "cex": {},
-   "total_oi_usd": 274736033.66
+   "total_oi_usd": 273554511.8
   },
   "SOL": {
    "hl": {
-    "oi_usd": 295935911.25,
-    "funding": -1.15588e-05,
+    "oi_usd": 294205807.5,
+    "funding": -1.15147e-05,
     "funding_interval_h": 1,
-    "mark_px": 64.995
+    "mark_px": 64.761
    },
    "cex": {},
-   "total_oi_usd": 295935911.25
+   "total_oi_usd": 294205807.5
   }
  },
  "liq_flow": {
   "1h": {
-   "total_usd": 8730501.8,
-   "long_usd": 5779650.39,
-   "short_usd": 2950851.41,
-   "count": 2254
+   "total_usd": 5418490.53,
+   "long_usd": 2621583.07,
+   "short_usd": 2796907.46,
+   "count": 1336
   },
   "4h": {
-   "total_usd": 35664321.84,
-   "long_usd": 29596099.76,
-   "short_usd": 6068222.08,
-   "count": 9018
+   "total_usd": 36522079.66,
+   "long_usd": 30354453.54,
+   "short_usd": 6167626.12,
+   "count": 9280
   },
   "12h": {
-   "total_usd": 68736410.24,
-   "long_usd": 54871700.83,
-   "short_usd": 13864709.41,
-   "count": 17509
+   "total_usd": 69697005.9,
+   "long_usd": 55741790.52,
+   "short_usd": 13955215.38,
+   "count": 17801
   },
   "24h": {
-   "total_usd": 83615299.57,
-   "long_usd": 62283001.2,
-   "short_usd": 21332298.37,
-   "count": 23758
+   "total_usd": 84573045.73,
+   "long_usd": 63141818.26,
+   "short_usd": 21431227.47,
+   "count": 24035
   }
  },
  "liq_heat": {
