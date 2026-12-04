@@ -1638,22 +1638,20 @@
     <p class="muted" style="font-size:11px; margin-top:6px; line-height:1.6;" data-i18n="dv.heatNote">自前で実測した清算クラスターの時系列です（横=時刻 / 縦=価格、色の濃さ=清算想定額）。モデル推計ではなく、観測アドレス集合の実測値（下限値）です。</p>
   </div>
 
-  <div class="sf-panel" id="dhSonarPanel">
+  <div class="sf-panel" id="dhSonarPanel" data-dcat="monitor">
     <div class="sf-head"><span class="sf-tag">LIQ-SONAR</span><span class="sf-title" data-i18n="dh.clusterTitle">清算クラスター（価格帯 1% 刻み・±15%）</span></div>
     <div class="sf-sonar-wrap"><canvas id="dhSonar"></canvas></div>
     <div class="sf-top-lines" id="dhSonarTop"></div>
     <p class="muted" style="font-size:11.5px; line-height:1.6; margin-top:8px;" data-i18n="dh.clusterNote">下のロング清算＝価格が下がった時に強制決済（売り）されうる額／上のショート清算＝価格が上がった時に強制決済（買い）されうる額。中央が現在価格です。</p>
-    <div class="cluster" id="dhCluster" style="margin-top:8px;"><p class="muted" data-i18n="common.loading">読み込み中…</p></div>
   </div>
 
-  <div class="sf-grid">
+  <div class="sf-grid" data-dcat="monitor">
     <div class="sf-panel" id="dhOrbitPanel">
       <div class="sf-head"><span class="sf-tag">WHALE ORBIT</span><span class="sf-title" data-i18n="dh.lsTitle">クジラ ロング／ショート（銘柄別）</span></div>
       <div class="sf-orbit-wrap"><canvas id="dhOrbit"></canvas>
         <div class="sf-orbit-center"><div class="sf-orbit-pct dh-num" id="dhOrbitPct">—</div><div class="sf-orbit-lab">LONG</div></div>
       </div>
       <div id="dhOrbitLegend"></div>
-      <div id="dhLsTable" style="margin-top:10px;"><p class="muted" data-i18n="common.loading">読み込み中…</p></div>
     </div>
     <div class="sf-panel" id="dhLogPanel">
       <div class="sf-head"><span class="sf-tag">EVENT LOG</span><span class="sf-title" data-i18n="dh.moversTitle">クジラの大きな動き（前回スナップショット比 ±$500k 以上）</span></div>
@@ -1662,7 +1660,7 @@
     </div>
   </div>
 
-  <div class="sf-panel">
+  <div class="sf-panel" id="dhSparkPanel" data-dcat="ls">
     <div class="sf-head"><span class="sf-tag">TELEMETRY</span><span class="sf-title" data-i18n="dh.sparkTitle">L/S 比率の推移（この端末で記録）</span></div>
     <div id="dhSpark"><p class="muted" data-i18n="dh.sparkEmpty">記録が貯まると、ここに推移グラフが出ます。</p></div>
   </div>
@@ -14632,6 +14630,32 @@ window.COIN_LOGOS = {
     if (!root) return;
     let summary = null;
     let dhCoin = "BTC";
+    /* ===== データビュー項目分け（カテゴリタブ） =====
+     * パネルは data-dcat 属性でカテゴリに属し、選択中カテゴリだけを表示する。
+     * 銘柄セレクタ（dhCoins）はカテゴリの上にあり全カテゴリへ適用される。 */
+    const DCATS = ["metrics", "map", "heat", "liqflow", "ls", "funding", "oi", "monitor"];
+    let dcat = "metrics";
+    try {
+      const savedCat = localStorage.getItem("hiraki-dcat");
+      if (DCATS.indexOf(savedCat) >= 0) dcat = savedCat;
+    } catch (e) { /* 保存不可でも既定カテゴリで続行 */ }
+    function applyDCat() {
+      root.querySelectorAll("[data-dcat]").forEach((el) => {
+        el.style.display = el.getAttribute("data-dcat") === dcat ? "" : "none";
+      });
+      root.querySelectorAll("[data-dcat-btn]").forEach((b) =>
+        b.classList.toggle("active", b.getAttribute("data-dcat-btn") === dcat));
+      // 表示されたキャンバスは寸法が変わるため再描画する（非表示時は fitCanvas が弾く）
+      if (dcat === "map") drawMap();
+      if (dcat === "heat") drawHeat();
+      if (dcat === "monitor") syncDeck();
+    }
+    root.querySelectorAll("[data-dcat-btn]").forEach((b) =>
+      b.addEventListener("click", () => {
+        dcat = b.getAttribute("data-dcat-btn");
+        try { localStorage.setItem("hiraki-dcat", dcat); } catch (e) { /* 保存不可でも切替は続行 */ }
+        applyDCat();
+      }));
     const LS_KEY = "hiraki-ls-history";
     const fmtSigned = (v) => (Number(v) < 0 ? "−" : "+") + fmtUsd(Math.abs(Number(v) || 0));
 
@@ -14828,9 +14852,9 @@ window.COIN_LOGOS = {
     }
     Bus.on("viewChanged", syncDeck);
     document.addEventListener("visibilitychange", syncDeck);
-    window.addEventListener("resize", () => { drawHeat(); if (RM) { drawSonar(null); drawOrbit(null); } });
+    window.addEventListener("resize", () => { drawHeat(); drawMap(); if (RM) { drawSonar(null); drawOrbit(null); } });
     if (window.MutationObserver) {
-      new MutationObserver(() => { themeColors(); drawHeat(); if (RM || !deckRaf) { drawSonar(null); drawOrbit(null); } })
+      new MutationObserver(() => { themeColors(); drawHeat(); drawMap(); if (RM || !deckRaf) { drawSonar(null); drawOrbit(null); } })
         .observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     }
     const coinList = () => (summary ? Object.keys(summary.coins || {}) : []);
@@ -14919,35 +14943,185 @@ window.COIN_LOGOS = {
         t("dh.topLong", { from: pct(tl.from_pct), to: pct(tl.to_pct), usd: fmtUsd(tl.usd) }) + "</span></div>";
       el.innerHTML = html;
     }
-    function renderCluster() {
-      const el = $("dhCluster");
+    function updateSonarData() {
+      // 旧バーグラフ（#dhCluster）は清算マップに置き換えて廃止。ソナー用の
+      // データ供給だけをここに残す（1% 帯 buckets は従来通り summary の liq から）。
       const d = summary.coins[dhCoin];
       if (!d || !d.liq || !Array.isArray(d.liq.buckets) || !d.liq.buckets.length) {
-        el.innerHTML = '<p class="muted">' + t("dh.clusterNone") + "</p>";
         sonarData = null;
         return;
       }
-      const buckets = d.liq.buckets.slice().sort((a, b) => b.from_pct - a.from_pct);
       let max = 1;
-      buckets.forEach((b) => { max = Math.max(max, b.long_usd || 0, b.short_usd || 0); });
+      d.liq.buckets.forEach((b) => { max = Math.max(max, b.long_usd || 0, b.short_usd || 0); });
       sonarData = { buckets: d.liq.buckets, max, mark: d.liq.mark_px };
-      const mark = d.liq.mark_px;
-      let html = "", nowIn = false;
-      for (const b of buckets) {
-        if (!nowIn && b.to_pct <= 0) {
-          html += '<div class="cluster-now"><span class="cb-tag" style="text-align:right;">' + t("dh.now") + "</span>" +
-            '<span class="cb-px dh-num">' + fmtPx(mark) + '</span><span class="cb-tag">' + dhCoin + '</span></div>';
-          nowIn = true;
-        }
-        const lw = ((b.long_usd || 0) / max) * 100, sw = ((b.short_usd || 0) / max) * 100;
-        const midPx = mark * (1 + (b.from_pct + b.to_pct) / 200);
-        html += '<div class="cluster-row">' +
-          '<span class="cb cb-l">' + (b.long_usd ? '<span class="cb-val dh-num">' + fmtUsd(b.long_usd) + '</span><span class="cb-fill-l" style="width:' + lw.toFixed(1) + '%"></span>' : "") + '</span>' +
-          '<span class="cb-px dh-num">' + (b.from_pct > 0 ? "+" : "") + b.from_pct + '% ・ ' + fmtPx(midPx) + '</span>' +
-          '<span class="cb cb-r">' + (b.short_usd ? '<span class="cb-fill-r" style="width:' + sw.toFixed(1) + '%"></span><span class="cb-val dh-num">' + fmtUsd(b.short_usd) + '</span>' : "") + '</span></div>';
-      }
-      el.innerHTML = html;
     }
+
+    /* ===== 清算マップ（0.5%帯 × レバレッジティア・CoinGlass 形式） =====
+     * 中身は HL 実測のみ: summary.liq_map の tier 帯（各建玉の実レバレッジで分類）。
+     * 上 = ショート清算 / 下 = ロング清算、積み上げ色 = ティア（10x/25x/50x/100x）。
+     * 累積ラインは形状把握用にライン側の最大値で正規化する（バーとは別スケール）。 */
+    const MAP_TIER_COLORS = ["#2dd4bf", "#a3e635", "#facc15", "#f87171"];
+    let mapData = null;   // {mark, bands, longTiers, shortTiers, longTot, shortTot}
+    let mapSel = -1;      // 選択中バンド index（-1 = 未選択）
+    let mapGeom = null;   // {padL, bandW, n} ヒットテスト用
+
+    function renderMap() {
+      const cv = $("dvMap"), msg = $("dvMapMsg"), cross = $("dvMapCross");
+      if (!cv) return;
+      const m = (summary.liq_map || {})[dhCoin];
+      if (!m || !Array.isArray(m.long_tiers) || !m.long_tiers.length) {
+        mapData = null; mapSel = -1;
+        window.__mapBands = null;
+        cv.style.display = "none";
+        if (msg) { msg.style.display = ""; msg.textContent = t("dv.mapNoData"); }
+        if (cross) cross.style.display = "none";
+        $("dvMapDetail").textContent = "";
+        return;
+      }
+      cv.style.display = "";
+      if (msg) msg.style.display = "none";
+      if (cross) cross.style.display = m.has_cross ? "" : "none";
+      const sum = (rows) => rows.map((r) => r.reduce((a, v) => a + v, 0));
+      mapData = {
+        mark: m.mark, bands: m.bands,
+        longTiers: m.long_tiers, shortTiers: m.short_tiers,
+        longTot: sum(m.long_tiers), shortTot: sum(m.short_tiers),
+      };
+      if (mapSel >= mapData.bands.length) mapSel = -1;
+      window.__mapBands = {
+        coin: dhCoin, count: mapData.bands.length,
+        long: mapData.longTot, short: mapData.shortTot,
+      };
+      updateMapDetail();
+      drawMap();
+    }
+
+    function updateMapDetail() {
+      const el = $("dvMapDetail");
+      if (!el || !mapData) return;
+      if (mapSel < 0) {
+        el.textContent = t("dv.mapTapHint");
+        return;
+      }
+      const i = mapSel, off = mapData.bands[i], step = i + 1 < mapData.bands.length
+        ? mapData.bands[i + 1] - off : 0.5;
+      const p0 = mapData.mark * (1 + off / 100), p1 = mapData.mark * (1 + (off + step) / 100);
+      const tiers = (rows) => rows[i].map((v) => fmtUsd(v)).join(" / ");
+      el.textContent = t("dv.mapDetail", {
+        range: fmtPx(p0) + "〜" + fmtPx(p1),
+        long: fmtUsd(mapData.longTot[i]), short: fmtUsd(mapData.shortTot[i]),
+      }) + "　L[" + tiers(mapData.longTiers) + "] S[" + tiers(mapData.shortTiers) + "]";
+    }
+
+    function drawMap() {
+      const cv = $("dvMap");
+      if (!cv || !mapData) return;
+      const f = fitCanvas(cv); if (!f) return;
+      const ctx = f.ctx, w = f.w, h = f.h, C = deckC || themeColors();
+      const n = mapData.bands.length;
+      ctx.clearRect(0, 0, w, h);
+      const padL = 46, padR = 8, padT = 18, padB = 18;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const midY = padT + plotH / 2, maxHalf = plotH / 2 - 6;
+      const bandW = plotW / n;
+      mapGeom = { padL, bandW, n };
+      let maxBar = 1;
+      for (let i = 0; i < n; i++) maxBar = Math.max(maxBar, mapData.longTot[i], mapData.shortTot[i]);
+      const yUp = (v) => midY - (v / maxBar) * maxHalf;
+      const yDn = (v) => midY + (v / maxBar) * maxHalf;
+      // 横グリッド＋金額ラベル（左）
+      ctx.font = "9px ui-monospace, Menlo, monospace"; ctx.textAlign = "right";
+      [0.25, 0.5, 0.75, 1].forEach((q) => {
+        const v = maxBar * q;
+        [yUp(v), yDn(v)].forEach((y) => {
+          ctx.strokeStyle = C.line; ctx.globalAlpha = 0.25;
+          ctx.beginPath(); ctx.moveTo(padL, Math.round(y) + 0.5); ctx.lineTo(padL + plotW, Math.round(y) + 0.5); ctx.stroke();
+        });
+        ctx.globalAlpha = 0.95; ctx.fillStyle = C.muted;
+        ctx.fillText(fmtUsd(v), padL - 4, yUp(v) + 3);
+      });
+      ctx.globalAlpha = 1;
+      // 選択バンドのハイライト
+      if (mapSel >= 0) {
+        ctx.fillStyle = hexA(C.accent, C.dark ? 0.13 : 0.08);
+        ctx.fillRect(padL + mapSel * bandW, padT, bandW, plotH);
+      }
+      // バー: ティア積み上げ（軸に近い側から 10x → 25x → 50x → 100x）
+      const bw = Math.max(1, bandW * 0.72);
+      for (let i = 0; i < n; i++) {
+        const x = padL + i * bandW + (bandW - bw) / 2;
+        let acc = 0;
+        for (let ti = 0; ti < 4; ti++) {
+          const v = mapData.shortTiers[i][ti];
+          if (v > 0) {
+            ctx.fillStyle = MAP_TIER_COLORS[ti];
+            ctx.fillRect(x, yUp(acc + v), bw, Math.max(1, yUp(acc) - yUp(acc + v)));
+          }
+          acc += v;
+        }
+        acc = 0;
+        for (let ti = 0; ti < 4; ti++) {
+          const v = mapData.longTiers[i][ti];
+          if (v > 0) {
+            ctx.fillStyle = MAP_TIER_COLORS[ti];
+            ctx.fillRect(x, yDn(acc), bw, Math.max(1, yDn(acc + v) - yDn(acc)));
+          }
+          acc += v;
+        }
+      }
+      // 累積ライン: ロングは現在価格から下方向へ価格が下がるほど、ショートは上方向へ上がるほど積み上がる
+      const center = mapData.bands.findIndex((o) => o >= 0);
+      const ci = center < 0 ? n : center;
+      let cumL = [], cumS = [], run = 0, maxCumL = 1, maxCumS = 1;
+      for (let i = ci - 1; i >= 0; i--) { run += mapData.longTot[i]; cumL[i] = run; if (run > maxCumL) maxCumL = run; }
+      run = 0;
+      for (let i = ci; i < n; i++) { run += mapData.shortTot[i]; cumS[i] = run; if (run > maxCumS) maxCumS = run; }
+      ctx.lineWidth = 1.4;
+      ctx.strokeStyle = C.ask; ctx.beginPath();
+      let started = false;
+      for (let i = ci - 1; i >= 0; i--) {
+        const x = padL + i * bandW, y = midY + (cumL[i] / maxCumL) * maxHalf;
+        if (!started) { ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y);
+      }
+      if (started) ctx.stroke();
+      ctx.strokeStyle = C.bid; ctx.beginPath();
+      started = false;
+      for (let i = ci; i < n; i++) {
+        const x = padL + (i + 1) * bandW, y = midY - (cumS[i] / maxCumS) * maxHalf;
+        if (!started) { ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y);
+      }
+      if (started) ctx.stroke();
+      ctx.lineWidth = 1;
+      // 中央軸＋現在価格マーカー
+      ctx.strokeStyle = C.line; ctx.globalAlpha = 0.8;
+      ctx.beginPath(); ctx.moveTo(padL, midY + 0.5); ctx.lineTo(padL + plotW, midY + 0.5); ctx.stroke();
+      ctx.globalAlpha = 1;
+      const nowX = padL + ci * bandW;
+      ctx.strokeStyle = C.accent; ctx.setLineDash([4, 3]);
+      ctx.beginPath(); ctx.moveTo(nowX + 0.5, padT - 4); ctx.lineTo(nowX + 0.5, padT + plotH); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = C.accent; ctx.font = "700 10px ui-monospace, Menlo, monospace"; ctx.textAlign = "center";
+      ctx.fillText(fmtPx(mapData.mark), Math.min(Math.max(nowX, padL + 26), padL + plotW - 26), 11);
+      // 価格軸ラベル（5% 刻み）
+      ctx.fillStyle = C.muted; ctx.font = "9px ui-monospace, Menlo, monospace";
+      for (let i = 0; i < n; i += 10) {
+        const off = mapData.bands[i];
+        const px = mapData.mark * (1 + off / 100);
+        ctx.fillText(fmtPx(px), padL + (i + 0.5) * bandW, h - 5);
+      }
+    }
+
+    // マップの帯タップ → バンド選択と内訳表示
+    const mapCv = $("dvMap");
+    if (mapCv) mapCv.addEventListener("pointerdown", (ev) => {
+      if (!mapGeom || !mapData) return;
+      const r = mapCv.getBoundingClientRect();
+      const idx = Math.floor((ev.clientX - r.left - mapGeom.padL) / mapGeom.bandW);
+      if (idx < 0 || idx >= mapGeom.n) return;
+      mapSel = idx;
+      updateMapDetail();
+      drawMap();
+    });
     function renderLs() {
       const rows = coinList().map((c) => {
         const w = summary.coins[c].whale || {};
@@ -15213,7 +15387,8 @@ window.COIN_LOGOS = {
     function render() {
       if (!summary) return;
       renderMeta(); renderCoins(); renderCards(); renderMetrics(); renderLiqFlow(); renderCex(); renderHeat();
-      renderCluster(); renderSonarTop(); renderLs(); renderLog(); renderSpark();
+      updateSonarData(); renderMap(); renderSonarTop(); renderLs(); renderLog(); renderSpark();
+      applyDCat();
       const d = summary.coins[dhCoin];
       if (d) {
         const w = d.whale || {};
@@ -15872,7 +16047,7 @@ window.COIN_LOGOS = {
   "watchlist_count": 631,
   "range_pct": 15.0,
   "source": "fast",
-  "full_collected_at_utc": "2026-12-04T04:42:49.735450+00:00"
+  "full_collected_at_utc": "2026-12-04T05:09:19.241850+00:00"
  },
  "coins": {
   "BTC": {
@@ -15926,9 +16101,9 @@ window.COIN_LOGOS = {
     "mark_px": 51734.0,
     "long_within_usd": 176718408.35,
     "short_within_usd": 82318168.69,
-    "long_beyond_usd": 482920865.92,
-    "short_beyond_usd": 762606249.97,
-    "positions_found": 1336,
+    "long_beyond_usd": 471290572.95,
+    "short_beyond_usd": 764269917.58,
+    "positions_found": 1337,
     "top_long_clusters": [
      {
       "from_pct": -10,
@@ -16204,9 +16379,9 @@ window.COIN_LOGOS = {
     "mark_px": 1574.1,
     "long_within_usd": 83007550.0,
     "short_within_usd": 17245897.0,
-    "long_beyond_usd": 371133553.08,
-    "short_beyond_usd": 430666827.17,
-    "positions_found": 610,
+    "long_beyond_usd": 369285525.54,
+    "short_beyond_usd": 427775157.17,
+    "positions_found": 612,
     "top_long_clusters": [
      {
       "from_pct": -9,
@@ -16458,9 +16633,9 @@ window.COIN_LOGOS = {
     "mark_px": 901.66,
     "long_within_usd": 6894895.92,
     "short_within_usd": 4369193.9,
-    "long_beyond_usd": 78441012.57,
-    "short_beyond_usd": 119149174.98,
-    "positions_found": 536,
+    "long_beyond_usd": 74602143.13,
+    "short_beyond_usd": 116002963.07,
+    "positions_found": 533,
     "top_long_clusters": [
      {
       "from_pct": -4,
@@ -16688,9 +16863,9 @@ window.COIN_LOGOS = {
     "mark_px": 62.296,
     "long_within_usd": 61065152.51,
     "short_within_usd": 15063086.79,
-    "long_beyond_usd": 338186619.55,
-    "short_beyond_usd": 346478393.24,
-    "positions_found": 897,
+    "long_beyond_usd": 326759767.78,
+    "short_beyond_usd": 342733978.7,
+    "positions_found": 901,
     "top_long_clusters": [
      {
       "from_pct": -13,
@@ -23305,10 +23480,10 @@ window.COIN_LOGOS = {
  "market": {
   "BTC": {
    "hl": {
-    "oi_usd": 2253134353.78,
-    "funding": 3.7699e-06,
+    "oi_usd": 2256501008.82,
+    "funding": 3.7621e-06,
     "funding_interval_h": 1,
-    "mark_px": 51583.0
+    "mark_px": 51658.0
    },
    "cex": {
     "okx": {
@@ -23336,14 +23511,14 @@ window.COIN_LOGOS = {
      "ts_ms": 1796362167269
     }
    },
-   "total_oi_usd": 6764904746.82
+   "total_oi_usd": 6768271401.86
   },
   "ETH": {
    "hl": {
-    "oi_usd": 1188453523.51,
+    "oi_usd": 1188340382.87,
     "funding": 1.25e-05,
     "funding_interval_h": 1,
-    "mark_px": 1567.8
+    "mark_px": 1569.4
    },
    "cex": {
     "okx": {
@@ -23371,63 +23546,63 @@ window.COIN_LOGOS = {
      "ts_ms": 1796362167269
     }
    },
-   "total_oi_usd": 3508539082.32
+   "total_oi_usd": 3508425941.68
   },
   "HYPE": {
    "hl": {
-    "oi_usd": 1117605466.68,
+    "oi_usd": 1117706374.64,
     "funding": 1.25e-05,
     "funding_interval_h": 1,
-    "mark_px": 62.148
+    "mark_px": 62.154
    },
    "cex": {},
-   "total_oi_usd": 1117605466.68
+   "total_oi_usd": 1117706374.64
   },
   "ZEC": {
    "hl": {
-    "oi_usd": 315048749.34,
+    "oi_usd": 311949217.29,
     "funding": 1.25e-05,
     "funding_interval_h": 1,
-    "mark_px": 894.81
+    "mark_px": 893.73
    },
    "cex": {},
-   "total_oi_usd": 315048749.34
+   "total_oi_usd": 311949217.29
   },
   "SOL": {
    "hl": {
-    "oi_usd": 279470880.65,
+    "oi_usd": 279440920.01,
     "funding": 1.25e-05,
     "funding_interval_h": 1,
-    "mark_px": 67.1147
+    "mark_px": 67.173
    },
    "cex": {},
-   "total_oi_usd": 279470880.65
+   "total_oi_usd": 279440920.01
   }
  },
  "liq_flow": {
   "1h": {
-   "total_usd": 2605949.97,
-   "long_usd": 2471831.85,
-   "short_usd": 134118.12,
-   "count": 889
+   "total_usd": 2936047.97,
+   "long_usd": 2806789.72,
+   "short_usd": 129258.25,
+   "count": 977
   },
   "4h": {
-   "total_usd": 8383232.65,
-   "long_usd": 7303051.46,
-   "short_usd": 1080181.19,
-   "count": 3070
+   "total_usd": 8717477.65,
+   "long_usd": 7656904.23,
+   "short_usd": 1060573.42,
+   "count": 3147
   },
   "12h": {
-   "total_usd": 51062203.83,
-   "long_usd": 28498920.91,
-   "short_usd": 22563282.92,
-   "count": 12977
+   "total_usd": 50958377.9,
+   "long_usd": 28383778.88,
+   "short_usd": 22574599.02,
+   "count": 12913
   },
   "24h": {
-   "total_usd": 244033190.55,
-   "long_usd": 144454228.76,
-   "short_usd": 99578961.79,
-   "count": 49205
+   "total_usd": 244468876.57,
+   "long_usd": 144818784.15,
+   "short_usd": 99650092.42,
+   "count": 49330
   }
  },
  "liq_heat": {
@@ -24871,6 +25046,42 @@ window.COIN_LOGOS = {
      7780,
      636
     ]
+   ],
+   [
+    1796360959241,
+    51613.3,
+    [
+     12377,
+     7246,
+     6185,
+     24480,
+     4958,
+     40641,
+     6894,
+     9146,
+     3104,
+     23907,
+     17693,
+     3643,
+     9904,
+     11086,
+     2643,
+     1640,
+     3238,
+     5156,
+     1722,
+     285,
+     3839,
+     13707,
+     3807,
+     20582,
+     2964,
+     7169,
+     4898,
+     19286,
+     7743,
+     399
+    ]
    ]
   ],
   "ETH": [
@@ -26312,6 +26523,42 @@ window.COIN_LOGOS = {
      3062,
      3164,
      32
+    ]
+   ],
+   [
+    1796360959241,
+    1575.1,
+    [
+     9469,
+     5441,
+     87,
+     2344,
+     13542,
+     3271,
+     29574,
+     18668,
+     1122,
+     0,
+     638,
+     1052,
+     2992,
+     4432,
+     3,
+     0,
+     282,
+     84,
+     557,
+     461,
+     68,
+     4181,
+     776,
+     45,
+     1705,
+     2659,
+     0,
+     2040,
+     2038,
+     3056
     ]
    ]
   ],
@@ -27755,6 +28002,42 @@ window.COIN_LOGOS = {
      0,
      225
     ]
+   ],
+   [
+    1796360959241,
+    903.05,
+    [
+     538,
+     543,
+     9,
+     69,
+     0,
+     0,
+     594,
+     1807,
+     0,
+     277,
+     2834,
+     100,
+     8,
+     216,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     128,
+     15,
+     0,
+     175,
+     279,
+     291,
+     2966,
+     625,
+     0,
+     1
+    ]
    ]
   ],
   "HYPE": [
@@ -29195,6 +29478,42 @@ window.COIN_LOGOS = {
      70,
      13660,
      0,
+     0
+    ]
+   ],
+   [
+    1796360959241,
+    62.143,
+    [
+     2150,
+     1305,
+     14322,
+     5721,
+     4137,
+     21848,
+     810,
+     47,
+     96,
+     0,
+     2230,
+     6441,
+     1093,
+     832,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     48,
+     0,
+     63,
+     1424,
+     6,
+     0,
+     13316,
+     174,
      0
     ]
    ]
