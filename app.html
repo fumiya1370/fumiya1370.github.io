@@ -1300,7 +1300,7 @@
           </div>
         </details>
         <div class="fee-note" data-i18n-html="fee.note">
-          約定した注文には通常手数料に加えて <b>ビルダー手数料 0.01%</b>（約定額に対して）がかかり、
+          約定した注文には通常手数料に加えて <b>ビルダー手数料 0.015%</b>（約定額に対して）がかかり、
           運営者に支払われます。指値が約定しなければ発生しません。
         </div>
         <div id="levBlock">
@@ -7321,8 +7321,8 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
      * （DESIGN.md 1.1 / 2.4）。
      */
     builderAddress: "0x5ff5ed2b440ae36f54eeb47c7bb66e520a231e42",
-    builderFeeTenthsBp: 10, // 0.01% = 1bp = f:10（DESIGN.md 1.1）
-    builderMaxFeeRate: "0.01%", // ApproveBuilderFee で要求する上限（課金額と同値。DESIGN.md 1.2）
+    builderFeeTenthsBp: 15, // 0.015% = 1.5bp = f:15（2026-12-05 に 1bp から変更。Hyperdash 同率）
+    builderMaxFeeRate: "0.015%", // ApproveBuilderFee で要求する上限（課金額と同値。DESIGN.md 1.2）
     agentNamePrefix: "hl-front", // agent 名 = "<prefix> valid_until <ms>"（DESIGN.md 2.3）
     agentValidDays: 90,
   };
@@ -7536,7 +7536,7 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "guide.startSteps": "はじめるには（あと{n}ステップ）",
       "guide.startText": "まずウォレットを接続してください。",
       "guide.step1Title": "ステップ 1/2：ビルダー承認",
-      "guide.step1Text": "取引のたびに 0.01% の手数料が運営者に支払われます。いつでも取り消せます。運営者があなたの資金を動かすことはできません。",
+      "guide.step1Text": "取引のたびに 0.015% の手数料が運営者に支払われます。いつでも取り消せます。運営者があなたの資金を動かすことはできません。",
       "guide.step2Title": "ステップ 2/2：agent の承認",
       "guide.step2Text": "注文のたびに署名しなくて済むための鍵です。この画面の中だけで使われ、資金の引き出しはできません。",
       "guide.doneTitle": "準備完了",
@@ -7551,7 +7551,8 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "tech.summary": "接続の詳細（承認・agent・アドレス）", "wallet.disconnect": "切断する", "agent.expired": "有効期限切れ（再承認が必要です）", "pos2.market": "マーケット", "pos2.size": "サイズ", "pos2.pnlRoe": "PNL (ROE %)", "pos2.entry": "建値", "pos2.mark": "現在価格", "pos2.margin": "証拠金", "pos2.tpsl": "TP/SL", "pos2.funding": "ファンディング", "pos2.limitClose": "指値決済", "pos2.marketClose": "成行決済", "pos2.trailing": "トレーリング", "drag.title": "ラインの価格変更", "drag.body": "{label} を {old} → {new} に変更しますか？", "drag.limit": "指値", "drag.confirm": "変更する", "drag.done": "変更しました", "drag.failed": "変更に失敗しました。元の注文はそのままです（{err}）", "drag.bothNote": "新しい注文は発注しましたが、元の注文の取消を確認できませんでした（二重に存在する可能性があります）", "tpsledit.title": "建玉の TP/SL", "tpsledit.tp": "利確（Take Profit）", "tpsledit.sl": "損切（Stop Loss）", "tpsledit.priceAbove": "{px} より上", "tpsledit.priceBelow": "{px} より下", "tpsledit.expectedProfit": "想定利益", "tpsledit.expectedLoss": "想定損失", "tpsledit.gain": "利益（$）", "tpsledit.loss": "損失（$）", "tpsledit.pct": "変化率（%）", "tpsledit.amountToggle": "数量を指定する（Configure Amount）", "tpsledit.amount": "数量（コイン）", "tpsledit.limitToggle": "発動後に指値で出す（Limit Price）", "tpsledit.limitTp": "指値（TP）", "tpsledit.limitSl": "指値（SL）", "tpsledit.confirm": "設定する", "tpsledit.note": "デフォルトでは建玉全体に適用されます。建玉を閉じると TP/SL は自動でキャンセルされます。価格が空欄の側は設定されません（既存があれば取り消されます）。", "tpsledit.done": "TP/SL を設定しました", "tpsledit.errPx": "価格を正しく入力してください", "pos2.reverse": "リバース", "pos2.share": "シェア", "pos2.position": "建玉", "trail.title": "トレーリングストップ設定", "trail.retracement": "押し戻し幅（Retracement）", "trail.unitUsd": "$（価格幅）", "trail.size": "サイズ", "trail.activation": "アクティベーション価格（任意）", "trail.note": "最良価格から設定した幅だけ押し戻したら成行で決済します。このページを開いている間だけ動作し、ページを閉じる／銘柄を切り替えると止まります（サーバー実行ではありません）。", "trail.confirm": "設定する", "trail.errValue": "押し戻し幅を入力してください", "trail.errAct": "アクティベーション価格を入力してください", "trail.active": "{coin} トレーリング作動中： 最良 {best} / 決済ライン {trig}", "trail.waitAct": "{coin} トレーリング待機中： {act} で有効化", "trail.done": "{coin} をトレーリングで決済しました", "trail.gone": "建玉が無くなったためトレーリングを停止しました", "exec.errBusy": "別の自動実行（チェイス／TWAP／トレーリング）が動作中です", "rev.title": "リバース確認", "rev.body": "{coin} の建玉 {size} を成行で全量決済し、同じ数量で反対側を成行で建てます。", "rev.confirm": "リバースする", "rev.done": "リバースしました", "rev.errClose": "決済に失敗したためリバースを中止しました（{err}）", "rev.errOpen": "決済は完了しましたが、反対側の発注に失敗しました（{err}）", "share.title": "PnL シェア", "share.save": "画像を保存", "share.postX": "X でシェア", "share.note": "「画像を保存」してから、X の投稿に添付してください。", "share.pnl": "含み損益",
       "builder.approveBtn": "メインウォレットで承認する",
       "builder.approved": "承認済み（上限 {pct}%）",
-      "builder.notApproved": "未承認（現在 {cur}% / 必要 0.01%）",
+      "builder.notApproved": "未承認（現在 {cur}% / 必要 0.015%）",
+      "builder.rateRaised": "再承認が必要です（現在 {cur}% / 必要 0.015%・料率が変更されました）",
       "builder.addrUnset": "ビルダーアドレス未設定",
       "builder.queryFail": "照会失敗: {msg}",
       "agent.label": "agent: ",
@@ -7566,7 +7567,7 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "ready.displayOnly": "この銘柄は v1 では表示のみ（発注未対応）",
       "ready.incomplete": "未完了の承認があります（builder承認と agent登録が両方必要）",
       "ready.noteDisplayOnly": "※ {label} は v1 では表示のみです（発注はパーペチュアルのみ対応）。",
-      "fee.note": "約定した注文には通常手数料に加えて <b>ビルダー手数料 0.01%</b>（約定額に対して）がかかり、運営者に支払われます。指値が約定しなければ発生しません。",
+      "fee.note": "約定した注文には通常手数料に加えて <b>ビルダー手数料 0.015%</b>（約定額に対して）がかかり、運営者に支払われます。指値が約定しなければ発生しません。",
       "lev.label": "マージン／レバレッジ",
       "lev.cross": "クロス",
       "lev.isolated": "分離",
@@ -7648,7 +7649,7 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "info.slippageVal": "成行は最大 5% まで許容",
       "order.placeBuy": "買いを発注する",
       "order.placeSell": "売りを発注する",
-      "order.estimate": "想定額 約 {usd} ／ ビルダー手数料（0.01%）約 ${fee}",
+      "order.estimate": "想定額 約 {usd} ／ ビルダー手数料（0.015%）約 ${fee}",
       "pos.label": "現在の建玉: ",
       "pos.notConnected": "現在の建玉: 未接続",
       "pos.none": "{coin} なし",
@@ -8078,7 +8079,7 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "guide.startSteps": "Getting started ({n} steps left)",
       "guide.startText": "First, connect your wallet.",
       "guide.step1Title": "Step 1/2: Builder approval",
-      "guide.step1Text": "A 0.01% fee on each trade is paid to the operator. You can revoke it anytime. The operator can never move your funds.",
+      "guide.step1Text": "A 0.015% fee on each trade is paid to the operator. You can revoke it anytime. The operator can never move your funds.",
       "guide.step2Title": "Step 2/2: Agent approval",
       "guide.step2Text": "A key so you don't have to sign every order. It is used only inside this page and cannot withdraw funds.",
       "guide.doneTitle": "You're all set",
@@ -8093,7 +8094,8 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "tech.summary": "Connection details (approvals, agent, address)", "wallet.disconnect": "Disconnect", "agent.expired": "Expired (re-approval required)", "pos2.market": "Market", "pos2.size": "Size", "pos2.pnlRoe": "PNL (ROE %)", "pos2.entry": "Entry Price", "pos2.mark": "Mark Price", "pos2.margin": "Margin", "pos2.tpsl": "TP/SL", "pos2.funding": "Funding", "pos2.limitClose": "Limit Close", "pos2.marketClose": "Market Close", "pos2.trailing": "Trailing", "drag.title": "Change Line Price", "drag.body": "Change {label} from {old} to {new}?", "drag.limit": "Limit", "drag.confirm": "Change", "drag.done": "Updated", "drag.failed": "Failed to change. The original order is unchanged ({err})", "drag.bothNote": "New order placed, but cancelling the original could not be confirmed (both may exist)", "tpsledit.title": "TP/SL for Position", "tpsledit.tp": "Take Profit", "tpsledit.sl": "Stop Loss", "tpsledit.priceAbove": "Price above {px}", "tpsledit.priceBelow": "Price below {px}", "tpsledit.expectedProfit": "Expected profit", "tpsledit.expectedLoss": "Expected loss", "tpsledit.gain": "Gain ($)", "tpsledit.loss": "Loss ($)", "tpsledit.pct": "Change (%)", "tpsledit.amountToggle": "Configure Amount", "tpsledit.amount": "Amount (coin)", "tpsledit.limitToggle": "Limit Price (post-trigger limit)", "tpsledit.limitTp": "Limit (TP)", "tpsledit.limitSl": "Limit (SL)", "tpsledit.confirm": "Confirm", "tpsledit.note": "By default this applies to the entire position. TP/SL orders are automatically cancelled when the position is closed. A side left blank is not set (any existing order on that side is cancelled).", "tpsledit.done": "TP/SL updated", "tpsledit.errPx": "Enter a valid price", "pos2.reverse": "Reverse", "pos2.share": "Share", "pos2.position": "Position", "trail.title": "Set Trailing Stop", "trail.retracement": "Retracement", "trail.unitUsd": "$ (price width)", "trail.size": "Size", "trail.activation": "Activation Price (optional)", "trail.note": "When the price retraces by the set amount from the best price, the position is closed at market. Runs only while this page is open; it stops if you close the page or switch coins (not server-side).", "trail.confirm": "Set Trailing Stop", "trail.errValue": "Enter a retracement amount", "trail.errAct": "Enter an activation price", "trail.active": "Trailing {coin}: best {best} / trigger {trig}", "trail.waitAct": "Trailing {coin}: activates at {act}", "trail.done": "Closed {coin} by trailing stop", "trail.gone": "Position is gone; trailing stopped", "exec.errBusy": "Another automated execution (chase / TWAP / trailing) is running", "rev.title": "Reverse Position", "rev.body": "Close the full {coin} position ({size}) at market and open the same size on the opposite side at market.", "rev.confirm": "Reverse", "rev.done": "Reversed", "rev.errClose": "Close failed; reverse aborted ({err})", "rev.errOpen": "Closed, but the opposite order failed ({err})", "share.title": "Share PnL", "share.save": "Save Image", "share.postX": "Share on X", "share.note": "Save the image first, then attach it to your X post.", "share.pnl": "Unrealized PnL",
       "builder.approveBtn": "Approve with main wallet",
       "builder.approved": "Approved (max {pct}%)",
-      "builder.notApproved": "Not approved (current {cur}% / required 0.01%)",
+      "builder.notApproved": "Not approved (current {cur}% / required 0.015%)",
+      "builder.rateRaised": "Re-approval required (current {cur}% / required 0.015% — the fee rate has changed)",
       "builder.addrUnset": "Builder address not set",
       "builder.queryFail": "Query failed: {msg}",
       "agent.label": "Agent: ",
@@ -8108,7 +8110,7 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "ready.displayOnly": "This market is view-only in v1 (ordering not supported)",
       "ready.incomplete": "Approvals incomplete (both builder approval and agent registration are required)",
       "ready.noteDisplayOnly": "Note: {label} is view-only in v1 (ordering is supported for perpetuals only).",
-      "fee.note": "Filled orders incur a <b>builder fee of 0.01%</b> (of the filled amount) on top of regular fees, paid to the operator. No fee is charged if a limit order does not fill.",
+      "fee.note": "Filled orders incur a <b>builder fee of 0.015%</b> (of the filled amount) on top of regular fees, paid to the operator. No fee is charged if a limit order does not fill.",
       "lev.label": "Margin / Leverage",
       "lev.cross": "Cross",
       "lev.isolated": "Isolated",
@@ -8190,7 +8192,7 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "info.slippageVal": "Market orders allow up to 5%",
       "order.placeBuy": "Place Buy Order",
       "order.placeSell": "Place Sell Order",
-      "order.estimate": "Est. {usd} / Builder fee (0.01%) ≈ ${fee}",
+      "order.estimate": "Est. {usd} / Builder fee (0.015%) ≈ ${fee}",
       "pos.label": "Current position: ",
       "pos.notConnected": "Current position: Not connected",
       "pos.none": "No {coin} position",
@@ -8620,7 +8622,7 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "guide.startSteps": "开始使用（还剩 {n} 步）",
       "guide.startText": "请先连接您的钱包。",
       "guide.step1Title": "步骤 1/2：构建者批准",
-      "guide.step1Text": "每笔交易将向运营方支付 0.01% 的费用。您可以随时撤销。运营方无法动用您的资金。",
+      "guide.step1Text": "每笔交易将向运营方支付 0.015% 的费用。您可以随时撤销。运营方无法动用您的资金。",
       "guide.step2Title": "步骤 2/2：Agent 批准",
       "guide.step2Text": "这是让您无需为每笔订单签名的密钥。它仅在本页面内使用，无法提取资金。",
       "guide.doneTitle": "准备完成",
@@ -8635,7 +8637,8 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "tech.summary": "连接详情（授权、agent、地址）", "wallet.disconnect": "断开连接", "agent.expired": "已过期（需要重新批准）", "pos2.market": "市场", "pos2.size": "数量", "pos2.pnlRoe": "PNL (ROE %)", "pos2.entry": "开仓价", "pos2.mark": "标记价格", "pos2.margin": "保证金", "pos2.tpsl": "TP/SL", "pos2.funding": "资金费", "pos2.limitClose": "限价平仓", "pos2.marketClose": "市价平仓", "pos2.trailing": "追踪", "drag.title": "修改线条价格", "drag.body": "将 {label} 从 {old} 改为 {new}？", "drag.limit": "限价", "drag.confirm": "修改", "drag.done": "已修改", "drag.failed": "修改失败，原订单保持不变（{err}）", "drag.bothNote": "新订单已下，但无法确认原订单已取消（可能同时存在）", "tpsledit.title": "持仓 TP/SL", "tpsledit.tp": "止盈", "tpsledit.sl": "止损", "tpsledit.priceAbove": "高于 {px}", "tpsledit.priceBelow": "低于 {px}", "tpsledit.expectedProfit": "预期利润", "tpsledit.expectedLoss": "预期亏损", "tpsledit.gain": "收益（$）", "tpsledit.loss": "亏损（$）", "tpsledit.pct": "涨跌幅（%）", "tpsledit.amountToggle": "指定数量", "tpsledit.amount": "数量（币）", "tpsledit.limitToggle": "触发后限价", "tpsledit.limitTp": "限价（止盈）", "tpsledit.limitSl": "限价（止损）", "tpsledit.confirm": "确认", "tpsledit.note": "默认适用于整个持仓。持仓平仓时 TP/SL 会自动取消。留空的一侧不会设置（已有的会被取消）。", "tpsledit.done": "TP/SL 已设置", "tpsledit.errPx": "请输入有效价格", "pos2.reverse": "反向", "pos2.share": "分享", "pos2.position": "持仓", "trail.title": "设置追踪止损", "trail.retracement": "回撤幅度", "trail.unitUsd": "$（价格幅）", "trail.size": "数量", "trail.activation": "激活价格（可选）", "trail.note": "当价格从最优价格回撤设定幅度时，以市价平仓。仅在页面打开时运行，关闭页面或切换币种即停止（非服务器执行）。", "trail.confirm": "确认设置", "trail.errValue": "请输入回撤幅度", "trail.errAct": "请输入激活价格", "trail.active": "{coin} 追踪中：最优 {best} / 触发 {trig}", "trail.waitAct": "{coin} 追踪待激活：{act} 激活", "trail.done": "已通过追踪止损平仓 {coin}", "trail.gone": "持仓已消失，追踪已停止", "exec.errBusy": "另一个自动执行（追单／TWAP／追踪）正在运行", "rev.title": "反向开仓确认", "rev.body": "以市价全量平仓 {coin} 持仓（{size}），并以相同数量市价反向开仓。", "rev.confirm": "反向", "rev.done": "已反向", "rev.errClose": "平仓失败，已中止反向（{err}）", "rev.errOpen": "已平仓，但反向订单失败（{err}）", "share.title": "分享盈亏", "share.save": "保存图片", "share.postX": "分享到 X", "share.note": "请先保存图片，再附加到 X 帖子中。", "share.pnl": "未实现盈亏",
       "builder.approveBtn": "使用主钱包批准",
       "builder.approved": "已批准（上限 {pct}%）",
-      "builder.notApproved": "未批准（当前 {cur}% / 需要 0.01%）",
+      "builder.notApproved": "未批准（当前 {cur}% / 需要 0.015%）",
+      "builder.rateRaised": "需要重新批准（当前 {cur}% / 需要 0.015%・费率已变更）",
       "builder.addrUnset": "未设置构建者地址",
       "builder.queryFail": "查询失败：{msg}",
       "agent.label": "Agent：",
@@ -8650,7 +8653,7 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "ready.displayOnly": "该市场在 v1 中仅供查看（不支持下单）",
       "ready.incomplete": "尚有未完成的批准（需要构建者批准和 Agent 注册）",
       "ready.noteDisplayOnly": "※ {label} 在 v1 中仅供查看（仅支持永续合约下单）。",
-      "fee.note": "成交的订单除常规手续费外，还需支付<b>构建者费用 0.01%</b>（按成交金额计算），支付给运营方。限价单未成交时不产生该费用。",
+      "fee.note": "成交的订单除常规手续费外，还需支付<b>构建者费用 0.015%</b>（按成交金额计算），支付给运营方。限价单未成交时不产生该费用。",
       "lev.label": "保证金/杠杆",
       "lev.cross": "全仓",
       "lev.isolated": "逐仓",
@@ -8732,7 +8735,7 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "info.slippageVal": "市价单最多允许 5%",
       "order.placeBuy": "下买单",
       "order.placeSell": "下卖单",
-      "order.estimate": "预计约 {usd} / 构建者费用 (0.01%) 约 ${fee}",
+      "order.estimate": "预计约 {usd} / 构建者费用 (0.015%) 约 ${fee}",
       "pos.label": "当前持仓：",
       "pos.notConnected": "当前持仓：未连接",
       "pos.none": "无 {coin} 持仓",
@@ -9162,7 +9165,7 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "guide.startSteps": "시작하기({n}단계 남음)",
       "guide.startText": "먼저 지갑을 연결하세요.",
       "guide.step1Title": "1/2단계: 빌더 승인",
-      "guide.step1Text": "거래할 때마다 0.01%의 수수료가 운영자에게 지급됩니다. 언제든 취소할 수 있습니다. 운영자가 자금을 움직일 수는 없습니다.",
+      "guide.step1Text": "거래할 때마다 0.015%의 수수료가 운영자에게 지급됩니다. 언제든 취소할 수 있습니다. 운영자가 자금을 움직일 수는 없습니다.",
       "guide.step2Title": "2/2단계: Agent 승인",
       "guide.step2Text": "주문할 때마다 서명하지 않아도 되게 하는 키입니다. 이 화면 안에서만 사용되며 자금 출금은 할 수 없습니다.",
       "guide.doneTitle": "준비 완료",
@@ -9177,7 +9180,8 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "tech.summary": "연결 세부 정보 (승인, agent, 주소)", "wallet.disconnect": "연결 해제", "agent.expired": "만료됨 (재승인 필요)", "pos2.market": "마켓", "pos2.size": "사이즈", "pos2.pnlRoe": "PNL (ROE %)", "pos2.entry": "진입가", "pos2.mark": "현재가", "pos2.margin": "증거금", "pos2.tpsl": "TP/SL", "pos2.funding": "펀딩", "pos2.limitClose": "지정가 청산", "pos2.marketClose": "시장가 청산", "pos2.trailing": "트레일링", "drag.title": "라인 가격 변경", "drag.body": "{label}을(를) {old} → {new}로 변경할까요?", "drag.limit": "지정가", "drag.confirm": "변경", "drag.done": "변경했습니다", "drag.failed": "변경에 실패했습니다. 원래 주문은 그대로입니다({err})", "drag.bothNote": "새 주문은 접수됐지만 원래 주문 취소를 확인하지 못했습니다(둘 다 존재할 수 있습니다)", "tpsledit.title": "포지션 TP/SL", "tpsledit.tp": "익절", "tpsledit.sl": "손절", "tpsledit.priceAbove": "{px} 이상", "tpsledit.priceBelow": "{px} 이하", "tpsledit.expectedProfit": "예상 이익", "tpsledit.expectedLoss": "예상 손실", "tpsledit.gain": "이익 ($)", "tpsledit.loss": "손실 ($)", "tpsledit.pct": "변동률 (%)", "tpsledit.amountToggle": "수량 지정", "tpsledit.amount": "수량 (코인)", "tpsledit.limitToggle": "트리거 후 지정가", "tpsledit.limitTp": "지정가 (익절)", "tpsledit.limitSl": "지정가 (손절)", "tpsledit.confirm": "설정하기", "tpsledit.note": "기본적으로 포지션 전체에 적용됩니다. 포지션을 닫으면 TP/SL은 자동으로 취소됩니다. 비워 둔 쪽은 설정되지 않습니다(기존 주문이 있으면 취소됩니다).", "tpsledit.done": "TP/SL 설정 완료", "tpsledit.errPx": "올바른 가격을 입력하세요", "pos2.reverse": "리버스", "pos2.share": "공유", "pos2.position": "포지션", "trail.title": "트레일링 스톱 설정", "trail.retracement": "되돌림 폭", "trail.unitUsd": "$ (가격 폭)", "trail.size": "사이즈", "trail.activation": "활성화 가격 (선택)", "trail.note": "최적 가격에서 설정한 폭만큼 되돌리면 시장가로 청산합니다. 이 페이지를 열어 둔 동안만 동작하며, 페이지를 닫거나 종목을 바꾸면 멈춥니다(서버 실행 아님).", "trail.confirm": "설정하기", "trail.errValue": "되돌림 폭을 입력하세요", "trail.errAct": "활성화 가격을 입력하세요", "trail.active": "{coin} 트레일링 동작 중: 최적 {best} / 청산 라인 {trig}", "trail.waitAct": "{coin} 트레일링 대기 중: {act}에서 활성화", "trail.done": "{coin} 트레일링으로 청산했습니다", "trail.gone": "포지션이 없어져 트레일링을 중지했습니다", "exec.errBusy": "다른 자동 실행(체이스/TWAP/트레일링)이 동작 중입니다", "rev.title": "리버스 확인", "rev.body": "{coin} 포지션 {size}를 시장가로 전량 청산하고, 같은 수량으로 반대 방향을 시장가로 엽니다.", "rev.confirm": "리버스하기", "rev.done": "리버스 완료", "rev.errClose": "청산 실패로 리버스를 중단했습니다({err})", "rev.errOpen": "청산은 완료됐지만 반대 주문이 실패했습니다({err})", "share.title": "PnL 공유", "share.save": "이미지 저장", "share.postX": "X에 공유", "share.note": "이미지를 저장한 뒤 X 게시물에 첨부하세요.", "share.pnl": "미실현 손익",
       "builder.approveBtn": "메인 지갑으로 승인",
       "builder.approved": "승인됨(상한 {pct}%)",
-      "builder.notApproved": "미승인(현재 {cur}% / 필요 0.01%)",
+      "builder.notApproved": "미승인(현재 {cur}% / 필요 0.015%)",
+      "builder.rateRaised": "재승인이 필요합니다(현재 {cur}% / 필요 0.015%・요율이 변경되었습니다)",
       "builder.addrUnset": "빌더 주소 미설정",
       "builder.queryFail": "조회 실패: {msg}",
       "agent.label": "Agent: ",
@@ -9192,7 +9196,7 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "ready.displayOnly": "이 종목은 v1에서 조회 전용입니다(주문 미지원)",
       "ready.incomplete": "미완료된 승인이 있습니다(빌더 승인과 Agent 등록 모두 필요)",
       "ready.noteDisplayOnly": "※ {label}은(는) v1에서 조회 전용입니다(주문은 무기한 계약만 지원).",
-      "fee.note": "체결된 주문에는 일반 수수료에 더해 <b>빌더 수수료 0.01%</b>(체결 금액 기준)가 부과되어 운영자에게 지급됩니다. 지정가 주문이 체결되지 않으면 발생하지 않습니다.",
+      "fee.note": "체결된 주문에는 일반 수수료에 더해 <b>빌더 수수료 0.015%</b>(체결 금액 기준)가 부과되어 운영자에게 지급됩니다. 지정가 주문이 체결되지 않으면 발생하지 않습니다.",
       "lev.label": "마진/레버리지",
       "lev.cross": "크로스",
       "lev.isolated": "격리",
@@ -9274,7 +9278,7 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "info.slippageVal": "시장가는 최대 5%까지 허용",
       "order.placeBuy": "매수 주문",
       "order.placeSell": "매도 주문",
-      "order.estimate": "예상 약 {usd} / 빌더 수수료(0.01%) 약 ${fee}",
+      "order.estimate": "예상 약 {usd} / 빌더 수수료(0.015%) 약 ${fee}",
       "pos.label": "현재 포지션: ",
       "pos.notConnected": "현재 포지션: 미연결",
       "pos.none": "{coin} 포지션 없음",
@@ -11806,6 +11810,19 @@ window.COIN_LOGOS = {
       return ready;
     }
 
+    /* この端末で承認を完了した料率の記録（tenths bp）。料率変更（2026-12-05: 10→15）の際に
+     * 「初回承認」と「料率変更による再承認」を出し分けるために使う。チェーン上の承認上限
+     * （maxBuilderFee）が常に正で、記録は表示分岐のためだけに使う。 */
+    const BUILDER_APPROVED_KEY = "hiraki-builder-approved";
+    function savedBuilderApproved() {
+      try { const v = Number(localStorage.getItem(BUILDER_APPROVED_KEY)); return Number.isFinite(v) && v > 0 ? v : 0; }
+      catch (e) { return 0; }
+    }
+    function saveBuilderApproved(v) {
+      try { localStorage.setItem(BUILDER_APPROVED_KEY, String(v)); } catch (e) { /* 保存失敗時は今回のみ */ }
+    }
+    window.__savedBuilderApproved = savedBuilderApproved; // 検証用フック（読み取りのみ）
+
     async function refreshStatus() {
       if (!S.mainAddress) return;
       try {
@@ -11815,8 +11832,14 @@ window.COIN_LOGOS = {
           $("builderStatus").innerHTML = '<span class="warn">' + t("builder.addrUnset") + "</span>";
           $("btnApproveBuilder").disabled = true;
         } else if (S.builderFeeApproved >= cfg.builderFeeTenthsBp) {
+          saveBuilderApproved(S.builderFeeApproved); // 承認済み料率を端末に記録（チェーン値と同期）
           $("builderStatus").innerHTML = '<span class="ok">' + t("builder.approved", { pct: S.builderFeeApproved / 100 }) + "</span>";
           $("btnApproveBuilder").disabled = true;
+        } else if (savedBuilderApproved() > 0) {
+          // この端末で以前承認したのに現行料率に届かない = 料率変更による再承認が必要な状態。
+          // ガイド（updateGuide）も step1 に戻り、承認ボタンから再承認へ進める。
+          $("builderStatus").innerHTML = '<span class="ng">' + t("builder.rateRaised", { cur: S.builderFeeApproved / 100 }) + "</span>";
+          $("btnApproveBuilder").disabled = false;
         } else {
           $("builderStatus").innerHTML = '<span class="ng">' + t("builder.notApproved", { cur: S.builderFeeApproved / 100 }) + "</span>";
           $("btnApproveBuilder").disabled = false;
@@ -23900,212 +23923,212 @@ window.COIN_LOGOS = {
  },
  "ticker": [
   {
-   "ts": "02:30",
-   "text": "XRP LIQ BURST $364K",
+   "ts": "03:00",
+   "text": "BTC LIQ BURST $719K",
    "tone": "neg"
   },
   {
-   "ts": "02:29",
-   "text": "BTC LONG CLOSE $11.0M",
+   "ts": "03:00",
+   "text": "ETH LIQ BURST $564K",
    "tone": "neg"
   },
   {
-   "ts": "02:29",
-   "text": "ETH LONG CLOSE $9.3M",
+   "ts": "02:59",
+   "text": "ETH LONG NEW $9.3M",
+   "tone": "pos"
+  },
+  {
+   "ts": "02:59",
+   "text": "BTC SHORT NEW $9.3M",
    "tone": "neg"
   },
   {
-   "ts": "02:29",
-   "text": "ZEC SHORT CUT $5.3M",
-   "tone": "pos"
-  },
-  {
-   "ts": "02:29",
-   "text": "BTC LONG NEW $5.1M",
-   "tone": "pos"
-  },
-  {
-   "ts": "02:29",
-   "text": "BTC LONG ADD $5.0M",
-   "tone": "pos"
-  },
-  {
-   "ts": "02:29",
-   "text": "ETH LONG ADD $4.3M",
-   "tone": "pos"
-  },
-  {
-   "ts": "02:29",
-   "text": "BTC SHORT NEW $3.2M",
+   "ts": "02:59",
+   "text": "BTC SHORT NEW $7.8M",
    "tone": "neg"
   },
   {
-   "ts": "02:29",
-   "text": "BTC SHORT CUT $1.9M",
-   "tone": "pos"
-  },
-  {
-   "ts": "02:29",
-   "text": "BTC LONG ADD $782K",
-   "tone": "pos"
-  },
-  {
-   "ts": "02:29",
-   "text": "ETH LONG NEW $1.6M",
-   "tone": "pos"
-  },
-  {
-   "ts": "02:29",
-   "text": "BTC SHORT CLOSE $1.5M",
-   "tone": "pos"
-  },
-  {
-   "ts": "02:29",
-   "text": "BTC LONG NEW $1.3M",
-   "tone": "pos"
-  },
-  {
-   "ts": "02:29",
-   "text": "BTC SHORT ADD $757K",
+   "ts": "02:59",
+   "text": "BTC LONG CLOSE $6.9M",
    "tone": "neg"
   },
   {
-   "ts": "02:29",
-   "text": "XMR LONG ADD $579K",
+   "ts": "02:59",
+   "text": "BTC LONG ADD $4.7M",
    "tone": "pos"
   },
   {
-   "ts": "02:27",
-   "text": "BTC LONG CLUSTER -$45.6M (-9%)",
-   "tone": "neu"
+   "ts": "02:59",
+   "text": "BTC SHORT CLOSE $3.7M",
+   "tone": "pos"
+  },
+  {
+   "ts": "02:59",
+   "text": "BTC SHORT NEW $3.3M",
+   "tone": "neg"
+  },
+  {
+   "ts": "02:59",
+   "text": "HYPE LONG CLOSE $3.1M",
+   "tone": "neg"
+  },
+  {
+   "ts": "02:59",
+   "text": "BTC LONG ADD $1.6M",
+   "tone": "pos"
+  },
+  {
+   "ts": "02:59",
+   "text": "BTC SHORT CUT $1.6M",
+   "tone": "pos"
+  },
+  {
+   "ts": "02:59",
+   "text": "BTC SHORT ADD $1.5M",
+   "tone": "neg"
+  },
+  {
+   "ts": "02:59",
+   "text": "BTC LONG ADD $1.5M",
+   "tone": "pos"
+  },
+  {
+   "ts": "02:59",
+   "text": "HYPE LONG CUT $1.1M",
+   "tone": "neg"
+  },
+  {
+   "ts": "02:59",
+   "text": "ETH LONG ADD $851K",
+   "tone": "pos"
   }
  ],
  "market": {
   "BTC": {
    "hl": {
-    "oi_usd": 2376670269.34,
+    "oi_usd": 2372210588.84,
     "funding": 1.25e-05,
     "funding_interval_h": 1,
-    "mark_px": 49757.0
+    "mark_px": 49800.0
    },
    "cex": {
     "okx": {
-     "ls_account": 3.7,
-     "ls_position": 0.8636149719083657,
-     "oi_usd": 1881586453.4279497,
+     "ls_account": 3.54,
+     "ls_position": 0.8689643767726061,
+     "oi_usd": 1856021101.4797804,
      "funding": 0.0001,
      "funding_interval_h": 8,
-     "ts_ms": 1796407055748
+     "ts_ms": 1796408108289
     },
     "bitget": {
-     "ls_account": 5.105,
-     "ls_position": 1.0096,
-     "oi_usd": 1901501843.48,
-     "funding": 7.9e-05,
+     "ls_account": 5.2344,
+     "ls_position": 1.0116,
+     "oi_usd": 1866385658.92,
+     "funding": 8e-05,
      "funding_interval_h": 8,
-     "ts_ms": 1796407055748
+     "ts_ms": 1796408108289
     },
     "gate": {
-     "ls_account": 2.5837668073412505,
-     "ls_position": 0.6871485824603408,
-     "oi_usd": 697563838.0,
+     "ls_account": 2.632201646090535,
+     "ls_position": 0.6753354738926898,
+     "oi_usd": 703158086.0,
      "funding": 0.0001,
      "funding_interval_h": 8,
-     "ts_ms": 1796407055748
+     "ts_ms": 1796408108289
     }
    },
-   "total_oi_usd": 6857322404.25
+   "total_oi_usd": 6797775435.24
   },
   "ETH": {
    "hl": {
-    "oi_usd": 1269265278.56,
+    "oi_usd": 1269541573.82,
     "funding": 1.25e-05,
     "funding_interval_h": 1,
-    "mark_px": 1544.9
+    "mark_px": 1547.3
    },
    "cex": {
     "okx": {
      "ls_account": 4.16,
-     "ls_position": 0.8486274795969391,
-     "oi_usd": 1145040997.970402,
-     "funding": -4.3837035135e-06,
+     "ls_position": 0.8524309744266635,
+     "oi_usd": 1123946435.3083222,
+     "funding": -7.4164252966e-06,
      "funding_interval_h": 8,
-     "ts_ms": 1796407055748
+     "ts_ms": 1796408108289
     },
     "bitget": {
-     "ls_account": 5.7385,
-     "ls_position": 1.1331,
-     "oi_usd": 1127603615.09,
-     "funding": 3e-05,
+     "ls_account": 5.8166,
+     "ls_position": 1.1486,
+     "oi_usd": 1105920906.0,
+     "funding": 3.6e-05,
      "funding_interval_h": 8,
-     "ts_ms": 1796407055748
+     "ts_ms": 1796408108289
     },
     "gate": {
-     "ls_account": 2.179167963481689,
-     "ls_position": 0.6109846406958052,
-     "oi_usd": 81655260.0,
-     "funding": 6.61e-05,
+     "ls_account": 2.269213780918728,
+     "ls_position": 0.633835762901313,
+     "oi_usd": 81248154.0,
+     "funding": 6.9e-05,
      "funding_interval_h": 8,
-     "ts_ms": 1796407055748
+     "ts_ms": 1796408108289
     }
    },
-   "total_oi_usd": 3623565151.62
+   "total_oi_usd": 3580657069.13
   },
   "HYPE": {
    "hl": {
-    "oi_usd": 1154296077.21,
+    "oi_usd": 1156244656.75,
     "funding": 1.25e-05,
     "funding_interval_h": 1,
-    "mark_px": 61.97
+    "mark_px": 62.092
    },
    "cex": {},
-   "total_oi_usd": 1154296077.21
+   "total_oi_usd": 1156244656.75
   },
   "ZEC": {
    "hl": {
-    "oi_usd": 302078713.82,
+    "oi_usd": 304102928.89,
     "funding": 1.25e-05,
     "funding_interval_h": 1,
-    "mark_px": 914.18
+    "mark_px": 918.16
    },
    "cex": {},
-   "total_oi_usd": 302078713.82
+   "total_oi_usd": 304102928.89
   },
   "SOL": {
    "hl": {
-    "oi_usd": 280180146.13,
+    "oi_usd": 280246509.61,
     "funding": 1.25e-05,
     "funding_interval_h": 1,
-    "mark_px": 63.348
+    "mark_px": 63.381
    },
    "cex": {},
-   "total_oi_usd": 280180146.13
+   "total_oi_usd": 280246509.61
   }
  },
  "liq_flow": {
   "1h": {
-   "total_usd": 4372529.43,
-   "long_usd": 3904207.49,
-   "short_usd": 468321.94,
-   "count": 1872
+   "total_usd": 4347196.26,
+   "long_usd": 3911089.65,
+   "short_usd": 436106.61,
+   "count": 1865
   },
   "4h": {
-   "total_usd": 21997842.81,
-   "long_usd": 18112637.79,
-   "short_usd": 3885205.02,
-   "count": 5835
+   "total_usd": 21269667.34,
+   "long_usd": 17378415.03,
+   "short_usd": 3891252.31,
+   "count": 5794
   },
   "12h": {
-   "total_usd": 48973530.19,
-   "long_usd": 31857178.64,
-   "short_usd": 17116351.55,
-   "count": 12663
+   "total_usd": 48660518.02,
+   "long_usd": 31904204.37,
+   "short_usd": 16756313.65,
+   "count": 12624
   },
   "24h": {
-   "total_usd": 103009739.63,
-   "long_usd": 61281683.88,
-   "short_usd": 41728055.75,
-   "count": 26155
+   "total_usd": 102852709.08,
+   "long_usd": 61131177.25,
+   "short_usd": 41721531.83,
+   "count": 26033
   }
  },
  "liq_heat": {
