@@ -540,6 +540,11 @@
   .dv-sw{width:10px; height:10px; border-radius:2px; display:inline-block; flex:none;}
   .dv-ln{width:14px; height:3px; border-radius:2px; display:inline-block; flex:none;}
   .dv-map-detail{font-size:12px; line-height:1.7; margin-top:8px; min-height:20px; font-variant-numeric:tabular-nums;}
+  .dv-view-toggle{display:inline-flex; gap:2px; background:var(--card2); border:1px solid var(--line); border-radius:8px; padding:2px; margin:8px 0 10px;}
+  .dv-view-toggle button{border:none; background:transparent; padding:4px 14px; font-size:12px; border-radius:6px; color:var(--muted); cursor:pointer; font-family:inherit;}
+  .dv-view-toggle button.active{background:color-mix(in srgb, var(--accent) 18%, transparent); color:var(--accent); font-weight:700;}
+  .dv-cum-toggle{display:inline-flex; align-items:center; gap:5px; font-size:11px; color:var(--muted); margin-left:auto; cursor:pointer;}
+  .dv-cum-toggle input{width:auto; margin:0;}
   .dh-card{background:var(--card2); border:1px solid var(--line); border-radius:10px; padding:10px;
            box-shadow:var(--inset-hi), var(--shadow-btn);}
   .dh-card .k{font-size:11px; color:var(--muted);}
@@ -1593,7 +1598,16 @@
   </div>
 
   <div class="sf-panel" id="dvMapPanel" data-dcat="map">
-    <div class="sf-head"><span class="sf-tag">LIQ MAP</span><span class="sf-title" data-i18n="dv.mapTitle">清算マップ（レバレッジ別・HL実測）</span></div>
+    <div class="sf-head"><span class="sf-tag">LIQ MAP</span><span class="sf-title" data-i18n="dv.mapTitle">清算マップ（HL実測）</span></div>
+    <div class="dv-view-toggle" id="dvMapToggle">
+      <button type="button" data-dvmap-view="cluster" class="active" data-i18n="dv.viewCluster">クラスター</button>
+      <button type="button" data-dvmap-view="tiers" data-i18n="dv.viewTiers">レバレッジ別</button>
+    </div>
+    <div id="dvClusterWrap">
+      <div class="cluster" id="dvCluster"></div>
+      <p class="muted" style="font-size:11.5px; line-height:1.6; margin-top:8px;" data-i18n="dh.clusterNote">下のロング清算＝価格が下がった時に強制決済（売り）されうる額／上のショート清算＝価格が上がった時に強制決済（買い）されうる額。中央が現在価格です。</p>
+    </div>
+    <div id="dvTierWrap" style="display:none;">
     <div class="dv-map-wrap"><canvas id="dvMap"></canvas></div>
     <p class="muted" id="dvMapMsg" style="display:none;"></p>
     <div class="dv-map-legend">
@@ -1601,12 +1615,14 @@
       <span class="dv-lg"><span class="dv-sw" style="background:#a3e635"></span><span data-i18n="dv.tier25">〜25x</span></span>
       <span class="dv-lg"><span class="dv-sw" style="background:#facc15"></span><span data-i18n="dv.tier50">〜50x</span></span>
       <span class="dv-lg"><span class="dv-sw" style="background:#f87171"></span><span data-i18n="dv.tier100">50x超</span></span>
-      <span class="dv-lg"><span class="dv-ln" style="background:var(--ask)"></span><span data-i18n="dv.mapCumLong">累積ロング清算</span></span>
-      <span class="dv-lg"><span class="dv-ln" style="background:var(--bid)"></span><span data-i18n="dv.mapCumShort">累積ショート清算</span></span>
+      <span class="dv-lg" data-cum-lg style="display:none;"><span class="dv-ln" style="background:var(--ask)"></span><span data-i18n="dv.mapCumLong">累積ロング清算</span></span>
+      <span class="dv-lg" data-cum-lg style="display:none;"><span class="dv-ln" style="background:var(--bid)"></span><span data-i18n="dv.mapCumShort">累積ショート清算</span></span>
+      <label class="dv-cum-toggle"><input type="checkbox" id="dvMapCum"> <span data-i18n="dv.mapCumToggle">累積ライン</span></label>
     </div>
     <div class="dv-map-detail dh-num" id="dvMapDetail"></div>
     <p class="muted" style="font-size:11px; margin-top:6px; line-height:1.6;" data-i18n="dv.mapLower">HL実測・観測分のみ（下限値）。モデル推計ではありません。</p>
     <p class="muted" id="dvMapCross" style="display:none; font-size:11px; margin-top:2px; line-height:1.6;" data-i18n="dv.mapCross">クロスの清算価格は口座単位</p>
+    </div>
   </div>
 
   <div class="sf-panel" id="dvLiqFlowPanel" data-dcat="liqflow">
@@ -7794,7 +7810,7 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "dv.catFunding": "ファンディング",
       "dv.catOi": "未決済建玉",
       "dv.catMonitor": "モニター",
-      "dv.mapTitle": "清算マップ（レバレッジ別・HL実測）",
+      "dv.mapTitle": "清算マップ（HL実測）",
       "dv.mapLower": "HL実測・観測分のみ（下限値）。モデル推計ではありません。",
       "dv.mapCross": "クロスの清算価格は口座単位",
       "dv.mapTapHint": "帯をタップすると内訳を表示します",
@@ -7806,6 +7822,9 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "dv.mapCumLong": "累積ロング清算",
       "dv.mapCumShort": "累積ショート清算",
       "dv.mapDetail": "{range} ・ ロング {long} ・ ショート {short}",
+      "dv.viewCluster": "クラスター",
+      "dv.viewTiers": "レバレッジ別",
+      "dv.mapCumToggle": "累積ライン",
       "dv.whaleTableTitle": "クジラ建玉（銘柄別）",
       "mk.title": "銘柄（Markets）",
       "mk.hint": "タップで取引画面へ",
@@ -8329,7 +8348,7 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "dv.catFunding": "Funding",
       "dv.catOi": "Open Interest",
       "dv.catMonitor": "Monitor",
-      "dv.mapTitle": "Liquidation Map by Leverage (HL measured)",
+      "dv.mapTitle": "Liquidation Map (HL measured)",
       "dv.mapLower": "Measured HL data only (observed addresses = lower bound). Not a model estimate.",
       "dv.mapCross": "Cross-margin liquidation prices are account-level",
       "dv.mapTapHint": "Tap a band to see its breakdown",
@@ -8341,6 +8360,9 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "dv.mapCumLong": "Cumulative long liq",
       "dv.mapCumShort": "Cumulative short liq",
       "dv.mapDetail": "{range} · Long {long} · Short {short}",
+      "dv.viewCluster": "Clusters",
+      "dv.viewTiers": "By leverage",
+      "dv.mapCumToggle": "Cumulative lines",
       "dv.whaleTableTitle": "Whale Positions by Coin",
       "mk.title": "Markets",
       "mk.hint": "Tap to open the Trade screen",
@@ -8864,7 +8886,7 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "dv.catFunding": "资金费率",
       "dv.catOi": "未平仓量",
       "dv.catMonitor": "监控",
-      "dv.mapTitle": "清算地图（按杠杆・HL实测）",
+      "dv.mapTitle": "清算地图（HL实测）",
       "dv.mapLower": "仅HL实测・观测部分（下限值），非模型推算。",
       "dv.mapCross": "全仓清算价格以账户为单位",
       "dv.mapTapHint": "点击条带查看明细",
@@ -8876,6 +8898,9 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "dv.mapCumLong": "累计多头清算",
       "dv.mapCumShort": "累计空头清算",
       "dv.mapDetail": "{range} ・ 多头 {long} ・ 空头 {short}",
+      "dv.viewCluster": "清算簇",
+      "dv.viewTiers": "按杠杆",
+      "dv.mapCumToggle": "累计线",
       "dv.whaleTableTitle": "巨鲸持仓（按币种）",
       "mk.title": "市场 (Markets)",
       "mk.hint": "点击进入交易页面",
@@ -9399,7 +9424,7 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "dv.catFunding": "펀딩",
       "dv.catOi": "미결제약정",
       "dv.catMonitor": "모니터",
-      "dv.mapTitle": "청산 맵 (레버리지별・HL 실측)",
+      "dv.mapTitle": "청산 맵 (HL 실측)",
       "dv.mapLower": "HL 실측・관측분만 (하한값). 모델 추정이 아닙니다.",
       "dv.mapCross": "크로스 청산 가격은 계좌 단위입니다",
       "dv.mapTapHint": "밴드를 탭하면 내역을 표시합니다",
@@ -9411,6 +9436,9 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "dv.mapCumLong": "누적 롱 청산",
       "dv.mapCumShort": "누적 숏 청산",
       "dv.mapDetail": "{range} ・ 롱 {long} ・ 숏 {short}",
+      "dv.viewCluster": "청산 클러스터",
+      "dv.viewTiers": "레버리지별",
+      "dv.mapCumToggle": "누적 라인",
       "dv.whaleTableTitle": "고래 포지션 (코인별)",
       "mk.title": "종목 (Markets)",
       "mk.hint": "탭하면 거래 화면으로",
@@ -14944,8 +14972,8 @@ window.COIN_LOGOS = {
       el.innerHTML = html;
     }
     function updateSonarData() {
-      // 旧バーグラフ（#dhCluster）は清算マップに置き換えて廃止。ソナー用の
-      // データ供給だけをここに残す（1% 帯 buckets は従来通り summary の liq から）。
+      // ソナー用のデータ供給（1% 帯 buckets は従来通り summary の liq から。
+      // 同じ buckets を renderCluster が清算マップカテゴリの既定表示に使う）。
       const d = summary.coins[dhCoin];
       if (!d || !d.liq || !Array.isArray(d.liq.buckets) || !d.liq.buckets.length) {
         sonarData = null;
@@ -14954,6 +14982,78 @@ window.COIN_LOGOS = {
       let max = 1;
       d.liq.buckets.forEach((b) => { max = Math.max(max, b.long_usd || 0, b.short_usd || 0); });
       sonarData = { buckets: d.liq.buckets, max, mark: d.liq.mark_px };
+    }
+
+    /* ===== 清算マップパネルの表示切替（クラスター / レバレッジ別） =====
+     * 2026-12-04 本人の実機判定「清算クラスターはまえと同じの方が見やすい」を受け、
+     * 既定表示は旧 Data-v1 形式のクラスター棒グラフ（1% 帯・±15%）に戻した。
+     * レバレッジ別マップは同じパネル内の代替表示として残す。選択は端末に保存。 */
+    let dvMapView = "cluster";
+    try {
+      const savedView = localStorage.getItem("hiraki-dvmap-view");
+      if (savedView === "tiers" || savedView === "cluster") dvMapView = savedView;
+    } catch (e) { /* 保存不可でも既定表示で続行 */ }
+    let dvMapCum = false;
+    try { dvMapCum = localStorage.getItem("hiraki-dvmap-cum") === "1"; } catch (e) { /* 既定 OFF */ }
+
+    function applyMapView() {
+      const tiers = dvMapView === "tiers";
+      const cw = $("dvClusterWrap"), tw = $("dvTierWrap");
+      if (cw) cw.style.display = tiers ? "none" : "";
+      if (tw) tw.style.display = tiers ? "" : "none";
+      document.querySelectorAll("[data-dvmap-view]").forEach((b) =>
+        b.classList.toggle("active", b.getAttribute("data-dvmap-view") === dvMapView));
+      const cumBox = $("dvMapCum");
+      if (cumBox) cumBox.checked = dvMapCum;
+      document.querySelectorAll("[data-cum-lg]").forEach((el) =>
+        el.style.display = dvMapCum ? "" : "none");
+      if (tiers) drawMap();
+    }
+    document.querySelectorAll("[data-dvmap-view]").forEach((b) =>
+      b.addEventListener("click", () => {
+        dvMapView = b.getAttribute("data-dvmap-view");
+        try { localStorage.setItem("hiraki-dvmap-view", dvMapView); } catch (e) { /* 切替は続行 */ }
+        applyMapView();
+      }));
+    const cumBoxEl = $("dvMapCum");
+    if (cumBoxEl) cumBoxEl.addEventListener("change", () => {
+      dvMapCum = cumBoxEl.checked;
+      try { localStorage.setItem("hiraki-dvmap-cum", dvMapCum ? "1" : "0"); } catch (e) { /* 切替は続行 */ }
+      applyMapView();
+    });
+
+    /* ===== 清算クラスター（旧 Data-v1 形式: 1% 帯・±15% の横棒リスト） =====
+     * 上（現在価格より上）= ショート清算（緑・右）/ 下 = ロング清算（赤・左）。
+     * データは summary の liq.buckets（従来通り）をそのまま使う。 */
+    function renderCluster() {
+      const el = $("dvCluster");
+      if (!el) return;
+      const d = summary.coins[dhCoin];
+      if (!d || !d.liq || !Array.isArray(d.liq.buckets) || !d.liq.buckets.length) {
+        el.innerHTML = '<p class="muted">' + t("dh.clusterNone") + "</p>";
+        window.__clusterInfo = { rows: 0, now: false };
+        return;
+      }
+      const buckets = d.liq.buckets.slice().sort((a, b) => b.from_pct - a.from_pct);
+      let max = 1;
+      buckets.forEach((b) => { max = Math.max(max, b.long_usd || 0, b.short_usd || 0); });
+      const mark = d.liq.mark_px;
+      let html = "", nowIn = false;
+      for (const b of buckets) {
+        if (!nowIn && b.to_pct <= 0) {
+          html += '<div class="cluster-now"><span class="cb-tag" style="text-align:right;">' + t("dh.now") + "</span>" +
+            '<span class="cb-px dh-num">' + fmtPx(mark) + '</span><span class="cb-tag">' + dhCoin + "</span></div>";
+          nowIn = true;
+        }
+        const lw = ((b.long_usd || 0) / max) * 100, sw = ((b.short_usd || 0) / max) * 100;
+        const midPx = mark * (1 + (b.from_pct + b.to_pct) / 200);
+        html += '<div class="cluster-row">' +
+          '<span class="cb cb-l">' + (b.long_usd ? '<span class="cb-val dh-num">' + fmtUsd(b.long_usd) + '</span><span class="cb-fill-l" style="width:' + lw.toFixed(1) + '%"></span>' : "") + '</span>' +
+          '<span class="cb-px dh-num">' + (b.from_pct > 0 ? "+" : "") + b.from_pct + '% ・ ' + fmtPx(midPx) + '</span>' +
+          '<span class="cb cb-r">' + (b.short_usd ? '<span class="cb-fill-r" style="width:' + sw.toFixed(1) + '%"></span><span class="cb-val dh-num">' + fmtUsd(b.short_usd) + '</span>' : "") + "</span></div>";
+      }
+      el.innerHTML = html;
+      window.__clusterInfo = { rows: buckets.length, now: nowIn };
     }
 
     /* ===== 清算マップ（0.5%帯 × レバレッジティア・CoinGlass 形式） =====
@@ -15070,28 +15170,31 @@ window.COIN_LOGOS = {
         }
       }
       // 累積ライン: ロングは現在価格から下方向へ価格が下がるほど、ショートは上方向へ上がるほど積み上がる
+      // 視覚ノイズになるため既定 OFF（トグルで表示）。中心 index はマーカーにも使う。
       const center = mapData.bands.findIndex((o) => o >= 0);
       const ci = center < 0 ? n : center;
-      let cumL = [], cumS = [], run = 0, maxCumL = 1, maxCumS = 1;
-      for (let i = ci - 1; i >= 0; i--) { run += mapData.longTot[i]; cumL[i] = run; if (run > maxCumL) maxCumL = run; }
-      run = 0;
-      for (let i = ci; i < n; i++) { run += mapData.shortTot[i]; cumS[i] = run; if (run > maxCumS) maxCumS = run; }
-      ctx.lineWidth = 1.4;
-      ctx.strokeStyle = C.ask; ctx.beginPath();
-      let started = false;
-      for (let i = ci - 1; i >= 0; i--) {
-        const x = padL + i * bandW, y = midY + (cumL[i] / maxCumL) * maxHalf;
-        if (!started) { ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y);
+      if (dvMapCum) {
+        let cumL = [], cumS = [], run = 0, maxCumL = 1, maxCumS = 1;
+        for (let i = ci - 1; i >= 0; i--) { run += mapData.longTot[i]; cumL[i] = run; if (run > maxCumL) maxCumL = run; }
+        run = 0;
+        for (let i = ci; i < n; i++) { run += mapData.shortTot[i]; cumS[i] = run; if (run > maxCumS) maxCumS = run; }
+        ctx.lineWidth = 1.4;
+        ctx.strokeStyle = C.ask; ctx.beginPath();
+        let started = false;
+        for (let i = ci - 1; i >= 0; i--) {
+          const x = padL + i * bandW, y = midY + (cumL[i] / maxCumL) * maxHalf;
+          if (!started) { ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y);
+        }
+        if (started) ctx.stroke();
+        ctx.strokeStyle = C.bid; ctx.beginPath();
+        started = false;
+        for (let i = ci; i < n; i++) {
+          const x = padL + (i + 1) * bandW, y = midY - (cumS[i] / maxCumS) * maxHalf;
+          if (!started) { ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y);
+        }
+        if (started) ctx.stroke();
+        ctx.lineWidth = 1;
       }
-      if (started) ctx.stroke();
-      ctx.strokeStyle = C.bid; ctx.beginPath();
-      started = false;
-      for (let i = ci; i < n; i++) {
-        const x = padL + (i + 1) * bandW, y = midY - (cumS[i] / maxCumS) * maxHalf;
-        if (!started) { ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y);
-      }
-      if (started) ctx.stroke();
-      ctx.lineWidth = 1;
       // 中央軸＋現在価格マーカー
       ctx.strokeStyle = C.line; ctx.globalAlpha = 0.8;
       ctx.beginPath(); ctx.moveTo(padL, midY + 0.5); ctx.lineTo(padL + plotW, midY + 0.5); ctx.stroke();
@@ -15102,13 +15205,20 @@ window.COIN_LOGOS = {
       ctx.setLineDash([]);
       ctx.fillStyle = C.accent; ctx.font = "700 10px ui-monospace, Menlo, monospace"; ctx.textAlign = "center";
       ctx.fillText(fmtPx(mapData.mark), Math.min(Math.max(nowX, padL + 26), padL + plotW - 26), 11);
-      // 価格軸ラベル（5% 刻み）
+      // 価格軸ラベル: 最大5点まで間引き、大きな価格は k 表記で短くする（重なり防止）
       ctx.fillStyle = C.muted; ctx.font = "9px ui-monospace, Menlo, monospace";
-      for (let i = 0; i < n; i += 10) {
+      const fmtPxK = (v) => Math.abs(v) >= 10000
+        ? (v / 1000).toFixed(1).replace(/\.0$/, "") + "k" : fmtPx(v);
+      const tickIdx = [0, 15, 30, 45, n - 1].filter((v, i, a) => v < n && a.indexOf(v) === i);
+      const drawnLabels = [];
+      tickIdx.forEach((i) => {
         const off = mapData.bands[i];
         const px = mapData.mark * (1 + off / 100);
-        ctx.fillText(fmtPx(px), padL + (i + 0.5) * bandW, h - 5);
-      }
+        const label = fmtPxK(px);
+        drawnLabels.push(label);
+        ctx.fillText(label, padL + (i + 0.5) * bandW, h - 5);
+      });
+      window.__mapXLabels = drawnLabels;
     }
 
     // マップの帯タップ → バンド選択と内訳表示
@@ -15387,7 +15497,7 @@ window.COIN_LOGOS = {
     function render() {
       if (!summary) return;
       renderMeta(); renderCoins(); renderCards(); renderMetrics(); renderLiqFlow(); renderCex(); renderHeat();
-      updateSonarData(); renderMap(); renderSonarTop(); renderLs(); renderLog(); renderSpark();
+      updateSonarData(); renderCluster(); renderMap(); applyMapView(); renderSonarTop(); renderLs(); renderLog(); renderSpark();
       applyDCat();
       const d = summary.coins[dhCoin];
       if (d) {
@@ -23590,10 +23700,10 @@ window.COIN_LOGOS = {
  "market": {
   "BTC": {
    "hl": {
-    "oi_usd": 2260350384.31,
-    "funding": 3.6614e-06,
+    "oi_usd": 2263935686.08,
+    "funding": 4.1426e-06,
     "funding_interval_h": 1,
-    "mark_px": 51821.0
+    "mark_px": 51855.0
    },
    "cex": {
     "okx": {
@@ -23621,14 +23731,14 @@ window.COIN_LOGOS = {
      "ts_ms": 1796362167269
     }
    },
-   "total_oi_usd": 6772120777.35
+   "total_oi_usd": 6775706079.12
   },
   "ETH": {
    "hl": {
-    "oi_usd": 1187834727.54,
+    "oi_usd": 1186089407.02,
     "funding": 1.25e-05,
     "funding_interval_h": 1,
-    "mark_px": 1568.4
+    "mark_px": 1566.2
    },
    "cex": {
     "okx": {
@@ -23656,63 +23766,63 @@ window.COIN_LOGOS = {
      "ts_ms": 1796362167269
     }
    },
-   "total_oi_usd": 3507920286.35
+   "total_oi_usd": 3506174965.83
   },
   "HYPE": {
    "hl": {
-    "oi_usd": 1117419215.56,
+    "oi_usd": 1118856902.43,
     "funding": 1.25e-05,
     "funding_interval_h": 1,
-    "mark_px": 62.195
+    "mark_px": 62.278
    },
    "cex": {},
-   "total_oi_usd": 1117419215.56
+   "total_oi_usd": 1118856902.43
   },
   "ZEC": {
    "hl": {
-    "oi_usd": 310584411.49,
+    "oi_usd": 311253344.41,
     "funding": 1.25e-05,
     "funding_interval_h": 1,
-    "mark_px": 896.31
+    "mark_px": 898.74
    },
    "cex": {},
-   "total_oi_usd": 310584411.49
+   "total_oi_usd": 311253344.41
   },
   "SOL": {
    "hl": {
-    "oi_usd": 279437482.05,
+    "oi_usd": 279513891.13,
     "funding": 1.25e-05,
     "funding_interval_h": 1,
-    "mark_px": 67.217
+    "mark_px": 67.237
    },
    "cex": {},
-   "total_oi_usd": 279437482.05
+   "total_oi_usd": 279513891.13
   }
  },
  "liq_flow": {
   "1h": {
-   "total_usd": 3013909.87,
-   "long_usd": 2770775.07,
-   "short_usd": 243134.8,
-   "count": 1039
+   "total_usd": 2995371.61,
+   "long_usd": 2715003.29,
+   "short_usd": 280368.32,
+   "count": 1023
   },
   "4h": {
-   "total_usd": 8878840.21,
-   "long_usd": 7714650.96,
-   "short_usd": 1164189.25,
-   "count": 3214
+   "total_usd": 8881986.38,
+   "long_usd": 7682441.69,
+   "short_usd": 1199544.69,
+   "count": 3218
   },
   "12h": {
-   "total_usd": 49972545.79,
-   "long_usd": 27951195.59,
-   "short_usd": 22021350.2,
-   "count": 12799
+   "total_usd": 49849041.69,
+   "long_usd": 27829401.1,
+   "short_usd": 22019640.59,
+   "count": 12723
   },
   "24h": {
-   "total_usd": 244104531.0,
-   "long_usd": 144219798.07,
-   "short_usd": 99884732.93,
-   "count": 49301
+   "total_usd": 244132905.96,
+   "long_usd": 144222331.35,
+   "short_usd": 99910574.61,
+   "count": 49294
   }
  },
  "liq_heat": {
