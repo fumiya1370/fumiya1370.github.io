@@ -7311,10 +7311,10 @@
  "market": {
   "BTC": {
    "hl": {
-    "oi_usd": 2291078412.52,
+    "oi_usd": 2288785808.07,
     "funding": 1.25e-05,
     "funding_interval_h": 1,
-    "mark_px": 52635.0
+    "mark_px": 52757.0
    },
    "cex": {
     "okx": {
@@ -7342,14 +7342,14 @@
      "ts_ms": 1796348025565
     }
    },
-   "total_oi_usd": 6768686909.0
+   "total_oi_usd": 6766394304.55
   },
   "ETH": {
    "hl": {
-    "oi_usd": 1229025652.5,
+    "oi_usd": 1231802593.2,
     "funding": 1.25e-05,
     "funding_interval_h": 1,
-    "mark_px": 1603.4
+    "mark_px": 1607.5
    },
    "cex": {
     "okx": {
@@ -7377,63 +7377,63 @@
      "ts_ms": 1796348025565
     }
    },
-   "total_oi_usd": 3549902171.0
+   "total_oi_usd": 3552679111.7
   },
   "HYPE": {
    "hl": {
-    "oi_usd": 1165396349.76,
+    "oi_usd": 1166653340.23,
     "funding": 1.25e-05,
     "funding_interval_h": 1,
-    "mark_px": 65.057
+    "mark_px": 65.134
    },
    "cex": {},
-   "total_oi_usd": 1165396349.76
+   "total_oi_usd": 1166653340.23
   },
   "ZEC": {
    "hl": {
-    "oi_usd": 343294848.72,
+    "oi_usd": 344552404.34,
     "funding": 1.25e-05,
     "funding_interval_h": 1,
-    "mark_px": 955.48
+    "mark_px": 958.79
    },
    "cex": {},
-   "total_oi_usd": 343294848.72
+   "total_oi_usd": 344552404.34
   },
   "SOL": {
    "hl": {
-    "oi_usd": 290132357.68,
+    "oi_usd": 290534611.95,
     "funding": 1.25e-05,
     "funding_interval_h": 1,
-    "mark_px": 68.99
+    "mark_px": 69.109
    },
    "cex": {},
-   "total_oi_usd": 290132357.68
+   "total_oi_usd": 290534611.95
   }
  },
  "liq_flow": {
   "1h": {
-   "total_usd": 3118582.45,
-   "long_usd": 1056414.65,
-   "short_usd": 2062167.8,
-   "count": 876
+   "total_usd": 3111258.79,
+   "long_usd": 1035405.5,
+   "short_usd": 2075853.29,
+   "count": 860
   },
   "4h": {
-   "total_usd": 6498600.11,
-   "long_usd": 2744548.05,
-   "short_usd": 3754052.06,
-   "count": 2037
+   "total_usd": 6280928.19,
+   "long_usd": 2513376.17,
+   "short_usd": 3767552.02,
+   "count": 1979
   },
   "12h": {
-   "total_usd": 104547494.59,
-   "long_usd": 34509848.58,
-   "short_usd": 70037646.01,
-   "count": 20041
+   "total_usd": 104658730.81,
+   "long_usd": 34522688.44,
+   "short_usd": 70136042.37,
+   "count": 20068
   },
   "24h": {
-   "total_usd": 239310487.14,
-   "long_usd": 141861178.14,
-   "short_usd": 97449309.0,
-   "count": 48121
+   "total_usd": 239438391.04,
+   "long_usd": 141874893.3,
+   "short_usd": 97563497.74,
+   "count": 48151
   }
  },
  "liq_heat": {
