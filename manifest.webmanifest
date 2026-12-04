@@ -17,8 +17,8 @@
     }
   ],
   "lang": "ja",
-  "name": "ひらきボード（試作）",
-  "short_name": "ひらきボード",
-  "start_url": "app.html",
+  "name": "CROWDX（試作）",
+  "short_name": "CROWDX",
+  "start_url": "crowdx/",
   "theme_color": "#000000"
 }
