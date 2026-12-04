@@ -19,7 +19,7 @@
   "watchlist_count": 634,
   "range_pct": 15.0,
   "source": "fast",
-  "full_collected_at_utc": "2026-12-04T00:33:19.687780+00:00"
+  "full_collected_at_utc": "2026-12-04T01:02:16.263550+00:00"
  },
  "coins": {
   "BTC": {
@@ -55,9 +55,9 @@
     "mark_px": 53076.0,
     "long_within_usd": 239415152.14,
     "short_within_usd": 75478557.17,
-    "long_beyond_usd": 502153308.21,
-    "short_beyond_usd": 748005787.78,
-    "positions_found": 1355,
+    "long_beyond_usd": 500898054.17,
+    "short_beyond_usd": 790492254.59,
+    "positions_found": 1341,
     "top_long_clusters": [
      {
       "from_pct": -8,
@@ -308,9 +308,9 @@
     "mark_px": 1612.5,
     "long_within_usd": 66987054.1,
     "short_within_usd": 44524414.17,
-    "long_beyond_usd": 411473609.88,
-    "short_beyond_usd": 413340911.54,
-    "positions_found": 617,
+    "long_beyond_usd": 408774599.93,
+    "short_beyond_usd": 418445443.44,
+    "positions_found": 623,
     "top_long_clusters": [
      {
       "from_pct": -11,
@@ -543,9 +543,9 @@
     "mark_px": 961.32,
     "long_within_usd": 4435604.44,
     "short_within_usd": 6855620.87,
-    "long_beyond_usd": 84362815.31,
-    "short_beyond_usd": 124289899.06,
-    "positions_found": 562,
+    "long_beyond_usd": 86590830.64,
+    "short_beyond_usd": 123319288.52,
+    "positions_found": 555,
     "top_long_clusters": [
      {
       "from_pct": -14,
@@ -737,9 +737,9 @@
     "mark_px": 65.504,
     "long_within_usd": 32427157.03,
     "short_within_usd": 33508405.85,
-    "long_beyond_usd": 383000107.81,
-    "short_beyond_usd": 341138616.07,
-    "positions_found": 925,
+    "long_beyond_usd": 378653909.8,
+    "short_beyond_usd": 355800900.25,
+    "positions_found": 917,
     "top_long_clusters": [
      {
       "from_pct": -13,
@@ -7526,147 +7526,147 @@
    "tone": "pos"
   },
   {
-   "ts": "10:00",
-   "text": "MU LIQ BURST $599K",
-   "tone": "neg"
+   "ts": "10:02",
+   "text": "BTC LONG CLUSTER +$75.7M (-8%)",
+   "tone": "neu"
   },
   {
-   "ts": "10:00",
-   "text": "SNDK LIQ BURST $311K",
-   "tone": "neg"
+   "ts": "10:02",
+   "text": "BTC LONG CLUSTER -$75.4M (-9%)",
+   "tone": "neu"
   },
   {
-   "ts": "09:36",
-   "text": "BTC LONG CLOSE $15.4M",
-   "tone": "neg"
+   "ts": "10:02",
+   "text": "BTC SHORT CLUSTER -$45.2M (14%)",
+   "tone": "neu"
   }
  ],
  "market": {
   "BTC": {
    "hl": {
-    "oi_usd": 2400470902.96,
+    "oi_usd": 2288241792.04,
     "funding": 1.25e-05,
     "funding_interval_h": 1,
-    "mark_px": 53012.0
+    "mark_px": 52443.0
    },
    "cex": {
     "okx": {
-     "ls_account": 3.8,
-     "ls_position": 0.8813286807016,
-     "oi_usd": 1962156801.4077816,
-     "funding": 7.02502409708e-05,
+     "ls_account": 3.88,
+     "ls_position": 0.8809812608848869,
+     "oi_usd": 1937999694.101322,
+     "funding": 7.09683685137e-05,
      "funding_interval_h": 8,
-     "ts_ms": 1796346225363
+     "ts_ms": 1796348025565
     },
     "bitget": {
-     "ls_account": 5.5573,
-     "ls_position": 1.0379,
-     "oi_usd": 1920567928.4,
-     "funding": 2e-05,
+     "ls_account": 5.5359,
+     "ls_position": 1.0374,
+     "oi_usd": 1889795920.38,
+     "funding": 1.9e-05,
      "funding_interval_h": 8,
-     "ts_ms": 1796346225363
+     "ts_ms": 1796348025565
     },
     "gate": {
-     "ls_account": 2.4152334152334154,
-     "ls_position": 0.7586295511206133,
-     "oi_usd": 651536616.0,
-     "funding": 0.0001,
+     "ls_account": 2.457369323050557,
+     "ls_position": 0.7472426685024204,
+     "oi_usd": 649812882.0,
+     "funding": 6.72e-05,
      "funding_interval_h": 8,
-     "ts_ms": 1796346225363
+     "ts_ms": 1796348025565
     }
    },
-   "total_oi_usd": 6934732248.77
+   "total_oi_usd": 6765850288.52
   },
   "ETH": {
    "hl": {
-    "oi_usd": 1234874833.57,
+    "oi_usd": 1224993222.02,
     "funding": 1.25e-05,
     "funding_interval_h": 1,
-    "mark_px": 1610.4
+    "mark_px": 1599.0
    },
    "cex": {
     "okx": {
-     "ls_account": 3.46,
-     "ls_position": 0.8647520841783143,
-     "oi_usd": 1141044717.4667222,
+     "ls_account": 3.48,
+     "ls_position": 0.86485714461458,
+     "oi_usd": 1127562283.8975523,
      "funding": 0.0001,
      "funding_interval_h": 8,
-     "ts_ms": 1796346225363
+     "ts_ms": 1796348025565
     },
     "bitget": {
-     "ls_account": 5.4474,
-     "ls_position": 1.1574,
-     "oi_usd": 1133881707.86,
+     "ls_account": 5.402,
+     "ls_position": 1.1626,
+     "oi_usd": 1115658682.6,
      "funding": 0.0001,
      "funding_interval_h": 8,
-     "ts_ms": 1796346225363
+     "ts_ms": 1796348025565
     },
     "gate": {
-     "ls_account": 1.9409219001610305,
-     "ls_position": 0.7597051279001941,
-     "oi_usd": 77186112.0,
+     "ls_account": 1.9740811987445581,
+     "ls_position": 0.7037499915085415,
+     "oi_usd": 77655552.0,
      "funding": 0.0001,
      "funding_interval_h": 8,
-     "ts_ms": 1796346225363
+     "ts_ms": 1796348025565
     }
    },
-   "total_oi_usd": 3586987370.9
+   "total_oi_usd": 3545869740.52
   },
   "HYPE": {
    "hl": {
-    "oi_usd": 1172669801.23,
+    "oi_usd": 1163493065.27,
     "funding": 1.25e-05,
     "funding_interval_h": 1,
-    "mark_px": 65.418
+    "mark_px": 64.947
    },
    "cex": {},
-   "total_oi_usd": 1172669801.23
+   "total_oi_usd": 1163493065.27
   },
   "ZEC": {
    "hl": {
-    "oi_usd": 345136269.35,
+    "oi_usd": 341610070.92,
     "funding": 1.25e-05,
     "funding_interval_h": 1,
-    "mark_px": 958.39
+    "mark_px": 950.15
    },
    "cex": {},
-   "total_oi_usd": 345136269.35
+   "total_oi_usd": 341610070.92
   },
   "SOL": {
    "hl": {
-    "oi_usd": 291565912.82,
+    "oi_usd": 288544251.07,
     "funding": 1.25e-05,
     "funding_interval_h": 1,
-    "mark_px": 69.195
+    "mark_px": 68.643
    },
    "cex": {},
-   "total_oi_usd": 291565912.82
+   "total_oi_usd": 288544251.07
   }
  },
  "liq_flow": {
   "1h": {
-   "total_usd": 2511719.89,
-   "long_usd": 691351.06,
-   "short_usd": 1820368.83,
-   "count": 722
+   "total_usd": 2950769.07,
+   "long_usd": 1032444.24,
+   "short_usd": 1918324.83,
+   "count": 868
   },
   "4h": {
-   "total_usd": 5846452.7,
-   "long_usd": 2396218.56,
-   "short_usd": 3450234.14,
-   "count": 1843
+   "total_usd": 6281289.09,
+   "long_usd": 2711809.1,
+   "short_usd": 3569479.99,
+   "count": 1991
   },
   "12h": {
-   "total_usd": 104314917.74,
-   "long_usd": 34527832.74,
-   "short_usd": 69787085.0,
-   "count": 19900
+   "total_usd": 104741495.8,
+   "long_usd": 34886861.39,
+   "short_usd": 69854634.41,
+   "count": 20041
   },
   "24h": {
-   "total_usd": 238802635.41,
-   "long_usd": 141451654.67,
-   "short_usd": 97350980.74,
-   "count": 47945
+   "total_usd": 239086523.23,
+   "long_usd": 141814038.01,
+   "short_usd": 97272485.22,
+   "count": 48073
   }
  },
  "liq_heat": {
@@ -9182,6 +9182,42 @@
      943,
      47385
     ]
+   ],
+   [
+    1796346136263,
+    53035.0,
+    [
+     20455,
+     2330,
+     33155,
+     11846,
+     13980,
+     6184,
+     1536,
+     89596,
+     7834,
+     10818,
+     9563,
+     5845,
+     10297,
+     18253,
+     413,
+     0,
+     2970,
+     3590,
+     4013,
+     8364,
+     12691,
+     5673,
+     1117,
+     2048,
+     20605,
+     10587,
+     376,
+     1522,
+     1089,
+     2174
+    ]
    ]
   ],
   "ETH": [
@@ -10695,6 +10731,42 @@
      22889,
      4271,
      4953
+    ]
+   ],
+   [
+    1796346136263,
+    1612.8,
+    [
+     57,
+     2369,
+     191,
+     12475,
+     19681,
+     58,
+     10682,
+     1672,
+     644,
+     13679,
+     5042,
+     609,
+     78,
+     1,
+     4,
+     0,
+     34,
+     76,
+     4010,
+     989,
+     2081,
+     2434,
+     937,
+     1418,
+     7,
+     39,
+     3081,
+     322,
+     22589,
+     1771
     ]
    ]
   ],
@@ -12210,6 +12282,42 @@
      0,
      49
     ]
+   ],
+   [
+    1796346136263,
+    946.16,
+    [
+     29,
+     260,
+     370,
+     1949,
+     1010,
+     22,
+     2900,
+     0,
+     29,
+     94,
+     660,
+     34,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     55,
+     281,
+     357,
+     3319,
+     49,
+     87,
+     0,
+     108,
+     61,
+     1146,
+     212,
+     548
+    ]
    ]
   ],
   "HYPE": [
@@ -13723,6 +13831,42 @@
      2134,
      14228,
      17154
+    ]
+   ],
+   [
+    1796346136263,
+    65.3697,
+    [
+     496,
+     174,
+     20655,
+     417,
+     1,
+     69,
+     7951,
+     430,
+     880,
+     109,
+     464,
+     1234,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     66,
+     29,
+     0,
+     0,
+     0,
+     39,
+     0,
+     0,
+     0,
+     58,
+     16165,
+     229
     ]
    ]
   ]
