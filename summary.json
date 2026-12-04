@@ -19,7 +19,7 @@
   "watchlist_count": 630,
   "range_pct": 15.0,
   "source": "fast",
-  "full_collected_at_utc": "2026-12-04T07:14:36.420972+00:00"
+  "full_collected_at_utc": "2026-12-04T07:45:42.092926+00:00"
  },
  "coins": {
   "BTC": {
@@ -73,9 +73,9 @@
     "mark_px": 50308.0,
     "long_within_usd": 260313640.84,
     "short_within_usd": 50580682.58,
-    "long_beyond_usd": 467344049.79,
-    "short_beyond_usd": 775662061.01,
-    "positions_found": 1332,
+    "long_beyond_usd": 480592849.26,
+    "short_beyond_usd": 781218517.73,
+    "positions_found": 1335,
     "top_long_clusters": [
      {
       "from_pct": -4,
@@ -327,9 +327,9 @@
     "mark_px": 1540.5,
     "long_within_usd": 83837503.01,
     "short_within_usd": 13833285.25,
-    "long_beyond_usd": 363753118.91,
-    "short_beyond_usd": 418218756.65,
-    "positions_found": 611,
+    "long_beyond_usd": 358430718.78,
+    "short_beyond_usd": 418234922.4,
+    "positions_found": 615,
     "top_long_clusters": [
      {
       "from_pct": -7,
@@ -556,9 +556,9 @@
     "mark_px": 901.72,
     "long_within_usd": 4736921.07,
     "short_within_usd": 4017930.06,
-    "long_beyond_usd": 76074883.63,
-    "short_beyond_usd": 111774401.36,
-    "positions_found": 537,
+    "long_beyond_usd": 76480877.33,
+    "short_beyond_usd": 111035696.12,
+    "positions_found": 536,
     "top_long_clusters": [
      {
       "from_pct": -8,
@@ -767,9 +767,9 @@
     "mark_px": 63.622,
     "long_within_usd": 65587191.19,
     "short_within_usd": 15773175.22,
-    "long_beyond_usd": 337782122.87,
-    "short_beyond_usd": 347840967.09,
-    "positions_found": 898,
+    "long_beyond_usd": 356151632.87,
+    "short_beyond_usd": 368107603.91,
+    "positions_found": 916,
     "top_long_clusters": [
      {
       "from_pct": -12,
@@ -7636,10 +7636,10 @@
  "market": {
   "BTC": {
    "hl": {
-    "oi_usd": 2401432678.21,
+    "oi_usd": 2396352498.02,
     "funding": 1.25e-05,
     "funding_interval_h": 1,
-    "mark_px": 50619.0
+    "mark_px": 50742.0
    },
    "cex": {
     "okx": {
@@ -7667,14 +7667,14 @@
      "ts_ms": 1796370342175
     }
    },
-   "total_oi_usd": 6953675444.86
+   "total_oi_usd": 6948595264.67
   },
   "ETH": {
    "hl": {
-    "oi_usd": 1169609111.96,
+    "oi_usd": 1172714535.38,
     "funding": 1.25e-05,
     "funding_interval_h": 1,
-    "mark_px": 1544.2
+    "mark_px": 1548.4
    },
    "cex": {
     "okx": {
@@ -7702,63 +7702,63 @@
      "ts_ms": 1796370342175
     }
    },
-   "total_oi_usd": 3437248877.52
+   "total_oi_usd": 3440354300.94
   },
   "HYPE": {
    "hl": {
-    "oi_usd": 1169799825.92,
-    "funding": 1.81397e-05,
+    "oi_usd": 1167818561.3,
+    "funding": 1.25e-05,
     "funding_interval_h": 1,
-    "mark_px": 63.304
+    "mark_px": 63.146
    },
    "cex": {},
-   "total_oi_usd": 1169799825.92
+   "total_oi_usd": 1167818561.3
   },
   "ZEC": {
    "hl": {
-    "oi_usd": 300717874.95,
+    "oi_usd": 298613601.62,
     "funding": 1.25e-05,
     "funding_interval_h": 1,
-    "mark_px": 899.8
+    "mark_px": 898.48
    },
    "cex": {},
-   "total_oi_usd": 300717874.95
+   "total_oi_usd": 298613601.62
   },
   "SOL": {
    "hl": {
-    "oi_usd": 281434000.34,
+    "oi_usd": 281986703.1,
     "funding": 1.25e-05,
     "funding_interval_h": 1,
-    "mark_px": 66.832
+    "mark_px": 66.994
    },
    "cex": {},
-   "total_oi_usd": 281434000.34
+   "total_oi_usd": 281986703.1
   }
  },
  "liq_flow": {
   "1h": {
-   "total_usd": 4079160.52,
-   "long_usd": 3362183.03,
-   "short_usd": 716977.49,
-   "count": 890
+   "total_usd": 4166122.52,
+   "long_usd": 3361865.36,
+   "short_usd": 804257.16,
+   "count": 896
   },
   "4h": {
-   "total_usd": 11193597.78,
-   "long_usd": 8526788.23,
-   "short_usd": 2666809.55,
-   "count": 3213
+   "total_usd": 11201884.18,
+   "long_usd": 8440766.75,
+   "short_usd": 2761117.43,
+   "count": 3179
   },
   "12h": {
-   "total_usd": 43027806.44,
-   "long_usd": 21728710.8,
-   "short_usd": 21299095.64,
-   "count": 10615
+   "total_usd": 40000623.13,
+   "long_usd": 21658419.89,
+   "short_usd": 18342203.24,
+   "count": 10133
   },
   "24h": {
-   "total_usd": 227010851.05,
-   "long_usd": 128166673.27,
-   "short_usd": 98844177.78,
-   "count": 47146
+   "total_usd": 227140979.45,
+   "long_usd": 128197810.21,
+   "short_usd": 98943169.24,
+   "count": 47147
   }
  },
  "liq_heat": {
@@ -9202,6 +9202,42 @@
      524,
      8243
     ]
+   ],
+   [
+    1796370342092,
+    51120.0,
+    [
+     8705,
+     10879,
+     8936,
+     11236,
+     23512,
+     5190,
+     41086,
+     10923,
+     4394,
+     49368,
+     20597,
+     20429,
+     20862,
+     1348,
+     1233,
+     1652,
+     2484,
+     6467,
+     2198,
+     3960,
+     469,
+     1484,
+     53827,
+     4294,
+     17555,
+     840,
+     6403,
+     1991,
+     1581,
+     8501
+    ]
    ]
   ],
   "ETH": [
@@ -10643,6 +10679,42 @@
      778,
      2196,
      268
+    ]
+   ],
+   [
+    1796370342092,
+    1548.4,
+    [
+     2892,
+     9716,
+     384,
+     6,
+     5429,
+     6791,
+     13871,
+     6777,
+     28988,
+     485,
+     717,
+     511,
+     4368,
+     56,
+     403,
+     0,
+     41,
+     250,
+     0,
+     414,
+     51,
+     26,
+     1864,
+     2848,
+     983,
+     3783,
+     617,
+     1767,
+     1835,
+     991
     ]
    ]
   ],
@@ -12086,6 +12158,42 @@
      25,
      1
     ]
+   ],
+   [
+    1796370342092,
+    904.12,
+    [
+     304,
+     106,
+     47,
+     78,
+     561,
+     356,
+     358,
+     1815,
+     0,
+     281,
+     528,
+     101,
+     214,
+     2,
+     0,
+     0,
+     0,
+     0,
+     54,
+     55,
+     234,
+     9,
+     0,
+     153,
+     59,
+     881,
+     2218,
+     538,
+     27,
+     0
+    ]
    ]
   ],
   "HYPE": [
@@ -13527,6 +13635,42 @@
      13550,
      0,
      605
+    ]
+   ],
+   [
+    1796370342092,
+    63.282,
+    [
+     2818,
+     20356,
+     9963,
+     22496,
+     826,
+     21,
+     150,
+     12,
+     6514,
+     1666,
+     969,
+     2144,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     127,
+     0,
+     2,
+     5,
+     1458,
+     6,
+     0,
+     305,
+     0,
+     0,
+     0,
+     8
     ]
    ]
   ]
