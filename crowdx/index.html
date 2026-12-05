@@ -283,7 +283,6 @@
   .side-badge.long{background:color-mix(in srgb, var(--bid) 16%, transparent); color:var(--bid);}
   .side-badge.short{background:color-mix(in srgb, var(--ask) 16%, transparent); color:var(--ask);}
   .pnl-pos{color:var(--bid);} .pnl-neg{color:var(--ask);}
-  .fee-note{background:var(--fee-bg); border:1px solid var(--fee-line); border-radius:6px; padding:6px 8px; font-size:11.5px; line-height:1.6;}
   /* モーダル内の要約行（トレーリング設定など） */
   .sumrows{display:flex; flex-direction:column; gap:3px; font-size:12.5px; margin-bottom:10px;}
   .sumrows > div{display:flex; justify-content:space-between;}
@@ -782,11 +781,10 @@
     #levStatus:empty{display:none;}
     .guide-box{font-size:11.5px;}
     /* フォーム下の冗長テキスト群はモバイルでは畳む/隠す（口座情報は Account 画面と建玉カード、
-       手数料開示は「接続の詳細」内、手順ガイドは承認ステップ中だけ表示） */
+       手順ガイドは承認ステップ中だけ表示。手数料の説明文は 2026-12-05 に全廃し、開示は承認見出し・署名・規約へ集約） */
     .guide-box.is-done{display:none;}
     [data-panel="order"] .form-acct{display:none;}
     [data-panel="order"] #accountLabel{display:none;}
-    [data-panel="order"] .fee-note{margin-top:6px;}
 
     /* --- 板（公式型: Price/Size のみ・中央に現在値大きく） --- */
     [data-panel="book"]{padding:7px;}
@@ -1304,10 +1302,6 @@
             <div style="margin-top:6px;"><button id="btnDisconnect" type="button" data-i18n="wallet.disconnect">切断する</button></div>
           </div>
         </details>
-        <div class="fee-note" data-i18n-html="fee.note">
-          約定した注文には通常手数料に加えて <b>ビルダー手数料 0.015%</b>（約定額に対して）がかかり、
-          運営者に支払われます。指値が約定しなければ発生しません。
-        </div>
         <div id="levBlock">
           <label><span data-i18n="lev.label">マージン／レバレッジ</span> <span id="leverageLabel" class="mono" style="color:var(--text);">—</span></label>
           <div class="row" style="margin-top:3px; display:flex; gap:8px;">
@@ -1367,10 +1361,10 @@
           <div class="pct-marks"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
         </div>
         <label style="flex-direction:row; align-items:center; gap:6px; color:var(--text); font-size:12px;">
-          <input id="inputReduceOnly" type="checkbox" style="width:auto;"> <span data-i18n="ro.label">Reduce Only（建玉を減らすだけ・増やさない）</span>
+          <input id="inputReduceOnly" type="checkbox" style="width:auto;"> <span data-i18n="ro.label">Reduce Only</span>
         </label>
         <label style="flex-direction:row; align-items:center; gap:6px; color:var(--text); font-size:12px;">
-          <input id="inputTpslToggle" type="checkbox" style="width:auto;"> <span data-i18n="tpsl.toggle">TP/SL を付ける（利確・損切を同時に出す）</span>
+          <input id="inputTpslToggle" type="checkbox" style="width:auto;"> <span data-i18n="tpsl.toggle">TP/SL を付ける</span>
         </label>
         <div id="tpslWrap">
           <div class="row">
@@ -1418,7 +1412,7 @@
           <div><span data-i18n="info.liq">清算価格（現在の建玉）</span><b id="mInfoLiq">—</b></div>
           <div><span data-i18n="info.value">注文額（Order Value）</span><b id="mInfoValue">—</b></div>
           <div><span data-i18n="info.margin">必要証拠金（Margin Required）</span><b id="mInfoMargin">—</b></div>
-          <div><span data-i18n="info.slippage">スリッページ</span><b data-i18n="info.slippageVal">成行は最大 5% まで許容</b></div>
+          <div><span data-i18n="info.slippage">スリッページ</span><b data-i18n="info.slippageVal">最大 5%</b></div>
         </div>
         <button id="btnPlaceOrder" class="primary" disabled>発注する</button>
         <span id="orderResult" style="font-size:12px; line-height:1.6;"></span>
@@ -7541,10 +7535,8 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "guide.startTitle": "はじめるには",
       "guide.startSteps": "はじめるには（あと{n}ステップ）",
       "guide.startText": "まずウォレットを接続してください。",
-      "guide.step1Title": "ステップ 1/2：ビルダー承認",
-      "guide.step1Text": "取引のたびに 0.015% の手数料が運営者に支払われます。いつでも取り消せます。運営者があなたの資金を動かすことはできません。",
+      "guide.step1Title": "ステップ 1/2：ビルダー手数料 0.015% の承認",
       "guide.step2Title": "ステップ 2/2：agent の承認",
-      "guide.step2Text": "注文のたびに署名しなくて済むための鍵です。この画面の中だけで使われ、資金の引き出しはできません。",
       "guide.doneTitle": "準備完了",
       "guide.doneText": "取引できます。下のフォームから発注できます。",
       "guide.sentBuilder": "ビルダー承認の署名をウォレットに送りました。ウォレットで内容を確認して「署名」してください。",
@@ -7571,9 +7563,8 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "ready.label": "取引可否: ",
       "ready.ok": "取引可能",
       "ready.displayOnly": "この銘柄は v1 では表示のみ（発注未対応）",
-      "ready.incomplete": "未完了の承認があります（builder承認と agent登録が両方必要）",
+      "ready.incomplete": "承認が未完了です",
       "ready.noteDisplayOnly": "※ {label} は v1 では表示のみです（発注はパーペチュアルのみ対応）。",
-      "fee.note": "約定した注文には通常手数料に加えて <b>ビルダー手数料 0.015%</b>（約定額に対して）がかかり、運営者に支払われます。指値が約定しなければ発生しません。",
       "lev.label": "マージン／レバレッジ",
       "lev.cross": "クロス",
       "lev.isolated": "分離",
@@ -7640,8 +7631,8 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "size.pct": "サイズ割合（出金可能額に対する％）",
       "size.pctAria": "サイズ割合（％入力）",
       "size.pctSliderAria": "サイズ割合（％）",
-      "ro.label": "Reduce Only（建玉を減らすだけ・増やさない）",
-      "tpsl.toggle": "TP/SL を付ける（利確・損切を同時に出す）",
+      "ro.label": "Reduce Only",
+      "tpsl.toggle": "TP/SL を付ける",
       "tpsl.tp": "利確 TP（価格）",
       "tpsl.sl": "損切 SL（価格）",
       "tpsl.note": "TP/SL を付けると入口と同時に normalTpsl で発注します（各1つまで）。Reduce Only と TP/SL、逆指値と TP/SL は同時には使えません。",
@@ -7652,7 +7643,7 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "info.value": "注文額（Order Value）",
       "info.margin": "必要証拠金（Margin Required）",
       "info.slippage": "スリッページ",
-      "info.slippageVal": "成行は最大 5% まで許容",
+      "info.slippageVal": "最大 5%",
       "order.placeBuy": "買いを発注する",
       "order.placeSell": "売りを発注する",
       "order.estimate": "想定額 約 {usd} ／ ビルダー手数料（0.015%）約 ${fee}",
@@ -8085,10 +8076,8 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "guide.startTitle": "Getting started",
       "guide.startSteps": "Getting started ({n} steps left)",
       "guide.startText": "First, connect your wallet.",
-      "guide.step1Title": "Step 1/2: Builder approval",
-      "guide.step1Text": "A 0.015% fee on each trade is paid to the operator. You can revoke it anytime. The operator can never move your funds.",
+      "guide.step1Title": "Step 1/2: Approve the 0.015% builder fee",
       "guide.step2Title": "Step 2/2: Agent approval",
-      "guide.step2Text": "A key so you don't have to sign every order. It is used only inside this page and cannot withdraw funds.",
       "guide.doneTitle": "You're all set",
       "guide.doneText": "You can trade now. Use the form below to place orders.",
       "guide.sentBuilder": "A builder-approval signature request was sent to your wallet. Review it in your wallet and sign.",
@@ -8115,9 +8104,8 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "ready.label": "Trading: ",
       "ready.ok": "Ready to trade",
       "ready.displayOnly": "This market is view-only in v1 (ordering not supported)",
-      "ready.incomplete": "Approvals incomplete (both builder approval and agent registration are required)",
+      "ready.incomplete": "Approvals incomplete",
       "ready.noteDisplayOnly": "Note: {label} is view-only in v1 (ordering is supported for perpetuals only).",
-      "fee.note": "Filled orders incur a <b>builder fee of 0.015%</b> (of the filled amount) on top of regular fees, paid to the operator. No fee is charged if a limit order does not fill.",
       "lev.label": "Margin / Leverage",
       "lev.cross": "Cross",
       "lev.isolated": "Isolated",
@@ -8184,8 +8172,8 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "size.pct": "Size % (of withdrawable)",
       "size.pctAria": "Size % (input)",
       "size.pctSliderAria": "Size %",
-      "ro.label": "Reduce Only (only reduce the position)",
-      "tpsl.toggle": "Add TP/SL (take profit & stop loss together)",
+      "ro.label": "Reduce Only",
+      "tpsl.toggle": "Add TP/SL",
       "tpsl.tp": "Take Profit TP (price)",
       "tpsl.sl": "Stop Loss SL (price)",
       "tpsl.note": "With TP/SL, they are placed together with the entry as normalTpsl (one each). Reduce Only + TP/SL, and stop orders + TP/SL, cannot be combined.",
@@ -8196,7 +8184,7 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "info.value": "Order Value",
       "info.margin": "Margin Required",
       "info.slippage": "Slippage",
-      "info.slippageVal": "Market orders allow up to 5%",
+      "info.slippageVal": "Up to 5%",
       "order.placeBuy": "Place Buy Order",
       "order.placeSell": "Place Sell Order",
       "order.estimate": "Est. {usd} / Builder fee (0.015%) ≈ ${fee}",
@@ -8629,10 +8617,8 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "guide.startTitle": "开始使用",
       "guide.startSteps": "开始使用（还剩 {n} 步）",
       "guide.startText": "请先连接您的钱包。",
-      "guide.step1Title": "步骤 1/2：构建者批准",
-      "guide.step1Text": "每笔交易将向运营方支付 0.015% 的费用。您可以随时撤销。运营方无法动用您的资金。",
+      "guide.step1Title": "步骤 1/2：批准 0.015% 构建者费用",
       "guide.step2Title": "步骤 2/2：Agent 批准",
-      "guide.step2Text": "这是让您无需为每笔订单签名的密钥。它仅在本页面内使用，无法提取资金。",
       "guide.doneTitle": "准备完成",
       "guide.doneText": "现在可以交易了。使用下方表单下单。",
       "guide.sentBuilder": "已向您的钱包发送构建者批准的签名请求。请在钱包中确认内容并签名。",
@@ -8659,9 +8645,8 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "ready.label": "可否交易：",
       "ready.ok": "可交易",
       "ready.displayOnly": "该市场在 v1 中仅供查看（不支持下单）",
-      "ready.incomplete": "尚有未完成的批准（需要构建者批准和 Agent 注册）",
+      "ready.incomplete": "批准未完成",
       "ready.noteDisplayOnly": "※ {label} 在 v1 中仅供查看（仅支持永续合约下单）。",
-      "fee.note": "成交的订单除常规手续费外，还需支付<b>构建者费用 0.015%</b>（按成交金额计算），支付给运营方。限价单未成交时不产生该费用。",
       "lev.label": "保证金/杠杆",
       "lev.cross": "全仓",
       "lev.isolated": "逐仓",
@@ -8728,8 +8713,8 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "size.pct": "仓位比例（占可提现金额 %）",
       "size.pctAria": "仓位比例（% 输入）",
       "size.pctSliderAria": "仓位比例（%）",
-      "ro.label": "Reduce Only（只减仓，不增仓）",
-      "tpsl.toggle": "添加 TP/SL（同时下止盈止损）",
+      "ro.label": "Reduce Only",
+      "tpsl.toggle": "添加 TP/SL",
       "tpsl.tp": "止盈 TP（价格）",
       "tpsl.sl": "止损 SL（价格）",
       "tpsl.note": "添加 TP/SL 后，将与入场单同时以 normalTpsl 方式下单（各最多 1 个）。Reduce Only 与 TP/SL、止损单与 TP/SL 不能同时使用。",
@@ -8740,7 +8725,7 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "info.value": "订单金额 (Order Value)",
       "info.margin": "所需保证金 (Margin Required)",
       "info.slippage": "滑点",
-      "info.slippageVal": "市价单最多允许 5%",
+      "info.slippageVal": "最多 5%",
       "order.placeBuy": "下买单",
       "order.placeSell": "下卖单",
       "order.estimate": "预计约 {usd} / 构建者费用 (0.015%) 约 ${fee}",
@@ -9173,10 +9158,8 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "guide.startTitle": "시작하기",
       "guide.startSteps": "시작하기({n}단계 남음)",
       "guide.startText": "먼저 지갑을 연결하세요.",
-      "guide.step1Title": "1/2단계: 빌더 승인",
-      "guide.step1Text": "거래할 때마다 0.015%의 수수료가 운영자에게 지급됩니다. 언제든 취소할 수 있습니다. 운영자가 자금을 움직일 수는 없습니다.",
+      "guide.step1Title": "1/2단계: 빌더 수수료 0.015% 승인",
       "guide.step2Title": "2/2단계: Agent 승인",
-      "guide.step2Text": "주문할 때마다 서명하지 않아도 되게 하는 키입니다. 이 화면 안에서만 사용되며 자금 출금은 할 수 없습니다.",
       "guide.doneTitle": "준비 완료",
       "guide.doneText": "거래할 수 있습니다. 아래 양식에서 주문하세요.",
       "guide.sentBuilder": "빌더 승인 서명을 지갑으로 보냈습니다. 지갑에서 내용을 확인하고 \"서명\"하세요.",
@@ -9203,9 +9186,8 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "ready.label": "거래 가능 여부: ",
       "ready.ok": "거래 가능",
       "ready.displayOnly": "이 종목은 v1에서 조회 전용입니다(주문 미지원)",
-      "ready.incomplete": "미완료된 승인이 있습니다(빌더 승인과 Agent 등록 모두 필요)",
+      "ready.incomplete": "승인 미완료",
       "ready.noteDisplayOnly": "※ {label}은(는) v1에서 조회 전용입니다(주문은 무기한 계약만 지원).",
-      "fee.note": "체결된 주문에는 일반 수수료에 더해 <b>빌더 수수료 0.015%</b>(체결 금액 기준)가 부과되어 운영자에게 지급됩니다. 지정가 주문이 체결되지 않으면 발생하지 않습니다.",
       "lev.label": "마진/레버리지",
       "lev.cross": "크로스",
       "lev.isolated": "격리",
@@ -9272,8 +9254,8 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "size.pct": "크기 비율(출금 가능액 대비 %)",
       "size.pctAria": "크기 비율(% 입력)",
       "size.pctSliderAria": "크기 비율(%)",
-      "ro.label": "Reduce Only(포지션을 줄이기만 함)",
-      "tpsl.toggle": "TP/SL 추가(익절·손절 동시 주문)",
+      "ro.label": "Reduce Only",
+      "tpsl.toggle": "TP/SL 추가",
       "tpsl.tp": "익절 TP(가격)",
       "tpsl.sl": "손절 SL(가격)",
       "tpsl.note": "TP/SL을 추가하면 진입과 동시에 normalTpsl로 주문합니다(각 1개까지). Reduce Only와 TP/SL, 스톱 주문과 TP/SL은 동시에 사용할 수 없습니다.",
@@ -9284,7 +9266,7 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
       "info.value": "주문 금액(Order Value)",
       "info.margin": "필요 증거금(Margin Required)",
       "info.slippage": "슬리피지",
-      "info.slippageVal": "시장가는 최대 5%까지 허용",
+      "info.slippageVal": "최대 5%",
       "order.placeBuy": "매수 주문",
       "order.placeSell": "매도 주문",
       "order.estimate": "예상 약 {usd} / 빌더 수수료(0.015%) 약 ${fee}",
@@ -11708,6 +11690,8 @@ window.COIN_LOGOS = {
     function updateGuide(agentOk) {
       const title = $("guideTitle"), text = $("guideText");
       if (!title || !text) return;
+      // 承認ステップ中は説明文を出さず見出しだけにする（本人の指示 2026-12-05: 説明文の削減）
+      const setText = (msg) => { text.textContent = msg || ""; text.style.display = msg ? "" : "none"; };
       const gb = $("guideBox");
       if (gb) gb.classList.remove("is-done"); // 完了状態の時だけ付け直す（モバイルでは完了ガイドを隠す）
       // 未接続なら発注パネルを畳む（モバイルCSSが .nc を見てフォーム本体を隠す。PCでは無効）
@@ -11719,28 +11703,28 @@ window.COIN_LOGOS = {
       const builderOk = S.builderFeeApproved >= cfg.builderFeeTenthsBp;
       if (!S.mainAddress) {
         title.textContent = t("guide.startTitle", { n: 3 });
-        text.textContent = t("guide.startText");
+        setText(t("guide.startText"));
         const b = $("btnConnect"); if (b) b.classList.add("guide-next");
         return;
       }
       if (!builderOk) {
         setTechDetails(true); // 承認ボタンが見えるよう詳細を開く
         title.textContent = t("guide.step1Title");
-        text.textContent = t("guide.step1Text");
+        setText("");
         const b = $("btnApproveBuilder"); if (b && !b.disabled) b.classList.add("guide-next");
         return;
       }
       if (!agentOk) {
         setTechDetails(true);
         title.textContent = t("guide.step2Title");
-        text.textContent = t("guide.step2Text");
+        setText("");
         const b = $("btnApproveAgent"); if (b && !b.disabled) b.classList.add("guide-next");
         return;
       }
       setTechDetails(false); // 完了後は技術詳細を畳んでサマリだけにする
       if (gb) gb.classList.add("is-done");
       title.textContent = t("guide.doneTitle");
-      text.textContent = t("guide.doneText");
+      setText(t("guide.doneText"));
     }
     let guideFlowBusy = false;
     async function continueGuideFlow() {
@@ -11838,21 +11822,22 @@ window.COIN_LOGOS = {
       if (!S.mainAddress) return;
       try {
         const fee = await HLClient.Info.maxBuilderFee(S.mainAddress, cfg.builderAddress);
+        // 返値は tenths bp（10 = 1bp = 0.01%）。%表示への換算は /1000（/100 だと10倍になるバグを 2026-12-05 修正）
         S.builderFeeApproved = Number(fee);
         if (/^0x0+$/.test(cfg.builderAddress)) {
           $("builderStatus").innerHTML = '<span class="warn">' + t("builder.addrUnset") + "</span>";
           $("btnApproveBuilder").disabled = true;
         } else if (S.builderFeeApproved >= cfg.builderFeeTenthsBp) {
           saveBuilderApproved(S.builderFeeApproved); // 承認済み料率を端末に記録（チェーン値と同期）
-          $("builderStatus").innerHTML = '<span class="ok">' + t("builder.approved", { pct: S.builderFeeApproved / 100 }) + "</span>";
+          $("builderStatus").innerHTML = '<span class="ok">' + t("builder.approved", { pct: S.builderFeeApproved / 1000 }) + "</span>";
           $("btnApproveBuilder").disabled = true;
         } else if (savedBuilderApproved() > 0) {
           // この端末で以前承認したのに現行料率に届かない = 料率変更による再承認が必要な状態。
           // ガイド（updateGuide）も step1 に戻り、承認ボタンから再承認へ進める。
-          $("builderStatus").innerHTML = '<span class="ng">' + t("builder.rateRaised", { cur: S.builderFeeApproved / 100 }) + "</span>";
+          $("builderStatus").innerHTML = '<span class="ng">' + t("builder.rateRaised", { cur: S.builderFeeApproved / 1000 }) + "</span>";
           $("btnApproveBuilder").disabled = false;
         } else {
-          $("builderStatus").innerHTML = '<span class="ng">' + t("builder.notApproved", { cur: S.builderFeeApproved / 100 }) + "</span>";
+          $("builderStatus").innerHTML = '<span class="ng">' + t("builder.notApproved", { cur: S.builderFeeApproved / 1000 }) + "</span>";
           $("btnApproveBuilder").disabled = false;
         }
       } catch (e) {
@@ -15969,9 +15954,6 @@ window.COIN_LOGOS = {
         if (levDiv) levDiv.style.display = "none"; // ラベル＋スライダーは畳む（数値入力は上段に残す）
         for (const id of ["accountLabel", "guideBox"]) { const el = $(id); if (el) form.appendChild(el); }
         const sl = $("techDetails") || form.querySelector(".statusline"); if (sl) form.appendChild(sl);
-        // 手数料開示はモバイルではフォームの平文から「接続の詳細」の折りたたみ内へ移す（開示自体は残す）
-        const fn = form.querySelector(".fee-note");
-        if (fn) { const td = $("techDetails"); if (td) td.appendChild(fn); else form.appendChild(fn); }
       }
       const autoApplyLev = () => {
         const b = $("btnSetLeverage");
@@ -16332,7 +16314,7 @@ window.COIN_LOGOS = {
  "generated_from": {
   "whale_snapshot": "fast/snapshot_2026-12-05T00-15-07Z.json",
   "whale_prev_snapshot": "fast/snapshot_2026-12-05T00-05-09Z.json",
-  "liq_snapshot": "snapshot_2026-12-05T00-07-26Z.json"
+  "liq_snapshot": "snapshot_2026-12-05T00-17-26Z.json"
  },
  "whale_meta": {
   "taken_at_utc": "2026-12-05T00:15:07.057992+00:00",
@@ -16344,7 +16326,7 @@ window.COIN_LOGOS = {
   "full_sample_size": 911
  },
  "liq_meta": {
-  "collected_at_utc": "2026-12-05T00:07:26.134664+00:00",
+  "collected_at_utc": "2026-12-05T00:17:26.810639+00:00",
   "addresses_polled": 582,
   "watchlist_count": 582,
   "range_pct": 15.0,
@@ -16400,9 +16382,9 @@ window.COIN_LOGOS = {
     }
    },
    "liq": {
-    "mark_px": 44773.0,
-    "long_within_usd": 134201708.05,
-    "short_within_usd": 21725910.26,
+    "mark_px": 45193.8,
+    "long_within_usd": 85325028.96,
+    "short_within_usd": 17475730.99,
     "long_beyond_usd": 590637030.4,
     "short_beyond_usd": 680921489.07,
     "positions_found": 1390,
@@ -16410,222 +16392,222 @@ window.COIN_LOGOS = {
      {
       "from_pct": -15,
       "to_pct": -14,
-      "price_from": 38057.05,
-      "price_to": 38504.78,
-      "usd": 57934561.25
+      "price_from": 38414.73,
+      "price_to": 38866.668,
+      "usd": 16377821.09
      },
      {
-      "from_pct": -12,
-      "to_pct": -11,
-      "price_from": 39400.24,
-      "price_to": 39847.97,
-      "usd": 12884418.89
+      "from_pct": -13,
+      "to_pct": -12,
+      "price_from": 39318.606,
+      "price_to": 39770.544,
+      "usd": 13083256.81
      },
      {
-      "from_pct": -14,
-      "to_pct": -13,
-      "price_from": 38504.78,
-      "price_to": 38952.51,
-      "usd": 12862550.31
+      "from_pct": -6,
+      "to_pct": -5,
+      "price_from": 42482.172,
+      "price_to": 42934.11,
+      "usd": 9639607.39
      }
     ],
     "top_short_clusters": [
      {
-      "from_pct": 3,
-      "to_pct": 4,
-      "price_from": 46116.19,
-      "price_to": 46563.92,
-      "usd": 3982175.65
+      "from_pct": 2,
+      "to_pct": 3,
+      "price_from": 46097.676,
+      "price_to": 46549.614,
+      "usd": 3160202.02
      },
      {
       "from_pct": 4,
       "to_pct": 5,
-      "price_from": 46563.92,
-      "price_to": 47011.65,
-      "usd": 3855976.42
+      "price_from": 47001.552,
+      "price_to": 47453.49,
+      "usd": 2762314.87
      },
      {
       "from_pct": 14,
       "to_pct": 15,
-      "price_from": 51041.22,
-      "price_to": 51488.95,
-      "usd": 2586686.6
+      "price_from": 51520.932,
+      "price_to": 51972.87,
+      "usd": 2590067.98
      }
     ],
     "buckets": [
      {
       "from_pct": -15,
       "to_pct": -14,
-      "long_usd": 57934561.25,
+      "long_usd": 16377821.09,
       "short_usd": 0.0
      },
      {
       "from_pct": -14,
       "to_pct": -13,
-      "long_usd": 12862550.31,
+      "long_usd": 7474679.3,
       "short_usd": 0.0
      },
      {
       "from_pct": -13,
       "to_pct": -12,
-      "long_usd": 4028325.07,
+      "long_usd": 13083256.81,
       "short_usd": 0.0
      },
      {
       "from_pct": -12,
       "to_pct": -11,
-      "long_usd": 12884418.89,
+      "long_usd": 6964372.16,
       "short_usd": 0.0
      },
      {
       "from_pct": -11,
       "to_pct": -10,
-      "long_usd": 8344496.71,
+      "long_usd": 3433140.73,
       "short_usd": 0.0
      },
      {
       "from_pct": -10,
       "to_pct": -9,
-      "long_usd": 3466894.42,
+      "long_usd": 9311961.41,
       "short_usd": 0.0
      },
      {
       "from_pct": -9,
       "to_pct": -8,
-      "long_usd": 8864034.37,
+      "long_usd": 3240959.9,
       "short_usd": 0.0
      },
      {
       "from_pct": -8,
       "to_pct": -7,
-      "long_usd": 2581458.57,
+      "long_usd": 948291.65,
       "short_usd": 0.0
      },
      {
       "from_pct": -7,
       "to_pct": -6,
-      "long_usd": 1135080.48,
+      "long_usd": 7146793.73,
       "short_usd": 0.0
      },
      {
       "from_pct": -6,
       "to_pct": -5,
-      "long_usd": 7025051.73,
+      "long_usd": 9639607.39,
       "short_usd": 0.0
      },
      {
       "from_pct": -5,
       "to_pct": -4,
-      "long_usd": 9377158.13,
+      "long_usd": 1900477.59,
       "short_usd": 0.0
      },
      {
       "from_pct": -4,
       "to_pct": -3,
-      "long_usd": 993363.04,
+      "long_usd": 1135158.97,
       "short_usd": 0.0
      },
      {
       "from_pct": -3,
       "to_pct": -2,
-      "long_usd": 420484.15,
+      "long_usd": 1369235.04,
       "short_usd": 0.0
      },
      {
       "from_pct": -2,
       "to_pct": -1,
-      "long_usd": 1669925.42,
+      "long_usd": 3299273.2,
       "short_usd": 0.0
      },
      {
-      "from_pct": -1,
-      "to_pct": 0,
-      "long_usd": 2613905.52,
-      "short_usd": 0.0
+      "from_pct": 0,
+      "to_pct": 1,
+      "long_usd": 0.0,
+      "short_usd": 860386.51
      },
      {
       "from_pct": 1,
       "to_pct": 2,
       "long_usd": 0.0,
-      "short_usd": 908713.78
+      "short_usd": 692672.02
      },
      {
       "from_pct": 2,
       "to_pct": 3,
       "long_usd": 0.0,
-      "short_usd": 547946.94
+      "short_usd": 3160202.02
      },
      {
       "from_pct": 3,
       "to_pct": 4,
       "long_usd": 0.0,
-      "short_usd": 3982175.65
+      "short_usd": 1805690.26
      },
      {
       "from_pct": 4,
       "to_pct": 5,
       "long_usd": 0.0,
-      "short_usd": 3855976.42
+      "short_usd": 2762314.87
      },
      {
       "from_pct": 5,
       "to_pct": 6,
       "long_usd": 0.0,
-      "short_usd": 1988467.34
+      "short_usd": 88255.13
      },
      {
       "from_pct": 6,
       "to_pct": 7,
       "long_usd": 0.0,
-      "short_usd": 1031121.69
+      "short_usd": 440265.91
      },
      {
       "from_pct": 7,
       "to_pct": 8,
       "long_usd": 0.0,
-      "short_usd": 899618.67
+      "short_usd": 1150834.73
      },
      {
       "from_pct": 8,
       "to_pct": 9,
       "long_usd": 0.0,
-      "short_usd": 2083893.47
+      "short_usd": 731059.32
      },
      {
       "from_pct": 9,
       "to_pct": 10,
       "long_usd": 0.0,
-      "short_usd": 756113.97
+      "short_usd": 156883.16
      },
      {
       "from_pct": 10,
       "to_pct": 11,
       "long_usd": 0.0,
-      "short_usd": 180303.26
+      "short_usd": 1191699.42
      },
      {
       "from_pct": 11,
       "to_pct": 12,
       "long_usd": 0.0,
-      "short_usd": 1174785.3
+      "short_usd": 1289058.07
      },
      {
       "from_pct": 12,
       "to_pct": 13,
       "long_usd": 0.0,
-      "short_usd": 1196065.1
+      "short_usd": 528828.74
      },
      {
       "from_pct": 13,
       "to_pct": 14,
       "long_usd": 0.0,
-      "short_usd": 534042.07
+      "short_usd": 27512.85
      },
      {
       "from_pct": 14,
       "to_pct": 15,
       "long_usd": 0.0,
-      "short_usd": 2586686.6
+      "short_usd": 2590067.98
      }
     ]
    }
@@ -16660,9 +16642,9 @@ window.COIN_LOGOS = {
     }
    },
    "liq": {
-    "mark_px": 1410.0,
-    "long_within_usd": 168136488.9,
-    "short_within_usd": 3567042.26,
+    "mark_px": 1416.8,
+    "long_within_usd": 131930559.9,
+    "short_within_usd": 3616140.63,
     "long_beyond_usd": 230514068.06,
     "short_beyond_usd": 384746823.43,
     "positions_found": 605,
@@ -16670,186 +16652,174 @@ window.COIN_LOGOS = {
      {
       "from_pct": -15,
       "to_pct": -14,
-      "price_from": 1198.5,
-      "price_to": 1212.6,
-      "usd": 74023895.46
+      "price_from": 1204.28,
+      "price_to": 1218.448,
+      "usd": 62760879.06
      },
      {
       "from_pct": -12,
       "to_pct": -11,
-      "price_from": 1240.8,
-      "price_to": 1254.9,
-      "usd": 42362182.29
+      "price_from": 1246.784,
+      "price_to": 1260.952,
+      "usd": 42517528.2
      },
      {
-      "from_pct": -2,
-      "to_pct": -1,
-      "price_from": 1381.8,
-      "price_to": 1395.9,
-      "usd": 30061537.45
+      "from_pct": -14,
+      "to_pct": -13,
+      "price_from": 1218.448,
+      "price_to": 1232.616,
+      "usd": 7054366.12
      }
     ],
     "top_short_clusters": [
      {
       "from_pct": 13,
       "to_pct": 14,
-      "price_from": 1593.3,
-      "price_to": 1607.4,
-      "usd": 1817642.76
+      "price_from": 1600.984,
+      "price_to": 1615.152,
+      "usd": 1814357.73
      },
      {
       "from_pct": 9,
       "to_pct": 10,
-      "price_from": 1536.9,
-      "price_to": 1551.0,
-      "usd": 898290.98
+      "price_from": 1544.312,
+      "price_to": 1558.48,
+      "usd": 907069.48
      },
      {
       "from_pct": 8,
       "to_pct": 9,
-      "price_from": 1522.8,
-      "price_to": 1536.9,
-      "usd": 406668.19
+      "price_from": 1530.144,
+      "price_to": 1544.312,
+      "usd": 410111.9
      }
     ],
     "buckets": [
      {
       "from_pct": -15,
       "to_pct": -14,
-      "long_usd": 74023895.46,
+      "long_usd": 62760879.06,
       "short_usd": 0.0
      },
      {
       "from_pct": -14,
       "to_pct": -13,
-      "long_usd": 3843157.95,
+      "long_usd": 7054366.12,
       "short_usd": 0.0
      },
      {
       "from_pct": -13,
       "to_pct": -12,
-      "long_usd": 9177351.66,
+      "long_usd": 6377999.04,
       "short_usd": 0.0
      },
      {
       "from_pct": -12,
       "to_pct": -11,
-      "long_usd": 42362182.29,
+      "long_usd": 42517528.2,
       "short_usd": 0.0
      },
      {
       "from_pct": -11,
       "to_pct": -10,
-      "long_usd": 264325.08,
-      "short_usd": 0.0
-     },
-     {
-      "from_pct": -10,
-      "to_pct": -9,
-      "long_usd": 86129.44,
+      "long_usd": 159191.44,
       "short_usd": 0.0
      },
      {
       "from_pct": -9,
       "to_pct": -8,
-      "long_usd": 3681332.05,
+      "long_usd": 4057891.76,
       "short_usd": 0.0
      },
      {
       "from_pct": -8,
       "to_pct": -7,
-      "long_usd": 900403.38,
+      "long_usd": 614496.8,
       "short_usd": 0.0
      },
      {
       "from_pct": -7,
       "to_pct": -6,
-      "long_usd": 2552406.21,
+      "long_usd": 2517610.98,
       "short_usd": 0.0
      },
      {
       "from_pct": -6,
       "to_pct": -5,
-      "long_usd": 180939.35,
+      "long_usd": 423059.76,
       "short_usd": 0.0
      },
      {
       "from_pct": -5,
       "to_pct": -4,
-      "long_usd": 187994.99,
+      "long_usd": 189571.08,
       "short_usd": 0.0
      },
      {
       "from_pct": -4,
       "to_pct": -3,
-      "long_usd": 306208.17,
+      "long_usd": 146767.98,
       "short_usd": 0.0
      },
      {
       "from_pct": -3,
       "to_pct": -2,
-      "long_usd": 102311.81,
-      "short_usd": 0.0
-     },
-     {
-      "from_pct": -2,
-      "to_pct": -1,
-      "long_usd": 30061537.45,
-      "short_usd": 0.0
-     },
-     {
-      "from_pct": -1,
-      "to_pct": 0,
-      "long_usd": 406313.6,
+      "long_usd": 5111197.69,
       "short_usd": 0.0
      },
      {
       "from_pct": 1,
       "to_pct": 2,
       "long_usd": 0.0,
-      "short_usd": 5254.51
+      "short_usd": 5276.11
      },
      {
       "from_pct": 2,
       "to_pct": 3,
       "long_usd": 0.0,
-      "short_usd": 34363.88
-     },
-     {
-      "from_pct": 6,
-      "to_pct": 7,
-      "long_usd": 0.0,
-      "short_usd": 2814.4
+      "short_usd": 48825.95
      },
      {
       "from_pct": 8,
       "to_pct": 9,
       "long_usd": 0.0,
-      "short_usd": 406668.19
+      "short_usd": 410111.9
      },
      {
       "from_pct": 9,
       "to_pct": 10,
       "long_usd": 0.0,
-      "short_usd": 898290.98
+      "short_usd": 907069.48
+     },
+     {
+      "from_pct": 10,
+      "to_pct": 11,
+      "long_usd": 0.0,
+      "short_usd": 353900.0
      },
      {
       "from_pct": 11,
       "to_pct": 12,
       "long_usd": 0.0,
-      "short_usd": 350400.0
+      "short_usd": 10974.08
      },
      {
       "from_pct": 12,
       "to_pct": 13,
       "long_usd": 0.0,
-      "short_usd": 51607.54
+      "short_usd": 63578.15
      },
      {
       "from_pct": 13,
       "to_pct": 14,
       "long_usd": 0.0,
-      "short_usd": 1817642.76
+      "short_usd": 1814357.73
+     },
+     {
+      "from_pct": 14,
+      "to_pct": 15,
+      "long_usd": 0.0,
+      "short_usd": 2047.22
      }
     ]
    }
@@ -16878,9 +16848,9 @@ window.COIN_LOGOS = {
     }
    },
    "liq": {
-    "mark_px": 911.4555,
-    "long_within_usd": 36115553.08,
-    "short_within_usd": 6547763.85,
+    "mark_px": 908.0664,
+    "long_within_usd": 36112083.38,
+    "short_within_usd": 4676569.37,
     "long_beyond_usd": 54711130.23,
     "short_beyond_usd": 106575910.58,
     "positions_found": 526,
@@ -16888,180 +16858,174 @@ window.COIN_LOGOS = {
      {
       "from_pct": -5,
       "to_pct": -4,
-      "price_from": 865.8827,
-      "price_to": 874.9973,
-      "usd": 13563500.61
+      "price_from": 862.6631,
+      "price_to": 871.7437,
+      "usd": 13480259.82
      },
      {
-      "from_pct": -13,
-      "to_pct": -12,
-      "price_from": 792.9663,
-      "price_to": 802.0808,
-      "usd": 7360437.07
+      "from_pct": -12,
+      "to_pct": -11,
+      "price_from": 799.0984,
+      "price_to": 808.1791,
+      "usd": 9846931.67
      },
      {
       "from_pct": -11,
       "to_pct": -10,
-      "price_from": 811.1954,
-      "price_to": 820.31,
-      "usd": 2917375.58
+      "price_from": 808.1791,
+      "price_to": 817.2598,
+      "usd": 3028660.31
      }
     ],
     "top_short_clusters": [
      {
-      "from_pct": 10,
-      "to_pct": 11,
-      "price_from": 1002.6011,
-      "price_to": 1011.7156,
-      "usd": 2290303.79
-     },
-     {
-      "from_pct": 4,
-      "to_pct": 5,
-      "price_from": 947.9137,
-      "price_to": 957.0283,
-      "usd": 1866815.05
+      "from_pct": 11,
+      "to_pct": 12,
+      "price_from": 1007.9537,
+      "price_to": 1017.0344,
+      "usd": 2267400.0
      },
      {
       "from_pct": 14,
       "to_pct": 15,
-      "price_from": 1039.0593,
-      "price_to": 1048.1738,
-      "usd": 1544393.65
+      "price_from": 1035.1957,
+      "price_to": 1044.2764,
+      "usd": 1415567.82
+     },
+     {
+      "from_pct": 8,
+      "to_pct": 9,
+      "price_from": 980.7117,
+      "price_to": 989.7924,
+      "usd": 273008.05
      }
     ],
     "buckets": [
      {
       "from_pct": -15,
       "to_pct": -14,
-      "long_usd": 537682.57,
+      "long_usd": 802042.45,
       "short_usd": 0.0
      },
      {
       "from_pct": -14,
       "to_pct": -13,
-      "long_usd": 1884626.67,
+      "long_usd": 18150.05,
       "short_usd": 0.0
      },
      {
       "from_pct": -13,
       "to_pct": -12,
-      "long_usd": 7360437.07,
+      "long_usd": 1725627.44,
       "short_usd": 0.0
      },
      {
       "from_pct": -12,
       "to_pct": -11,
-      "long_usd": 2564505.08,
+      "long_usd": 9846931.67,
       "short_usd": 0.0
      },
      {
       "from_pct": -11,
       "to_pct": -10,
-      "long_usd": 2917375.58,
+      "long_usd": 3028660.31,
       "short_usd": 0.0
      },
      {
       "from_pct": -10,
       "to_pct": -9,
-      "long_usd": 1864778.1,
+      "long_usd": 611749.07,
       "short_usd": 0.0
      },
      {
       "from_pct": -9,
       "to_pct": -8,
-      "long_usd": 796952.7,
+      "long_usd": 2010121.01,
       "short_usd": 0.0
      },
      {
       "from_pct": -8,
       "to_pct": -7,
-      "long_usd": 1003114.27,
+      "long_usd": 773170.81,
       "short_usd": 0.0
      },
      {
       "from_pct": -7,
       "to_pct": -6,
-      "long_usd": 58802.53,
+      "long_usd": 232809.43,
       "short_usd": 0.0
      },
      {
       "from_pct": -6,
       "to_pct": -5,
-      "long_usd": 2332951.93,
+      "long_usd": 2356200.72,
       "short_usd": 0.0
      },
      {
       "from_pct": -5,
       "to_pct": -4,
-      "long_usd": 13563500.61,
+      "long_usd": 13480259.82,
       "short_usd": 0.0
      },
      {
       "from_pct": -4,
       "to_pct": -3,
-      "long_usd": 1230825.98,
+      "long_usd": 1226360.59,
       "short_usd": 0.0
-     },
-     {
-      "from_pct": 4,
-      "to_pct": 5,
-      "long_usd": 0.0,
-      "short_usd": 1866815.05
      },
      {
       "from_pct": 5,
       "to_pct": 6,
       "long_usd": 0.0,
-      "short_usd": 14376.98
+      "short_usd": 111319.82
      },
      {
       "from_pct": 6,
       "to_pct": 7,
       "long_usd": 0.0,
-      "short_usd": 315799.19
+      "short_usd": 156178.62
      },
      {
       "from_pct": 7,
       "to_pct": 8,
       "long_usd": 0.0,
-      "short_usd": 124288.16
+      "short_usd": 113781.61
      },
      {
       "from_pct": 8,
       "to_pct": 9,
       "long_usd": 0.0,
-      "short_usd": 35958.0
+      "short_usd": 273008.05
      },
      {
       "from_pct": 9,
       "to_pct": 10,
       "long_usd": 0.0,
-      "short_usd": 194463.1
-     },
-     {
-      "from_pct": 10,
-      "to_pct": 11,
-      "long_usd": 0.0,
-      "short_usd": 2290303.79
+      "short_usd": 209084.65
      },
      {
       "from_pct": 11,
       "to_pct": 12,
       "long_usd": 0.0,
-      "short_usd": 3950.22
+      "short_usd": 2267400.0
+     },
+     {
+      "from_pct": 12,
+      "to_pct": 13,
+      "long_usd": 0.0,
+      "short_usd": 3952.39
      },
      {
       "from_pct": 13,
       "to_pct": 14,
       "long_usd": 0.0,
-      "short_usd": 157415.7
+      "short_usd": 126276.41
      },
      {
       "from_pct": 14,
       "to_pct": 15,
       "long_usd": 0.0,
-      "short_usd": 1544393.65
+      "short_usd": 1415567.82
      }
     ]
    }
@@ -17090,9 +17054,9 @@ window.COIN_LOGOS = {
     }
    },
    "liq": {
-    "mark_px": 61.192,
-    "long_within_usd": 156318770.34,
-    "short_within_usd": 4366416.29,
+    "mark_px": 61.4072,
+    "long_within_usd": 156676714.07,
+    "short_within_usd": 4391161.5,
     "long_beyond_usd": 243733153.45,
     "short_beyond_usd": 334269166.61,
     "positions_found": 915,
@@ -17100,156 +17064,162 @@ window.COIN_LOGOS = {
      {
       "from_pct": -15,
       "to_pct": -14,
-      "price_from": 52.0132,
-      "price_to": 52.6251,
-      "usd": 106119190.57
+      "price_from": 52.1961,
+      "price_to": 52.8102,
+      "usd": 105836068.78
      },
      {
       "from_pct": -11,
       "to_pct": -10,
-      "price_from": 54.4609,
-      "price_to": 55.0728,
-      "usd": 32087673.49
+      "price_from": 54.6524,
+      "price_to": 55.2665,
+      "usd": 19326146.05
      },
      {
-      "from_pct": -13,
-      "to_pct": -12,
-      "price_from": 53.237,
-      "price_to": 53.849,
-      "usd": 5429947.01
+      "from_pct": -12,
+      "to_pct": -11,
+      "price_from": 54.0383,
+      "price_to": 54.6524,
+      "usd": 13281131.2
      }
     ],
     "top_short_clusters": [
      {
-      "from_pct": 12,
-      "to_pct": 13,
-      "price_from": 68.535,
-      "price_to": 69.147,
-      "usd": 2033743.36
+      "from_pct": 11,
+      "to_pct": 12,
+      "price_from": 68.162,
+      "price_to": 68.7761,
+      "usd": 1944820.0
      },
      {
       "from_pct": 8,
       "to_pct": 9,
-      "price_from": 66.0874,
-      "price_to": 66.6993,
-      "usd": 1411464.01
+      "price_from": 66.3198,
+      "price_to": 66.9338,
+      "usd": 1412708.19
      },
      {
-      "from_pct": 10,
-      "to_pct": 11,
-      "price_from": 67.3112,
-      "price_to": 67.9231,
-      "usd": 451941.98
+      "from_pct": 9,
+      "to_pct": 10,
+      "price_from": 66.9338,
+      "price_to": 67.5479,
+      "usd": 380492.84
      }
     ],
     "buckets": [
      {
       "from_pct": -15,
       "to_pct": -14,
-      "long_usd": 106119190.57,
+      "long_usd": 105836068.78,
       "short_usd": 0.0
      },
      {
       "from_pct": -14,
       "to_pct": -13,
-      "long_usd": 92622.67,
+      "long_usd": 2250770.03,
       "short_usd": 0.0
      },
      {
       "from_pct": -13,
       "to_pct": -12,
-      "long_usd": 5429947.01,
+      "long_usd": 3817420.05,
       "short_usd": 0.0
      },
      {
       "from_pct": -12,
       "to_pct": -11,
-      "long_usd": 648502.07,
+      "long_usd": 13281131.2,
       "short_usd": 0.0
      },
      {
       "from_pct": -11,
       "to_pct": -10,
-      "long_usd": 32087673.49,
+      "long_usd": 19326146.05,
       "short_usd": 0.0
      },
      {
       "from_pct": -10,
       "to_pct": -9,
-      "long_usd": 269426.18,
+      "long_usd": 456872.79,
       "short_usd": 0.0
      },
      {
       "from_pct": -9,
       "to_pct": -8,
-      "long_usd": 3553773.86,
+      "long_usd": 3559846.79,
       "short_usd": 0.0
      },
      {
       "from_pct": -8,
       "to_pct": -7,
-      "long_usd": 2909844.27,
+      "long_usd": 2865399.29,
       "short_usd": 0.0
      },
      {
       "from_pct": -7,
       "to_pct": -6,
-      "long_usd": 118847.7,
+      "long_usd": 4472071.89,
       "short_usd": 0.0
      },
      {
       "from_pct": -6,
       "to_pct": -5,
-      "long_usd": 4327173.06,
+      "long_usd": 103007.54,
       "short_usd": 0.0
      },
      {
       "from_pct": -5,
       "to_pct": -4,
-      "long_usd": 83620.0,
+      "long_usd": 367983.09,
       "short_usd": 0.0
      },
      {
       "from_pct": -4,
       "to_pct": -3,
-      "long_usd": 678149.44,
+      "long_usd": 339996.57,
       "short_usd": 0.0
      },
      {
-      "from_pct": 5,
-      "to_pct": 6,
+      "from_pct": 4,
+      "to_pct": 5,
       "long_usd": 0.0,
-      "short_usd": 92555.78
+      "short_usd": 61413.0
      },
      {
       "from_pct": 6,
       "to_pct": 7,
       "long_usd": 0.0,
-      "short_usd": 93732.68
+      "short_usd": 93967.04
      },
      {
       "from_pct": 8,
       "to_pct": 9,
       "long_usd": 0.0,
-      "short_usd": 1411464.01
+      "short_usd": 1412708.19
+     },
+     {
+      "from_pct": 9,
+      "to_pct": 10,
+      "long_usd": 0.0,
+      "short_usd": 380492.84
      },
      {
       "from_pct": 10,
       "to_pct": 11,
       "long_usd": 0.0,
-      "short_usd": 451941.98
+      "short_usd": 193137.64
      },
      {
-      "from_pct": 12,
-      "to_pct": 13,
+      "from_pct": 11,
+      "to_pct": 12,
       "long_usd": 0.0,
-      "short_usd": 2033743.36
+      "short_usd": 1944820.0
      },
      {
       "from_pct": 14,
       "to_pct": 15,
       "long_usd": 0.0,
-      "short_usd": 282978.48
+      "short_usd": 304622.79
      }
     ]
    }
@@ -24110,10 +24080,10 @@ window.COIN_LOGOS = {
  "market": {
   "BTC": {
    "hl": {
-    "oi_usd": 2157712312.07,
+    "oi_usd": 2173441712.36,
     "funding": 1.25e-05,
     "funding_interval_h": 1,
-    "mark_px": 45254.1
+    "mark_px": 45309.0
    },
    "cex": {
     "okx": {
@@ -24141,14 +24111,14 @@ window.COIN_LOGOS = {
      "ts_ms": 1796429538385
     }
    },
-   "total_oi_usd": 5859679422.68
+   "total_oi_usd": 5875408822.97
   },
   "ETH": {
    "hl": {
-    "oi_usd": 1064880042.67,
+    "oi_usd": 1066029722.95,
     "funding": 1.25e-05,
     "funding_interval_h": 1,
-    "mark_px": 1419.3
+    "mark_px": 1420.3
    },
    "cex": {
     "okx": {
@@ -24176,63 +24146,63 @@ window.COIN_LOGOS = {
      "ts_ms": 1796429538385
     }
    },
-   "total_oi_usd": 3037511472.56
+   "total_oi_usd": 3038661152.84
   },
   "HYPE": {
    "hl": {
-    "oi_usd": 1147520825.95,
-    "funding": 3.17359e-05,
+    "oi_usd": 1141458616.48,
+    "funding": 2.97287e-05,
     "funding_interval_h": 1,
-    "mark_px": 61.536
+    "mark_px": 61.287
    },
    "cex": {},
-   "total_oi_usd": 1147520825.95
+   "total_oi_usd": 1141458616.48
   },
   "ZEC": {
    "hl": {
-    "oi_usd": 322399294.58,
+    "oi_usd": 320405833.73,
     "funding": 1.25e-05,
     "funding_interval_h": 1,
-    "mark_px": 908.55
+    "mark_px": 904.9
    },
    "cex": {},
-   "total_oi_usd": 322399294.58
+   "total_oi_usd": 320405833.73
   },
   "SOL": {
    "hl": {
-    "oi_usd": 228353244.96,
-    "funding": 1.11446e-05,
+    "oi_usd": 229257993.75,
+    "funding": 1.25e-05,
     "funding_interval_h": 1,
-    "mark_px": 56.986
+    "mark_px": 57.213
    },
    "cex": {},
-   "total_oi_usd": 228353244.96
+   "total_oi_usd": 229257993.75
   }
  },
  "liq_flow": {
   "1h": {
-   "total_usd": 5100596.45,
-   "long_usd": 2175504.65,
-   "short_usd": 2925091.8,
-   "count": 1097
+   "total_usd": 5172892.18,
+   "long_usd": 2180502.57,
+   "short_usd": 2992389.61,
+   "count": 1096
   },
   "4h": {
-   "total_usd": 84265392.46,
-   "long_usd": 57464855.91,
-   "short_usd": 26800536.55,
-   "count": 21409
+   "total_usd": 83565497.01,
+   "long_usd": 56672641.96,
+   "short_usd": 26892855.05,
+   "count": 21244
   },
   "12h": {
-   "total_usd": 135919588.31,
-   "long_usd": 93641015.17,
-   "short_usd": 42278573.14,
-   "count": 34785
+   "total_usd": 135624533.99,
+   "long_usd": 93662977.35,
+   "short_usd": 41961556.64,
+   "count": 34710
   },
   "24h": {
-   "total_usd": 175243067.52,
-   "long_usd": 119121900.55,
-   "short_usd": 56121166.97,
-   "count": 46914
+   "total_usd": 175217605.42,
+   "long_usd": 119143556.05,
+   "short_usd": 56074049.37,
+   "count": 46942
   }
  },
  "liq_heat": {
@@ -30727,7 +30697,7 @@ window.COIN_LOGOS = {
  },
  "liq_map": {
   "BTC": {
-   "mark": 44773.0,
+   "mark": 45193.8,
    "step_pct": 0.5,
    "bands": [
     -15.0,
@@ -30793,183 +30763,183 @@ window.COIN_LOGOS = {
    ],
    "long_tiers": [
     [
-     506118,
-     27295056,
-     20070000,
+     2418742,
+     11499461,
+     101105,
      0
     ],
     [
-     76415,
-     7506732,
-     2480240,
+     1591402,
+     286114,
+     480997,
      0
     ],
     [
-     2312786,
-     3638030,
-     0,
+     3518064,
+     564575,
+     1583190,
      0
     ],
     [
-     4659887,
-     1268675,
-     983173,
+     1699396,
+     8639,
+     100816,
      0
     ],
     [
-     387229,
-     558375,
-     1340382,
-     0
-    ],
-    [
-     1680567,
-     8543,
-     53229,
-     0
-    ],
-    [
-     8968400,
-     3129619,
-     536495,
+     9107465,
+     3208079,
+     542931,
      0
     ],
     [
      0,
      0,
-     249905,
+     224782,
      0
     ],
     [
-     6523625,
-     0,
-     472639,
-     0
-    ],
-    [
-     160363,
-     76650,
-     1111220,
-     0
-    ],
-    [
-     375782,
+     6552438,
      0,
      0,
      0
     ],
     [
-     78684,
-     77232,
-     2935197,
-     0
-    ],
-    [
-     5506462,
-     560941,
-     2379402,
-     0
-    ],
-    [
-     417230,
+     35134,
      0,
+     376800,
+     0
+    ],
+    [
+     162493,
+     77766,
      0,
      0
     ],
     [
-     1581965,
-     0,
-     32255,
+     460060,
+     78172,
+     2654649,
      0
     ],
     [
-     33773,
-     274,
-     933191,
+     5569484,
+     279907,
+     2215852,
      0
     ],
     [
-     76,
-     219902,
-     64218,
+     295084,
+     437098,
+     514537,
      0
     ],
     [
-     0,
-     704867,
-     146019,
+     2108813,
+     129576,
+     32656,
      0
     ],
     [
-     0,
-     6425192,
-     331208,
+     1876,
+     657,
+     967382,
      0
     ],
     [
-     0,
-     0,
-     268652,
-     0
-    ],
-    [
-     0,
-     264603,
-     65948,
-     0
-    ],
-    [
-     0,
-     14,
-     9046593,
+     32380,
+     641042,
+     225897,
      0
     ],
     [
      0,
      0,
-     163575,
+     48973,
      0
     ],
     [
      0,
-     646658,
-     183130,
-     0
-    ],
-    [
-     0,
-     21054,
-     26878,
-     0
-    ],
-    [
-     0,
-     94242,
-     278311,
-     0
-    ],
-    [
-     0,
-     212021,
-     394616,
-     0
-    ],
-    [
-     0,
-     44330,
-     1018959,
+     6489616,
+     626648,
      0
     ],
     [
      0,
      0,
-     618650,
+     30531,
+     0
+    ],
+    [
+     0,
+     267562,
+     66667,
      0
     ],
     [
      0,
      0,
-     1995255,
+     9305378,
+     0
+    ],
+    [
+     0,
+     70168,
+     31673,
+     0
+    ],
+    [
+     0,
+     655704,
+     1142933,
+     0
+    ],
+    [
+     0,
+     98577,
+     5768,
+     0
+    ],
+    [
+     0,
+     143430,
+     887384,
+     0
+    ],
+    [
+     0,
+     205386,
+     681148,
+     0
+    ],
+    [
+     0,
+     0,
+     482701,
+     0
+    ],
+    [
+     0,
+     0,
+     2378624,
+     0
+    ],
+    [
+     0,
+     0,
+     920649,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
      0
     ],
     [
@@ -31337,188 +31307,188 @@ window.COIN_LOGOS = {
     [
      0,
      0,
+     20429,
+     0
+    ],
+    [
+     0,
+     0,
+     839957,
+     0
+    ],
+    [
+     0,
+     0,
+     25912,
+     0
+    ],
+    [
+     0,
+     0,
+     666760,
+     0
+    ],
+    [
+     0,
+     1405724,
+     1413275,
+     0
+    ],
+    [
+     0,
+     5459,
+     335745,
+     0
+    ],
+    [
+     0,
+     32876,
+     1536575,
+     0
+    ],
+    [
+     106,
+     0,
+     236133,
+     0
+    ],
+    [
+     0,
+     3883,
+     68610,
+     0
+    ],
+    [
+     0,
+     764427,
+     1925395,
+     0
+    ],
+    [
+     0,
+     4424,
      0,
      0
     ],
     [
      0,
      0,
+     83831,
+     0
+    ],
+    [
+     0,
+     14685,
      0,
      0
     ],
     [
      0,
-     0,
-     580502,
+     58696,
+     366885,
      0
     ],
     [
      0,
      0,
-     328212,
+     657923,
      0
     ],
     [
-     0,
-     0,
-     91076,
+     451020,
+     30254,
+     11637,
      0
     ],
     [
+     285517,
      0,
-     158500,
-     298371,
-     0
-    ],
-    [
-     0,
-     1564696,
-     1220416,
-     0
-    ],
-    [
-     0,
-     61992,
-     1135071,
-     0
-    ],
-    [
-     0,
-     0,
-     3329112,
-     0
-    ],
-    [
-     105,
-     0,
-     526759,
-     0
-    ],
-    [
-     0,
-     3831,
-     1533512,
-     0
-    ],
-    [
-     0,
-     0,
-     451124,
-     0
-    ],
-    [
-     0,
-     948186,
      0,
      0
     ],
     [
      0,
+     439212,
+     6330,
+     0
+    ],
+    [
+     80302,
      0,
-     82936,
+     4460,
      0
     ],
     [
      0,
-     14541,
-     3180,
+     54722,
+     17399,
      0
     ],
     [
+     362228,
      0,
-     0,
-     881897,
-     0
-    ],
-    [
-     0,
-     0,
-     1145610,
-     0
-    ],
-    [
-     893660,
-     44624,
-     0,
-     0
-    ],
-    [
-     282169,
-     8931,
-     0,
-     0
-    ],
-    [
-     24588,
-     434156,
-     6269,
-     0
-    ],
-    [
-     82351,
-     0,
-     26729,
-     0
-    ],
-    [
-     0,
-     54041,
-     17182,
-     0
-    ],
-    [
-     357462,
-     0,
-     483313,
+     489756,
      0
     ],
     [
      0,
      0,
-     334010,
+     339716,
      0
     ],
     [
      0,
-     517090,
-     359422,
+     543388,
+     363799,
      0
     ],
     [
-     32287,
-     19857,
-     267408,
-     0
-    ],
-    [
-     0,
-     0,
-     178756,
-     0
-    ],
-    [
-     10853,
-     111190,
-     233243,
+     32625,
+     78292,
+     270954,
      0
     ],
     [
      0,
      0,
-     114875,
+     180548,
+     0
+    ],
+    [
+     0,
+     112432,
+     235848,
      0
     ],
     [
      0,
      0,
-     2471812,
+     26601,
+     0
+    ],
+    [
+     0,
+     0,
+     912,
+     0
+    ],
+    [
+     45108,
+     0,
+     2508697,
+     0
+    ],
+    [
+     0,
+     0,
+     36263,
      0
     ]
    ],
    "has_cross": true
   },
   "ETH": {
-   "mark": 1410.0,
+   "mark": 1416.8,
    "step_pct": 0.5,
    "bands": [
     -15.0,
@@ -31584,74 +31554,44 @@ window.COIN_LOGOS = {
    ],
    "long_tiers": [
     [
-     0,
-     31827087,
-     0,
-     0
-    ],
-    [
-     141125,
-     42055684,
+     142993,
+     62565301,
      0,
      0
     ],
     [
-     2163623,
+     52584,
      0,
      0,
      0
     ],
     [
-     1679535,
+     3830560,
+     108166,
+     0,
+     0
+    ],
+    [
+     3115640,
      0,
      0,
      0
     ],
     [
-     3535978,
-     0,
-     0,
-     0
-    ],
-    [
-     7005,
-     5634369,
+     467296,
+     5658867,
      0,
      0
     ],
     [
-     228536,
-     0,
-     0,
-     0
-    ],
-    [
-     19646,
-     42114000,
+     230539,
+     21297,
      0,
      0
     ],
     [
-     143284,
-     106674,
-     0,
-     0
-    ],
-    [
-     0,
-     14367,
-     0,
-     0
-    ],
-    [
-     0,
-     41392,
-     0,
-     0
-    ],
-    [
-     0,
-     44737,
+     19741,
+     42497787,
      0,
      0
     ],
@@ -31662,32 +31602,8 @@ window.COIN_LOGOS = {
      0
     ],
     [
-     105431,
-     3575901,
-     0,
-     0
-    ],
-    [
-     109360,
-     325615,
-     0,
-     0
-    ],
-    [
-     394903,
-     70525,
-     0,
-     0
-    ],
-    [
-     2441410,
-     0,
-     0,
-     0
-    ],
-    [
-     0,
-     110997,
+     144684,
+     14507,
      0,
      0
     ],
@@ -31699,7 +31615,67 @@ window.COIN_LOGOS = {
     ],
     [
      0,
-     180939,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     106221,
+     0,
+     0,
+     0
+    ],
+    [
+     110351,
+     3841319,
+     0,
+     0
+    ],
+    [
+     0,
+     164086,
+     0,
+     0
+    ],
+    [
+     450411,
+     0,
+     0,
+     0
+    ],
+    [
+     2405840,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     111771,
+     0,
+     0
+    ],
+    [
+     0,
+     84912,
+     0,
+     0
+    ],
+    [
+     0,
+     338148,
+     0,
+     0
+    ],
+    [
+     0,
+     189571,
      0,
      0
     ],
@@ -31711,49 +31687,43 @@ window.COIN_LOGOS = {
     ],
     [
      0,
-     187995,
+     83975,
      0,
      0
     ],
     [
      0,
-     197781,
+     62793,
      0,
      0
     ],
     [
      0,
-     108428,
+     60578,
      0,
      0
     ],
     [
      0,
-     88107,
+     5050619,
      0,
      0
     ],
     [
      0,
-     14205,
+     0,
      0,
      0
     ],
     [
      0,
-     5032801,
+     0,
      0,
      0
     ],
     [
      0,
-     25028737,
      0,
-     0
-    ],
-    [
-     0,
-     406314,
      0,
      0
     ],
@@ -32139,25 +32109,19 @@ window.COIN_LOGOS = {
     ],
     [
      0,
+     5276,
+     0,
+     0
+    ],
+    [
+     0,
      0,
      0,
      0
     ],
     [
      0,
-     5255,
-     0,
-     0
-    ],
-    [
-     0,
-     10266,
-     0,
-     0
-    ],
-    [
-     0,
-     24098,
+     48826,
      0,
      0
     ],
@@ -32199,12 +32163,6 @@ window.COIN_LOGOS = {
     ],
     [
      0,
-     2814,
-     0,
-     0
-    ],
-    [
-     0,
      0,
      0,
      0
@@ -32228,20 +32186,14 @@ window.COIN_LOGOS = {
      0
     ],
     [
-     280260,
-     126408,
-     0,
-     0
-    ],
-    [
      0,
      0,
      0,
      0
     ],
     [
-     0,
-     898291,
+     282740,
+     127372,
      0,
      0
     ],
@@ -32259,7 +32211,7 @@ window.COIN_LOGOS = {
     ],
     [
      0,
-     350400,
+     907069,
      0,
      0
     ],
@@ -32271,31 +32223,49 @@ window.COIN_LOGOS = {
     ],
     [
      0,
-     10897,
-     0,
-     0
-    ],
-    [
-     0,
-     40710,
-     0,
-     0
-    ],
-    [
-     0,
-     22324,
-     0,
-     0
-    ],
-    [
-     0,
-     1795318,
+     353900,
      0,
      0
     ],
     [
      0,
      0,
+     0,
+     0
+    ],
+    [
+     0,
+     10974,
+     0,
+     0
+    ],
+    [
+     0,
+     63578,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1814358,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     2047,
      0,
      0
     ],
@@ -32309,7 +32279,7 @@ window.COIN_LOGOS = {
    "has_cross": true
   },
   "ZEC": {
-   "mark": 911.4555,
+   "mark": 908.0664,
    "step_pct": 0.5,
    "bands": [
     -15.0,
@@ -32375,25 +32345,13 @@ window.COIN_LOGOS = {
    ],
    "long_tiers": [
     [
-     335729,
+     465326,
      0,
      0,
      0
     ],
     [
-     201953,
-     0,
-     0,
-     0
-    ],
-    [
-     143921,
-     0,
-     0,
-     0
-    ],
-    [
-     1740706,
+     336716,
      0,
      0,
      0
@@ -32405,115 +32363,127 @@ window.COIN_LOGOS = {
      0
     ],
     [
-     7360437,
+     18150,
      0,
      0,
      0
     ],
     [
-     2496725,
-     0,
-     0,
-     0
-    ],
-    [
-     67780,
-     0,
-     0,
-     0
-    ],
-    [
-     200966,
-     0,
-     0,
-     0
-    ],
-    [
-     2716410,
-     0,
-     0,
-     0
-    ],
-    [
-     37937,
-     0,
-     0,
-     0
-    ],
-    [
-     1826841,
-     0,
-     0,
-     0
-    ],
-    [
-     767561,
-     0,
-     0,
-     0
-    ],
-    [
-     29392,
-     0,
-     0,
-     0
-    ],
-    [
-     367140,
-     0,
-     0,
-     0
-    ],
-    [
-     635974,
-     0,
-     0,
-     0
-    ],
-    [
-     29435,
-     0,
-     0,
-     0
-    ],
-    [
-     29367,
-     0,
-     0,
-     0
-    ],
-    [
-     2326795,
-     0,
-     0,
-     0
-    ],
-    [
-     6157,
-     0,
-     0,
-     0
-    ],
-    [
-     187478,
-     0,
-     0,
-     0
-    ],
-    [
-     13376023,
-     0,
-     0,
-     0
-    ],
-    [
-     1230826,
+     1725627,
      0,
      0,
      0
     ],
     [
      0,
+     0,
+     0,
+     0
+    ],
+    [
+     9108,
+     0,
+     0,
+     0
+    ],
+    [
+     9837824,
+     0,
+     0,
+     0
+    ],
+    [
+     319690,
+     0,
+     0,
+     0
+    ],
+    [
+     2708970,
+     0,
+     0,
+     0
+    ],
+    [
+     34111,
+     0,
+     0,
+     0
+    ],
+    [
+     577638,
+     0,
+     0,
+     0
+    ],
+    [
+     1245179,
+     0,
+     0,
+     0
+    ],
+    [
+     764942,
+     0,
+     0,
+     0
+    ],
+    [
+     295392,
+     0,
+     0,
+     0
+    ],
+    [
+     477779,
+     0,
+     0,
+     0
+    ],
+    [
+     202034,
+     0,
+     0,
+     0
+    ],
+    [
+     30776,
+     0,
+     0,
+     0
+    ],
+    [
+     34289,
+     0,
+     0,
+     0
+    ],
+    [
+     2321912,
+     0,
+     0,
+     0
+    ],
+    [
+     11808741,
+     0,
+     0,
+     0
+    ],
+    [
+     1671518,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1226361,
      0,
      0,
      0
@@ -32965,48 +32935,6 @@ window.COIN_LOGOS = {
      0
     ],
     [
-     1775933,
-     0,
-     0,
-     0
-    ],
-    [
-     90882,
-     0,
-     0,
-     0
-    ],
-    [
-     9380,
-     0,
-     0,
-     0
-    ],
-    [
-     4997,
-     0,
-     0,
-     0
-    ],
-    [
-     315799,
-     0,
-     0,
-     0
-    ],
-    [
-     0,
-     0,
-     0,
-     0
-    ],
-    [
-     124288,
-     0,
-     0,
-     0
-    ],
-    [
      0,
      0,
      0,
@@ -33019,13 +32947,31 @@ window.COIN_LOGOS = {
      0
     ],
     [
-     35958,
+     90815,
      0,
      0,
      0
     ],
     [
-     194463,
+     20505,
+     0,
+     0,
+     0
+    ],
+    [
+     4987,
+     0,
+     0,
+     0
+    ],
+    [
+     151191,
+     0,
+     0,
+     0
+    ],
+    [
+     113782,
      0,
      0,
      0
@@ -33037,13 +32983,7 @@ window.COIN_LOGOS = {
      0
     ],
     [
-     0,
-     0,
-     0,
-     0
-    ],
-    [
-     2290304,
+     273008,
      0,
      0,
      0
@@ -33055,7 +32995,7 @@ window.COIN_LOGOS = {
      0
     ],
     [
-     3950,
+     209085,
      0,
      0,
      0
@@ -33073,25 +33013,55 @@ window.COIN_LOGOS = {
      0
     ],
     [
-     125694,
-     0,
-     0,
-     0
-    ],
-    [
-     31721,
-     0,
-     0,
-     0
-    ],
-    [
      0,
      0,
      0,
      0
     ],
     [
-     1544394,
+     2267400,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     3952,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     126276,
+     0,
+     0,
+     0
+    ],
+    [
+     31942,
+     0,
+     0,
+     0
+    ],
+    [
+     1383625,
      0,
      0,
      0
@@ -33100,7 +33070,7 @@ window.COIN_LOGOS = {
    "has_cross": true
   },
   "HYPE": {
-   "mark": 61.192,
+   "mark": 61.4072,
    "step_pct": 0.5,
    "bands": [
     -15.0,
@@ -33166,97 +33136,79 @@ window.COIN_LOGOS = {
    ],
    "long_tiers": [
     [
-     19927538,
+     105644847,
      0,
      0,
      0
     ],
     [
-     86191653,
+     191222,
      0,
      0,
      0
     ],
     [
-     40122,
+     110943,
      0,
      0,
      0
     ],
     [
-     52501,
+     2139827,
      0,
      0,
      0
     ],
     [
-     2146952,
+     3264433,
      0,
      0,
      0
     ],
     [
-     3282995,
+     552988,
      0,
      0,
      0
     ],
     [
-     232818,
+     417581,
      0,
      0,
      0
     ],
     [
-     415684,
+     12863550,
      0,
      0,
      0
     ],
     [
-     32057104,
+     19249249,
      0,
      0,
      0
     ],
     [
-     30570,
+     76897,
      0,
      0,
      0
     ],
     [
-     46218,
+     233106,
      0,
      0,
      0
     ],
     [
-     223208,
+     223766,
      0,
      0,
      0
     ],
     [
-     3553774,
-     0,
-     0,
-     0
-    ],
-    [
-     0,
-     0,
-     0,
-     0
-    ],
-    [
-     52500,
-     0,
-     0,
-     0
-    ],
-    [
-     2857344,
+     3559847,
      0,
      0,
      0
@@ -33268,37 +33220,55 @@ window.COIN_LOGOS = {
      0
     ],
     [
-     118848,
+     2853636,
      0,
      0,
      0
     ],
     [
-     4294710,
+     11764,
      0,
      0,
      0
     ],
     [
-     32463,
+     110538,
      0,
      0,
      0
     ],
     [
-     83620,
+     4361534,
      0,
      0,
      0
     ],
     [
-     0,
+     31489,
      0,
      0,
      0
     ],
     [
-     678149,
+     71519,
+     0,
+     0,
+     0
+    ],
+    [
+     28681,
+     0,
+     0,
+     0
+    ],
+    [
+     339302,
+     0,
+     0,
+     0
+    ],
+    [
+     339997,
      0,
      0,
      0
@@ -33762,31 +33732,7 @@ window.COIN_LOGOS = {
      0
     ],
     [
-     0,
-     0,
-     0,
-     0
-    ],
-    [
-     61304,
-     0,
-     0,
-     0
-    ],
-    [
-     31252,
-     0,
-     0,
-     0
-    ],
-    [
-     0,
-     0,
-     0,
-     0
-    ],
-    [
-     93733,
+     61413,
      0,
      0,
      0
@@ -33804,55 +33750,7 @@ window.COIN_LOGOS = {
      0
     ],
     [
-     0,
-     0,
-     0,
-     0
-    ],
-    [
-     1411464,
-     0,
-     0,
-     0
-    ],
-    [
-     0,
-     0,
-     0,
-     0
-    ],
-    [
-     0,
-     0,
-     0,
-     0
-    ],
-    [
-     451942,
-     0,
-     0,
-     0
-    ],
-    [
-     0,
-     0,
-     0,
-     0
-    ],
-    [
-     0,
-     0,
-     0,
-     0
-    ],
-    [
-     0,
-     0,
-     0,
-     0
-    ],
-    [
-     2033743,
+     93967,
      0,
      0,
      0
@@ -33882,7 +33780,79 @@ window.COIN_LOGOS = {
      0
     ],
     [
-     282978,
+     1412708,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     380493,
+     0,
+     0,
+     0
+    ],
+    [
+     193138,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1944820,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     304623,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
      0,
      0,
      0
